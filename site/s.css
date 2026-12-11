@@ -100,3 +100,48 @@ h1,h2,h3{font-family:var(--s);font-weight:500;letter-spacing:.005em;line-height:
 .legal-doc .pbody{margin-bottom:70px}
 .legal-doc .pbody h2{margin-top:40px}
 mark.todo{background:#ffe3e3;color:#8a1c1c;padding:1px 6px;border-radius:4px}
+
+/* ===== Restyling Mattone, secondo giro (12/12/2026) ===== */
+/* apertura: due foto (Sicilia e Veneto), testo e due pulsanti */
+.hx{min-height:min(84vh,760px);align-items:center}
+.hx-m{grid-template-columns:1fr 1fr}
+.hx-m img:first-child{object-position:50% 60%}
+.hx:before{background:linear-gradient(180deg,rgba(20,14,10,.38) 0%,rgba(20,14,10,.42) 50%,rgba(20,14,10,.72) 100%)}
+.hx-c{padding-top:110px;padding-bottom:110px}
+.hx .lede{margin-bottom:34px}
+.hx-b{justify-content:center}
+.hx .btn.l{border-color:rgba(255,255,255,.75);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+@media (max-width:760px){.hx-m{grid-template-columns:1fr}.hx-m img:first-child{display:block}.hx-m img:not(:first-child){display:none}.hx-c{padding-top:96px;padding-bottom:84px}}
+/* le nostre case: meno spazio sopra, ricerca tra testo e schede */
+.homes{padding-top:max(56px,min(6vw,80px))}
+.homes .lede{margin-bottom:32px!important}
+.sbw{margin:0 auto 46px;max-width:1060px}
+.sbw .sb.lt{margin-top:0}
+.sb-n{text-align:center;font-size:14px;color:var(--soft);margin:14px 0 0}
+/* strutture: le foto finiscono all'altezza dei pulsanti */
+.ptop{align-items:stretch}
+.ptop>div:last-child{display:flex;flex-direction:column}
+.ptop .row{margin-top:auto;padding-top:6px}
+.ptop .hl{margin-bottom:28px}
+.gal{height:100%;max-height:none;min-height:440px;grid-template-rows:1fr 1fr}
+@media (max-width:900px){.gal{height:auto;min-height:0;grid-template-rows:repeat(2,28vw)}.ptop .row{margin-top:0}}
+/* proprietari: «Cosa facciamo per te» in 6 schede (3 + 3) con icona */
+.svc{grid-template-columns:repeat(3,1fr);gap:22px;background:none;border:0;border-radius:0;overflow:visible}
+.svc div{border-radius:16px;padding:30px 28px 28px;box-shadow:0 1px 2px rgba(43,31,22,.06),0 12px 32px rgba(43,31,22,.07);transition:.45s var(--e)}
+.svc div:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(43,31,22,.06),0 24px 48px rgba(43,31,22,.12)}
+.svc div:before{content:"";display:block;width:50px;height:50px;border-radius:14px;margin-bottom:20px;background:var(--sand) center/24px no-repeat}
+.svc h3{font-size:22px;margin-bottom:10px}
+.svc div:nth-child(1):before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a661c' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8h3l2-3h6l2 3h3v11H4z'/%3E%3Ccircle cx='12' cy='13' r='3.5'/%3E%3C/svg%3E")}
+.svc div:nth-child(2):before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a661c' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19V5M4 19h16'/%3E%3Cpath d='M7 15l4-4 3 3 5-6'/%3E%3C/svg%3E")}
+.svc div:nth-child(3):before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a661c' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 5h14v10H9l-4 4z'/%3E%3Cpath d='M9 9h6M9 12h4'/%3E%3C/svg%3E")}
+.svc div:nth-child(4):before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a661c' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z'/%3E%3Cpath d='M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z'/%3E%3C/svg%3E")}
+.svc div:nth-child(5):before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a661c' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17v3h3l5.2-5.2a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.3-.7-.7-2.3z'/%3E%3C/svg%3E")}
+.svc div:nth-child(6):before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a661c' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3h7l4 4v14H7z'/%3E%3Cpath d='M14 3v4h4M10 12h5M10 15h5M10 18h3'/%3E%3C/svg%3E")}
+@media (max-width:960px){.svc{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.svc{grid-template-columns:1fr}}
+/* piè di pagina: leone in un medaglione (il file è tagliato ai lati), colonne nuove */
+.ft-logo{display:inline-flex;align-items:center;justify-content:center;width:84px;height:84px;border-radius:50%;border:1px solid rgba(226,201,143,.55);overflow:hidden;margin-bottom:18px;background:#241a12}
+.ft-logo img{width:76px;height:76px;object-fit:cover;object-position:50% 38%;margin:0;transform:scale(1.18)}
+.ft p{max-width:330px;line-height:1.7}
+.ft .w>div:first-child{grid-template-columns:1.5fr 1fr 1.2fr .8fr}
+@media (max-width:860px){.ft .w>div:first-child{grid-template-columns:1fr 1fr}}
