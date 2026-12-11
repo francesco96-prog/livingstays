@@ -145,3 +145,26 @@ mark.todo{background:#ffe3e3;color:#8a1c1c;padding:1px 6px;border-radius:4px}
 .ft p{max-width:330px;line-height:1.7}
 .ft .w>div:first-child{grid-template-columns:1.5fr 1fr 1.2fr .8fr}
 @media (max-width:860px){.ft .w>div:first-child{grid-template-columns:1fr 1fr}}
+
+/* ===== Restyling Mattone, terzo giro (12/12/2026) ===== */
+/* piè di pagina: sottile linea oro che lo separa dalla sezione sopra (stesso colore) */
+.ft{border-top:1px solid rgba(184,137,43,.75)}
+/* «Prenota direttamente con noi»: 6 vantaggi, 3 + 3 */
+.why ul{display:grid;grid-template-columns:repeat(3,max-content);gap:14px 38px}
+@media (max-width:700px){.why ul{grid-template-columns:1fr 1fr;gap:12px 20px}}
+@media (max-width:420px){.why ul{grid-template-columns:1fr}}
+/* proprietari: «Come funziona» in 4 schede, come le 6 di «Cosa facciamo per te» */
+.num{grid-template-columns:repeat(4,1fr);gap:22px}
+.num div{border-top:0;padding:30px 26px 28px;background:var(--paper);border-radius:16px;box-shadow:0 1px 2px rgba(43,31,22,.06),0 12px 32px rgba(43,31,22,.07);transition:.45s var(--e)}
+.num div:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(43,31,22,.06),0 24px 48px rgba(43,31,22,.12)}
+.num div:before{display:flex;align-items:center;justify-content:center;width:50px;height:50px;border-radius:14px;background:var(--sand);font:500 21px var(--s);letter-spacing:.04em;color:var(--deep);margin-bottom:20px}
+.num h3{font-size:22px;margin-bottom:10px}
+@media (max-width:960px){.num{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.num{grid-template-columns:1fr}}
+/* proprietari: «Sei già un nostro proprietario?» */
+.oin-s{padding:4px 0 8px}
+.oin{display:flex;align-items:center;justify-content:space-between;gap:20px 40px;max-width:980px;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:16px;padding:26px 30px;box-shadow:0 1px 2px rgba(43,31,22,.05),0 10px 26px rgba(43,31,22,.06)}
+.oin h2{font-size:26px;margin:0 0 6px}
+.oin p{margin:0;color:var(--soft);font-size:15.5px;max-width:560px}
+.oin .btn{flex:none}
+@media (max-width:760px){.oin{flex-direction:column;align-items:flex-start}}
