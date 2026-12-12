@@ -30,13 +30,9 @@ const R = require(path.join(SITE, 'case.js'));
 const { BASE, LANGS, T } = R;
 const HOME = { it: '/', en: '/en/', es: '/es/', fr: '/fr/', de: '/de/' };
 
-const FOTO = {
-  it: 'Catania al tramonto, con l’Etna innevato sullo sfondo',
-  en: 'Catania at sunset, with snow-capped Etna in the background',
-  es: 'Catania al atardecer, con el Etna nevado al fondo',
-  fr: 'Catane au coucher du soleil, avec l’Etna enneigé en arrière-plan',
-  de: 'Catania bei Sonnenuntergang, im Hintergrund der verschneite Ätna',
-};
+// Foto di sfondo dell'apertura della pagina Strutture (dietro titolo, testo e ricerca, come in home).
+// Sul telefono un ritaglio verticale centrato sull'Etna (strutture-m.webp), sul computer la foto intera.
+const FOTO_PH = '<div class="cs-ph-m" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="/img/strutture-m.webp"><img src="/img/strutture.webp" alt="" fetchpriority="high" decoding="async"></picture></div>';
 
 function read(p) { return fs.readFileSync(p, 'utf8'); }
 function write(p, s) { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, s); }
@@ -79,9 +75,14 @@ function listing(lang, list) {
     const end = html.indexOf('</main>');
     html = html.slice(0, phEnd) + '<!--case:lista--><!--/case:lista-->' + html.slice(end);
   }
+  html = html.replace(/<div class="cs-ph-m"[\s\S]*?<\/div>/, FOTO_PH);
+  if (!html.includes('class="ph cs-ph"')) {
+    const ph = html.indexOf('<section class="ph">', main);
+    if (ph < 0 || ph > phEnd) throw new Error(`Strutture ${lang}: apertura della pagina non trovata`);
+    html = html.slice(0, ph) + '<section class="ph cs-ph">' + FOTO_PH + html.slice(ph + '<section class="ph">'.length);
+  }
   const v = R.hash(list);
   const inner =
-    `<section class="cs-foto"><div class="w"><figure class="rv"><img src="/img/strutture.webp" srcset="/img/strutture-m.webp 1100w, /img/strutture.webp 2200w" sizes="(max-width:1180px) 100vw, 1132px" alt="${esc(FOTO[lang])}" width="2200" height="1467" decoding="async"></figure></div></section>` +
     `<section class="cs-list"><div class="w"><div class="grid" data-case-grid data-v="${v}">${R.grid(list, lang)}</div></div></section>`;
   html = swapBlock(html, 'lista', inner);
   if (!html.includes('/case.js')) html = html.replace('<script src="/site.js" defer></script>', '<script src="/site.js" defer></script><script src="/case.js" defer></script>');

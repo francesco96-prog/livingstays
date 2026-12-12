@@ -192,9 +192,17 @@ mark.todo{background:#ffe3e3;color:#8a1c1c;padding:1px 6px;border-radius:4px}
 .pill p{margin:0}
 .pill .btn{margin-top:14px}
 /* === case da Kross (case.js): pagina Strutture e pagina della casa === */
-.cs-foto{padding:6px 0 0}
-.cs-foto figure{margin:0;border-radius:18px;overflow:hidden;aspect-ratio:21/9;box-shadow:0 1px 2px rgba(43,31,22,.06),0 18px 44px rgba(43,31,22,.12);background:var(--sand)}
-.cs-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+.cs-ph{position:relative;overflow:hidden;color:#fff;background:var(--night);min-height:min(92vh,820px);display:flex;align-items:flex-end;padding:max(220px,min(24vw,330px)) 0 max(56px,min(6vw,84px))}
+.cs-ph>.w{width:100%}
+.cs-ph-m,.cs-ph-m picture{position:absolute;inset:0}
+.cs-ph-m img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;animation:zoom 2.2s var(--e) both}
+.cs-ph:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(20,14,10,.12) 0%,rgba(20,14,10,.08) 30%,rgba(20,14,10,.5) 62%,rgba(20,14,10,.78) 100%)}
+.cs-ph>.w{position:relative;z-index:2}
+.cs-ph .eb{color:var(--light)}
+.cs-ph .eb:before{background:var(--light)}
+.cs-ph h1{text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.cs-ph .lede{color:#f3eadb;text-shadow:0 1px 18px rgba(0,0,0,.45)}
+.cs-ph .sb.lt{box-shadow:0 24px 60px rgba(0,0,0,.32)}
 .cs-list{padding:max(56px,min(7vw,88px)) 0 max(72px,min(10vw,120px))}
 .cs-list .grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:32px}
 .card .bd p:empty{display:none}
@@ -284,8 +292,8 @@ mark.todo{background:#ffe3e3;color:#8a1c1c;padding:1px 6px;border-radius:4px}
 .cs-bar b{font:400 15px var(--d);letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cs-bar small{font-size:12px;color:var(--soft)}
 .cs-bar .btn{padding:13px 18px;white-space:nowrap}}
-@media (max-width:700px){.cs-foto figure{aspect-ratio:4/3;border-radius:14px}
-.cs-foto img{object-position:46% 40%}
+@media (max-width:700px){.cs-ph{min-height:0;padding-top:300px}
+.cs-ph-m img{object-position:50% 0%}
 .cs-top .w{padding:0}
 .cs-back{margin-left:24px}
 .cg{display:flex;height:auto;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 24px;scrollbar-width:none}
