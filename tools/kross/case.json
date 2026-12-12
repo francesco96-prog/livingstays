@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-12T00:20:10.305Z",
+ "aggiornato": "2026-12-12T00:23:34.466Z",
  "case": [
   {
    "id": 2,
@@ -754,6 +754,16 @@
       "es": "Comedor",
       "fr": "Salle à manger",
       "de": "Speisesaal"
+     }
+    },
+    {
+     "c": "photography",
+     "n": {
+      "it": "Fotografia",
+      "en": "Photography",
+      "es": "Fotografía",
+      "fr": "Photographie",
+      "de": "Fotografie"
      }
     },
     {
@@ -1536,6 +1546,16 @@
      }
     },
     {
+     "c": "beach_view",
+     "n": {
+      "it": "Vista sulla spiaggia",
+      "en": "Beach View",
+      "es": "Vistas al mar",
+      "fr": "Vue sur la plage",
+      "de": "Blick aufs Wasser"
+     }
+    },
+    {
      "c": "living_room",
      "n": {
       "it": "Soggiorno",
@@ -1576,6 +1596,16 @@
      }
     },
     {
+     "c": "movies",
+     "n": {
+      "it": "Film",
+      "en": "Movies",
+      "es": "Películas",
+      "fr": "Films",
+      "de": "Film"
+     }
+    },
+    {
      "c": "sink_in_room",
      "n": {
       "it": "Lavandino in stanza",
@@ -1583,6 +1613,16 @@
       "es": "Lavabo en la habitación",
       "fr": "Lavabo dans la chambre",
       "de": "Waschbecken im Zimmer"
+     }
+    },
+    {
+     "c": "photography",
+     "n": {
+      "it": "Fotografia",
+      "en": "Photography",
+      "es": "Fotografía",
+      "fr": "Photographie",
+      "de": "Fotografie"
      }
     },
     {

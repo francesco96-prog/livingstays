@@ -102,7 +102,7 @@ function hhmm(v) {
 
 // Servizi di Kross che non sono dotazioni (posizione, voci negative, supplementi).
 const SERVIZI_NASCOSTI = new Set([
-  'downtown', 'town', 'churches', 'restaurants', 'beach_view', 'photography', 'movies',
+  'downtown', 'town', 'churches', 'restaurants',
   'wheelchair_inaccessible', 'guests_furnish_own', 'extra_person_charge_for_rollaway_use',
   'long_term_stays_allowed', 'spare_electrical_outlet_available_at_desk', 'lamp',
 ]);
