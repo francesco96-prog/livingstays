@@ -152,6 +152,32 @@
   function parse(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2], 12); }
   function addDays(s, n) { var d = parse(s); d.setDate(d.getDate() + n); return iso(d); }
 
+  // ─── menu «Destinazione» della ricerca ─────────────────────────────────
+  // Le città sono quelle delle case che il sito mostra: se su Kross cambia una casa,
+  // il menu cambia da solo. Il valore è la città come la scrive Kross, perché il
+  // Booking Engine filtra su quella (parametro `city` della ricerca, vedi site.js).
+  function citta(list) {
+    var visto = {}, out = [];
+    list.forEach(function (c) {
+      var x = String(c.citta || '').trim();
+      if (x && !visto[x.toLowerCase()]) { visto[x.toLowerCase()] = 1; out.push(x); }
+    });
+    return out.sort(function (a, b) { return a.localeCompare(b, 'it'); });
+  }
+  function opzioniCitta(list) {
+    return citta(list).map(function (x) { return '<option value="' + esc(x) + '">' + esc(x) + '</option>'; }).join('');
+  }
+  /** Rifà le voci del menu tenendo la prima («Tutte le destinazioni») e, se c'è ancora, la scelta fatta. */
+  function aggiornaMenuCitta(sel, list) {
+    var tutte = sel.options[0], scelta = sel.value, opts = opzioniCitta(list);
+    var ora = [].slice.call(sel.options, 1).map(function (o) { return o.outerHTML; }).join('');
+    if (ora === opts) return;
+    sel.innerHTML = '';
+    sel.appendChild(tutte);
+    sel.insertAdjacentHTML('beforeend', opts);
+    sel.value = citta(list).indexOf(scelta) >= 0 ? scelta : '';
+  }
+
   /** Link alla casa sul Booking Engine, con date e ospiti se ci sono. */
   function beUrl(c, lang, sel) {
     var q = ['lang=' + BE_LANG[lang]];
@@ -273,10 +299,11 @@
     var d = document, lang = (d.documentElement.lang || 'it').slice(0, 2);
     if (!T[lang]) lang = 'it';
     var griglie = [].slice.call(d.querySelectorAll('[data-case-grid]'));
+    var menuCitta = [].slice.call(d.querySelectorAll('form[data-be] select[name="city"]'));
     var casa = d.querySelector('[data-casa]');
     var guscio = d.querySelector('[data-casa-shell]');
     if (casa) attiva(casa, lang);
-    if (!griglie.length && !casa && !guscio) return;
+    if (!griglie.length && !menuCitta.length && !casa && !guscio) return;
 
     fetch('/api/case', { headers: { Accept: 'application/json' } })
       .then(function (r) { return r.ok ? r.json() : null; })
@@ -286,6 +313,7 @@
           return;
         }
         var list = j.case, v = hash(list);
+        menuCitta.forEach(function (s) { aggiornaMenuCitta(s, list); });
         griglie.forEach(function (g) {
           if (g.getAttribute('data-v') === v) return;
           g.innerHTML = grid(list, lang, true);
@@ -469,6 +497,7 @@
   return {
     LANGS: LANGS, BASE: BASE, T: T,
     grid: grid, card: card, dettaglio: dettaglio, nonTrovata: nonTrovata, meta: meta, hash: hash, beUrl: beUrl, url: url, nome: nome,
+    citta: citta, opzioniCitta: opzioniCitta,
     avvia: avvia
   };
 });

@@ -8,6 +8,7 @@
  *
  * Cosa scrive (in tutte e 5 le lingue):
  *  - la griglia delle case nella pagina Strutture e nella home (tra i segni <!--case:...-->);
+ *  - le voci del menu «Destinazione» della ricerca (home e Strutture): le città delle case;
  *  - una pagina per ogni casa: /strutture/<casa>/, /en/stays/<casa>/ …;
  *  - la pagina «guscio» /strutture/casa/ per una casa nuova non ancora generata;
  *  - gli indirizzi delle case nella sitemap.
@@ -64,6 +65,14 @@ async function loadData() {
   return JSON.parse(read(SNAP)).case;
 }
 
+// ─── menu «Destinazione» della ricerca ───────────────────────────────────
+/** Tiene la prima voce («Tutte le destinazioni») e mette dopo le città delle case. */
+function menuCitta(html, list, where) {
+  const re = /(<select name="city">)(<option value="">[^<]*<\/option>)[\s\S]*?(<\/select>)/;
+  if (!re.test(html)) throw new Error(`${where}: menu «Destinazione» non trovato`);
+  return html.replace(re, (m, a, tutte, b) => a + tutte + R.opzioniCitta(list) + b);
+}
+
 // ─── pagina Strutture ────────────────────────────────────────────────────
 function listing(lang, list) {
   const file = pageFile(BASE[lang]);
@@ -85,6 +94,7 @@ function listing(lang, list) {
   const inner =
     `<section class="cs-list"><div class="w"><div class="grid" data-case-grid data-v="${v}">${R.grid(list, lang)}</div></div></section>`;
   html = swapBlock(html, 'lista', inner);
+  html = menuCitta(html, list, `Strutture ${lang}`);
   if (!html.includes('/case.js')) html = html.replace('<script src="/site.js" defer></script>', '<script src="/site.js" defer></script><script src="/case.js" defer></script>');
   write(file, html);
 }
@@ -102,6 +112,7 @@ function home(lang, list) {
     html = html.slice(0, g) + '<!--case:home--><!--/case:home-->' + html.slice(gEnd);
   }
   html = swapBlock(html, 'home', `<div class="grid" data-case-grid data-v="${R.hash(list)}">${R.grid(list, lang)}</div>`);
+  html = menuCitta(html, list, `home ${lang}`);
   if (!html.includes('/case.js')) html = html.replace('<script src="/site.js" defer></script>', '<script src="/site.js" defer></script><script src="/case.js" defer></script>');
   write(file, html);
 }
