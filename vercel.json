@@ -3,10 +3,38 @@
   "cleanUrls": true,
   "trailingSlash": true,
   "rewrites": [
-    { "source": "/strutture/:casa/", "destination": "/strutture/casa/" },
-    { "source": "/en/stays/:casa/", "destination": "/en/stays/casa/" },
-    { "source": "/es/alojamientos/:casa/", "destination": "/es/alojamientos/casa/" },
-    { "source": "/fr/hebergements/:casa/", "destination": "/fr/hebergements/casa/" },
-    { "source": "/de/unterkuenfte/:casa/", "destination": "/de/unterkuenfte/casa/" }
+    {
+      "source": "/strutture/:casa/",
+      "destination": "/strutture/casa/"
+    },
+    {
+      "source": "/en/stays/:casa/",
+      "destination": "/en/stays/casa/"
+    },
+    {
+      "source": "/es/alojamientos/:casa/",
+      "destination": "/es/alojamientos/casa/"
+    },
+    {
+      "source": "/fr/hebergements/:casa/",
+      "destination": "/fr/hebergements/casa/"
+    },
+    {
+      "source": "/de/unterkuenfte/:casa/",
+      "destination": "/de/unterkuenfte/casa/"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "livingstays.vercel.app"
+        }
+      ],
+      "destination": "https://living-stays.com/:path*",
+      "permanent": true
+    }
   ]
 }

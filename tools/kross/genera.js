@@ -4,7 +4,7 @@
  *
  *   node tools/kross/genera.js                      usa l'ultima fotografia (tools/kross/case.json)
  *   node tools/kross/genera.js --da-sito <url>      prima scarica i dati aggiornati da <url>/api/case
- *                                                   (es. https://livingstays.vercel.app) e li salva
+ *                                                   (es. https://living-stays.com) e li salva
  *
  * Cosa scrive (in tutte e 5 le lingue):
  *  - la griglia delle case nella pagina Strutture e nella home (tra i segni <!--case:...-->);
@@ -26,7 +26,7 @@ const ROOT = path.resolve(__dirname, '..', '..');
 const SITE = path.join(ROOT, 'site');
 const SNAP = path.join(__dirname, 'case.json');
 const ELENCO = path.join(__dirname, 'pagine-generate.json');
-const ORIGIN = 'https://livingstays.vercel.app';
+const ORIGIN = 'https://living-stays.com';
 const R = require(path.join(SITE, 'case.js'));
 const { BASE, LANGS, T } = R;
 const HOME = { it: '/', en: '/en/', es: '/es/', fr: '/fr/', de: '/de/' };
@@ -52,7 +52,7 @@ async function loadData() {
   const k = process.argv.indexOf('--da-sito');
   if (k > 0) {
     const origin = String(process.argv[k + 1] || '').replace(/\/+$/, '');
-    if (!/^https?:\/\//.test(origin)) throw new Error('--da-sito vuole un indirizzo, es. https://livingstays.vercel.app');
+    if (!/^https?:\/\//.test(origin)) throw new Error('--da-sito vuole un indirizzo, es. https://living-stays.com');
     const res = await fetch(origin + '/api/case');
     const j = await res.json().catch(() => null);
     if (!j || j.ok !== true || !Array.isArray(j.case)) {

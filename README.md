@@ -1,6 +1,6 @@
 # Living Stays
 
-Sito di Living Stays e Living Experiences (livingstays.vercel.app).
+Sito di Living Stays e Living Experiences (living-stays.com).
 
 - `site/` — il sito statico (HTML, `s.css`, `site.js`, immagini in `site/img/`)
 - Ogni modifica su `main` viene pubblicata automaticamente da Vercel.
@@ -28,7 +28,7 @@ letti, orari, animali, CIN. **Per cambiarli si cambiano su Kross, non nel codice
   richieste al minuto, non togliere la cache.
 - **Aggiornamento:** il browser chiede `/api/case` e ridisegna schede e pagine se su Kross è
   cambiato qualcosa. Per riscrivere anche le pagine statiche (Google, nuove case con un indirizzo
-  proprio): `node tools/kross/genera.js --da-sito https://livingstays.vercel.app`, poi ramo e PR.
+  proprio): `node tools/kross/genera.js --da-sito https://living-stays.com`, poi ramo e PR.
   Senza `--da-sito` usa l'ultima fotografia (`tools/kross/case.json`).
 - **Menu «Destinazione» della ricerca** (home e Strutture): le voci sono le città delle case che il
   sito mostra, scritte come su Kross (il Booking Engine filtra su quelle). Si aggiorna da solo nel

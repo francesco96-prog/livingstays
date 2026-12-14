@@ -3,7 +3,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import en_posts, de_posts, es_posts, fr_posts
 
 SITE = sys.argv[1]
-B = "https://livingstays.vercel.app"
+B = "https://living-stays.com"
 
 # Italian originals: slug, image, minutes (order = blog order)
 IT = [("cin-cir-affitti-brevi-sicilia", "/img/p/pantano-2.webp", 6),
