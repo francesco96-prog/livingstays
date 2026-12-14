@@ -1,0 +1,2221 @@
+{
+ "aggiornato": "2026-12-12T00:23:34.466Z",
+ "case": [
+  {
+   "id": 2,
+   "slug": "pantano-house",
+   "nome": {
+    "it": "Pantano House · Centro barocco, Catania",
+    "en": "Pantano House · Baroque Centre, Catania",
+    "es": "Casa Pantano · Centro barroco, Catania",
+    "fr": "Pantano House · Centre baroque, Catane",
+    "de": "Pantano House · Barockzentrum, Catania"
+   },
+   "citta": "Catania",
+   "cin": "IT087015C2XGQQAQVO",
+   "ospiti": 4,
+   "camere": 1,
+   "bagni": 1,
+   "mq": 79,
+   "letti": [
+    {
+     "tipo": "double_bed",
+     "n": 1
+    }
+   ],
+   "checkin": null,
+   "checkout": "10:00",
+   "animali": true,
+   "richiesta": false,
+   "foto": [
+    "https://cdn.krossbooking.com/iflivingstays/images/3/2/17822238331839.jpg",
+    "https://cdn.krossbooking.com/iflivingstays/images/3/2/17822238479877.jpg",
+    "https://cdn.krossbooking.com/iflivingstays/images/3/2/17822238748503.jpg",
+    "https://cdn.krossbooking.com/iflivingstays/images/3/2/17822238817021.jpg",
+    "https://cdn.krossbooking.com/iflivingstays/images/3/2/1782223896612.jpg"
+   ],
+   "descr": {
+    "it": "Le cementine originali del '900, la pietra lavica dell'Etna a vista e i soffitti a stucco: Pantano House custodisce l'anima autentica del centro barocco di Catania. Un appartamento curato nei dettagli, a 10 minuti a piedi da Piazza del Duomo e dalla Cattedrale. Design vintage che si legge in ogni elemento: poltrona in velluto giallo senape, ceramiche di Caltagirone, doccia walk-in verde smeraldo. Il balcone in ferro battuto affaccia sui vicoli del quartiere storico. WiFi, A/C, lavatrice.",
+    "en": "The original 20th-century cement tiles, exposed Etna lava stone and stucco ceilings: Pantano House captures the authentic spirit of Catania’s Baroque city centre. An apartment with great attention to detail, a 10-minute walk from Piazza del Duomo and the Cathedral. Vintage design is evident in every feature: a mustard-yellow velvet armchair, ceramics from Caltagirone, and an emerald-green walk-in shower. The wrought-iron balcony overlooks the narrow streets of the historic quarter. Wi-Fi, air conditioning, washing machine.",
+    "es": "Las baldosas de cemento originales del siglo XX, la piedra volcánica del Etna a la vista y los techos de estuco: Pantano House conserva el auténtico espíritu del centro barroco de Catania. Un apartamento cuidado hasta el último detalle, a 10 minutos a pie de la Piazza del Duomo y de la catedral. Un diseño vintage que se aprecia en cada elemento: sillón de terciopelo amarillo mostaza, cerámicas de Caltagirone, ducha a ras de suelo de color verde esmeralda. El balcón de hierro forjado da a las callejuelas del casco histórico. WiFi, aire acondicionado, lavadora.",
+    "fr": "Les carreaux de ciment d'origine du XXe siècle, la pierre de lave de l'Etna apparente et les plafonds en stuc: Pantano House préserve l'âme authentique du centre baroque de Catane. Un appartement soigné dans les moindres détails, situé à 10 minutes à pied de la Piazza del Duomo et de la cathédrale. Un design vintage qui se retrouve dans chaque élément: fauteuil en velours jaune moutarde, céramiques de Caltagirone, douche à l'italienne vert émeraude. Le balcon en fer forgé donne sur les ruelles du quartier historique. Wi-Fi, climatisation, lave-linge.",
+    "de": "Die originalen Zementfliesen aus dem 20. Jahrhundert, der sichtbare Lavastein vom Ätna und die Stuckdecken: Das Pantano House bewahrt die authentische Seele des barocken Stadtzentrums von Catania. Eine bis ins Detail gepflegte Wohnung, 10 Gehminuten von der Piazza del Duomo und der Kathedrale entfernt. Vintage-Design, das sich in jedem Element widerspiegelt: Sessel aus senfgelbem Samt, Keramik aus Caltagirone, smaragdgrüne begehbare Dusche. Der schmiedeeiserne Balkon bietet einen Blick auf die Gassen der Altstadt. WLAN, Klimaanlage, Waschmaschine."
+   },
+   "servizi": [
+    {
+     "c": "wireless_internet_connection",
+     "n": {
+      "it": "Internet wireless",
+      "en": "Wi-Fi",
+      "es": "Wifi wireless",
+      "fr": "Internet sans fil",
+      "de": "Internet wireless"
+     }
+    },
+    {
+     "c": "air_conditioning",
+     "n": {
+      "it": "Aria condizionata",
+      "en": "Air conditioning",
+      "es": "Aire acondicionado",
+      "fr": "Climatisation",
+      "de": "Klimatisierung"
+     }
+    },
+    {
+     "c": "kitchen",
+     "n": {
+      "it": "Cucina",
+      "en": "Kitchen",
+      "es": "Cocina",
+      "fr": "Cuisine",
+      "de": "Küche"
+     }
+    },
+    {
+     "c": "washer",
+     "n": {
+      "it": "Lavatrice",
+      "en": "Washer",
+      "es": "Lavadora",
+      "fr": "Lave-linge",
+      "de": "Waschmaschine"
+     }
+    },
+    {
+     "c": "paid_parking_on_premises",
+     "n": {
+      "it": "Parcheggio a pagamento in loco",
+      "en": "Paid Parking On Premises",
+      "es": "Estacionamiento de pago en el lugar",
+      "fr": "Parking payant sur place",
+      "de": "Kostenpflichtige Parkplätze vor Ort"
+     }
+    },
+    {
+     "c": "coffeetea_maker",
+     "n": {
+      "it": "Macchina caffè/te",
+      "en": "Coffee/Tea maker",
+      "es": "Cafetera/ Tetera",
+      "fr": "Cafetière/théière",
+      "de": "Kaffee-/Teemaschine"
+     }
+    },
+    {
+     "c": "tv",
+     "n": {
+      "it": "TV",
+      "en": "TV",
+      "es": "TV",
+      "fr": "TV",
+      "de": "Fernseher"
+     }
+    },
+    {
+     "c": "hairdryer",
+     "n": {
+      "it": "Phon",
+      "en": "Hairdryer",
+      "es": "Secador de pelo",
+      "fr": "Sèche-cheveux",
+      "de": "Phon"
+     }
+    },
+    {
+     "c": "dryer",
+     "n": {
+      "it": "Asciugatrice",
+      "en": "Dryer",
+      "es": "Secadora",
+      "fr": "Sèche-linge",
+      "de": "Trockner"
+     }
+    },
+    {
+     "c": "refrigerator",
+     "n": {
+      "it": "Frigorifero",
+      "en": "Refrigerator",
+      "es": "Nevera",
+      "fr": "Frigo",
+      "de": "Kühlschrank"
+     }
+    },
+    {
+     "c": "closets_in_room",
+     "n": {
+      "it": "Armadi in stanza",
+      "en": "Closets in room",
+      "es": "Armarios en la habitación",
+      "fr": "Armoires dans la chambre",
+      "de": "Schränke im Zimmer"
+     }
+    },
+    {
+     "c": "essentials",
+     "n": {
+      "it": "Occorrente essenziale",
+      "en": "Essentials",
+      "es": "Esenciales",
+      "fr": "Les essentiels",
+      "de": "Unverzichtbare Ausrüstung"
+     }
+    },
+    {
+     "c": "linens",
+     "n": {
+      "it": "Biancheria da letto",
+      "en": "Bed Linen",
+      "es": "Ropa de cama",
+      "fr": "Linge de lit",
+      "de": "Bettwäsche"
+     }
+    },
+    {
+     "c": "sofa_bed",
+     "n": {
+      "it": "Divano",
+      "en": "Sofa",
+      "es": "Sofá",
+      "fr": "Canapé",
+      "de": "Sofa"
+     }
+    },
+    {
+     "c": "shower",
+     "n": {
+      "it": "Doccia",
+      "en": "Shower",
+      "es": "Ducha",
+      "fr": "Douche",
+      "de": "Dusche"
+     }
+    },
+    {
+     "c": "self_controlled_heatingcooling_system",
+     "n": {
+      "it": "Riscaldamento / Condizionatore autonomo",
+      "en": "Self-controlled heating/cooling system",
+      "es": "Calefacción / aire acondicionado independiente",
+      "fr": "Chauffage/climatiseur autonome",
+      "de": "Unabhängige Heizung / Klimaanlage"
+     }
+    },
+    {
+     "c": "hangers",
+     "n": {
+      "it": "Appendini",
+      "en": "Hangers",
+      "es": "Perchas",
+      "fr": "Cintres",
+      "de": "Aufhänger"
+     }
+    },
+    {
+     "c": "cribs",
+     "n": {
+      "it": "Culle",
+      "en": "Cribs",
+      "es": "Cunas",
+      "fr": "Berceaux",
+      "de": "Kinderbetten"
+     }
+    },
+    {
+     "c": "cleaning_before_checkout",
+     "n": {
+      "it": "Pulizia prima del pagamento",
+      "en": "Cleaning Before Checkout",
+      "es": "Limpieza antes del check-out",
+      "fr": "Ménage avant le check-out",
+      "de": "Reinigung vor der Bezahlung"
+     }
+    },
+    {
+     "c": "hot_water",
+     "n": {
+      "it": "Acqua calda",
+      "en": "Hot Water",
+      "es": "Agua caliente",
+      "fr": "Eau chaude",
+      "de": "Heißes Wasser"
+     }
+    },
+    {
+     "c": "bidet",
+     "n": {
+      "it": "Bidet",
+      "en": "Bidet",
+      "es": "Bidet",
+      "fr": "Bidet",
+      "de": "Bidet"
+     }
+    },
+    {
+     "c": "wide_clearance_to_shower_and_toilet",
+     "n": {
+      "it": "Ampio spazio per doccia e servizi igienici",
+      "en": "Wide Clearance To Shower And Toilet",
+      "es": "Espacio amplio para ducha y servicios igiénicos",
+      "fr": "Amples douche et wc",
+      "de": "Großer Dusch- und Toilettenbereich"
+     }
+    },
+    {
+     "c": "towels",
+     "n": {
+      "it": "Asciugamani",
+      "en": "Towels",
+      "es": "Toallas",
+      "fr": "Serviettes de toilette",
+      "de": "Handtücher"
+     }
+    },
+    {
+     "c": "accessible_height_bed",
+     "n": {
+      "it": "Altezza del letto accessibile",
+      "en": "Accessible Height Bed",
+      "es": "Cama con altura accesible",
+      "fr": "Lit accessible PMR",
+      "de": "Zugängliche Betthöhe"
+     }
+    },
+    {
+     "c": "private_entrance",
+     "n": {
+      "it": "Ingresso privato",
+      "en": "Private Entrance",
+      "es": "Entrada privada",
+      "fr": "Entrée privée",
+      "de": "Privater Eingang"
+     }
+    },
+    {
+     "c": "king_bed",
+     "n": {
+      "it": "Letto matrimoniale",
+      "en": "King bed",
+      "es": "Cama de matrimonio",
+      "fr": "Lit double",
+      "de": "Doppelbett"
+     }
+    },
+    {
+     "c": "shampoo",
+     "n": {
+      "it": "Shampoo",
+      "en": "Shampoo",
+      "es": "Champú",
+      "fr": "Shampooing",
+      "de": "Shampoo"
+     }
+    },
+    {
+     "c": "washerdryer",
+     "n": {
+      "it": "Lavatrice/Asciugatrice",
+      "en": "Washer/dryer",
+      "es": "Lavadora/Secadora",
+      "fr": "Lave-linge/sèche-linge",
+      "de": "Waschmaschine / Trockner"
+     }
+    },
+    {
+     "c": "multiple_closets",
+     "n": {
+      "it": "Armadi multipli",
+      "en": "Multiple closets",
+      "es": "Armarios multiples",
+      "fr": "Armoires multitiroirs",
+      "de": "Mehrere Kleiderschränke"
+     }
+    },
+    {
+     "c": "path_to_entrance_lit_at_night",
+     "n": {
+      "it": "Ingresso illuminato durante la notte",
+      "en": "Path To Entrance Lit At Night",
+      "es": "Entrada iluminada por la noche",
+      "fr": "Entrée illuminée toute la nuit",
+      "de": "Beleuchteter Eingang bei Nacht"
+     }
+    },
+    {
+     "c": "bathroom_step_free_access",
+     "n": {
+      "it": "Bagno libero da impedimenti",
+      "en": "Bathroom Step Free Access",
+      "es": "Baño accesible",
+      "fr": "Salle de bain sans escalier",
+      "de": "Barrierefreies Badezimmer"
+     }
+    },
+    {
+     "c": "tables_and_chairs",
+     "n": {
+      "it": "Tavolo e sedie",
+      "en": "Tables and chairs",
+      "es": "Mesa y sillas",
+      "fr": "Table et chaises",
+      "de": "Tisch und Stühle"
+     }
+    },
+    {
+     "c": "private_bathroom",
+     "n": {
+      "it": "Bagno privato",
+      "en": "Private bathroom",
+      "es": "Baño privado",
+      "fr": "Salle de bain privée",
+      "de": "Privates Badezimmer"
+     }
+    },
+    {
+     "c": "oven",
+     "n": {
+      "it": "Forno",
+      "en": "Kitchen Oven",
+      "es": "Horno",
+      "fr": "Four",
+      "de": "Backofen"
+     }
+    },
+    {
+     "c": "paid_parking",
+     "n": {
+      "it": "Parcheggio a pagamento",
+      "en": "Paid Parking",
+      "es": "Aparcamiento de pago",
+      "fr": "Parking payant",
+      "de": "Kostenpflichtiger Parkplatz"
+     }
+    },
+    {
+     "c": "wide_clearance_to_bed",
+     "n": {
+      "it": "Ampia distanza dal letto",
+      "en": "Wide Clearance To Bed",
+      "es": "Gran distancia de la cama",
+      "fr": "Ample distance du lit",
+      "de": "Großer Bettabstand"
+     }
+    },
+    {
+     "c": "cooking_basics",
+     "n": {
+      "it": "Nozioni di base sulla cucina",
+      "en": "Cooking Basics",
+      "es": "Nociones básicas de cocina",
+      "fr": "Notions de cuisine de base",
+      "de": "Grundlegende Kochkenntnisse"
+     }
+    },
+    {
+     "c": "bedroom_step_free_access",
+     "n": {
+      "it": "Accesso alla camera da letto libero da impedimenti",
+      "en": "Bedroom Step Free Access",
+      "es": "Habitación accesible",
+      "fr": "Chambre sans escalier",
+      "de": "Accesso alla camera da letto libero da impedimenti"
+     }
+    },
+    {
+     "c": "stove",
+     "n": {
+      "it": "Fornelli",
+      "en": "Kitchen Stove",
+      "es": "Fogones",
+      "fr": "Cuisinière",
+      "de": "Herde"
+     }
+    },
+    {
+     "c": "extra_pillows_and_blankets",
+     "n": {
+      "it": "Cuscini e coperte extra",
+      "en": "Extra Pillows And Blankets",
+      "es": "Almohadas y mantas adicionales",
+      "fr": "Oreillers et couvertures extra",
+      "de": "Zusätzliche Kissen und Decken"
+     }
+    },
+    {
+     "c": "handheld_shower_head",
+     "n": {
+      "it": "Soffione doccia accessibile",
+      "en": "Handheld Shower Head",
+      "es": "Grifo ducha accesible",
+      "fr": "Pommeau de douche PMR",
+      "de": "Zugänglicher Duschkopf"
+     }
+    },
+    {
+     "c": "common_space_step_free_access",
+     "n": {
+      "it": "Spazi comuni liberi da impedimenti",
+      "en": "Common Space Step Free Access",
+      "es": "Espacios comunes libres de impedimentos",
+      "fr": "Accès aux espaces communs sans escalier",
+      "de": "Gemeinsame Räume ungehindert"
+     }
+    },
+    {
+     "c": "dishes_and_silverware",
+     "n": {
+      "it": "Piatti e Posate",
+      "en": "Dishes And Cutlery",
+      "es": "Platos y cubiertos",
+      "fr": "Assiettes et couverts",
+      "de": "Teller und Besteck"
+     }
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "slug": "villa-anna",
+   "nome": {
+    "it": "Villa Anna",
+    "en": "Villa Anna",
+    "es": "Villa Anna",
+    "fr": "Villa Anna",
+    "de": "Villa Anna"
+   },
+   "citta": "Calascibetta",
+   "cin": "IT086005B4IM3UTVW4",
+   "ospiti": 8,
+   "camere": 4,
+   "bagni": 5,
+   "mq": 190,
+   "letti": [],
+   "checkin": "15:00",
+   "checkout": "10:00",
+   "animali": true,
+   "richiesta": false,
+   "foto": [
+    "https://cdn.krossbooking.com/iflivingstays/images/3/6/17857654506085.jpg"
+   ],
+   "descr": {
+    "it": "Nel cuore della Sicilia, tra le colline di Enna, Villa Anna vi accoglie con piscina privata tra ulivi secolari e il silenzio della campagna. Dependance indipendente in pietra, camere ampie, camini e cucine attrezzate: ideale per famiglie e gruppi numerosi. Tuffi in piscina, aperitivi al tramonto e passeggiate a Calascibetta, borgo normanno di fronte a Enna. A un'ora da Catania, base perfetta per la Sicilia centrale.",
+    "en": "In the heart of Sicily, amongst the hills of Enna, Villa Anna welcomes you with a private swimming pool set amongst centuries-old olive trees and the tranquillity of the countryside. A detached stone annexe, spacious rooms, fireplaces and fully equipped kitchens: ideal for families and large groups. Dips in the pool, aperitifs at sunset and walks to Calascibetta, a Norman village opposite Enna. An hour from Catania, the perfect base for exploring central Sicily.",
+    "es": "En el corazón de Sicilia, entre las colinas de Enna, le espera Villa Anna con piscina privada rodeada de olivos centenarios y la calma del campo. Anexo independiente en piedra, habitaciones amplias, chimeneas y cocinas totalmente equipadas: ideal para familias y grupos numerosos. Zambullidas en la piscina, aperitivos al atardecer y paseos por Calascibetta, el pueblo normando frente a Enna. A una hora de Catania, el punto de partida perfecto para la Sicilia central.",
+    "fr": "Au cœur de la Sicile, dans les collines d'Enna, la Villa Anna vous accueille avec sa piscine privée entourée d'oliviers centenaires et du calme de la campagne. Dépendance en pierre, chambres spacieuses, cheminées et cuisines entièrement équipées: idéale pour familles et grands groupes. Plongeons dans la piscine, apéritifs au coucher du soleil et balades à Calascibetta, village normand face à Enna. À une heure de Catane, point de départ idéal pour la Sicile centrale.",
+    "de": "Im Herzen Siziliens, in den Hügeln von Enna, erwartet Sie Villa Anna mit privatem Pool inmitten jahrhundertealter Olivenbäume und ländlicher Stille. Freistehendes Steinnebengebäude, geräumige Zimmer, Kamine und voll ausgestattete Küchen – ideal für Familien und größere Gruppen. Poolsprünge, Aperitifs bei Sonnenuntergang und Spaziergänge durch Calascibetta, das normannische Dorf gegenüber von Enna. Nur eine Stunde von Catania entfernt, perfekter Ausgangspunkt für Zentralsizilien."
+   },
+   "servizi": [
+    {
+     "c": "pool",
+     "n": {
+      "it": "Piscina",
+      "en": "Swimming Pool",
+      "es": "Piscina",
+      "fr": "Piscine",
+      "de": "Schwimmbad"
+     }
+    },
+    {
+     "c": "private_pool",
+     "n": {
+      "it": "Piscina privata",
+      "en": "Private Pool",
+      "es": "Piscina privada",
+      "fr": "Piscine privée",
+      "de": "Privates Schwimmbad"
+     }
+    },
+    {
+     "c": "air_conditioning",
+     "n": {
+      "it": "Aria condizionata",
+      "en": "Air conditioning",
+      "es": "Aire acondicionado",
+      "fr": "Climatisation",
+      "de": "Klimatisierung"
+     }
+    },
+    {
+     "c": "kitchen",
+     "n": {
+      "it": "Cucina",
+      "en": "Kitchen",
+      "es": "Cocina",
+      "fr": "Cuisine",
+      "de": "Küche"
+     }
+    },
+    {
+     "c": "full_kitchen",
+     "n": {
+      "it": "Cucina completa",
+      "en": "Full kitchen",
+      "es": "Cocina completa",
+      "fr": "Cuisine complète",
+      "de": "Vollständige Küche"
+     }
+    },
+    {
+     "c": "washer",
+     "n": {
+      "it": "Lavatrice",
+      "en": "Washer",
+      "es": "Lavadora",
+      "fr": "Lave-linge",
+      "de": "Waschmaschine"
+     }
+    },
+    {
+     "c": "free_parking",
+     "n": {
+      "it": "Parcheggio gratuito",
+      "en": "Free Parking",
+      "es": "Estacionamiento gratis",
+      "fr": "Parking gratuit",
+      "de": "Kostenloses Parken"
+     }
+    },
+    {
+     "c": "balcony",
+     "n": {
+      "it": "Balcone",
+      "en": "Balcony",
+      "es": "Balcón",
+      "fr": "Balcon",
+      "de": "Balkon"
+     }
+    },
+    {
+     "c": "garden",
+     "n": {
+      "it": "Giardino",
+      "en": "Garden",
+      "es": "Jardín",
+      "fr": "Jardin",
+      "de": "Garten"
+     }
+    },
+    {
+     "c": "outdoor_veranda",
+     "n": {
+      "it": "Veranda all'aperto",
+      "en": "Outdoor Veranda",
+      "es": "Terraza exterior",
+      "fr": "Véranda en plein air",
+      "de": "Außenveranda"
+     }
+    },
+    {
+     "c": "bbq_area",
+     "n": {
+      "it": "Area barbecue",
+      "en": "BBQ Area",
+      "es": "Zona Barbacoa",
+      "fr": "Aire barbecue",
+      "de": "Barbecue-Bereich"
+     }
+    },
+    {
+     "c": "fireplace",
+     "n": {
+      "it": "Caminetto",
+      "en": "Fireplace",
+      "es": "Chimenea",
+      "fr": "Cheminée",
+      "de": "Kamin"
+     }
+    },
+    {
+     "c": "coffeetea_maker",
+     "n": {
+      "it": "Macchina caffè/te",
+      "en": "Coffee/Tea maker",
+      "es": "Cafetera/ Tetera",
+      "fr": "Cafetière/théière",
+      "de": "Kaffee-/Teemaschine"
+     }
+    },
+    {
+     "c": "tv",
+     "n": {
+      "it": "TV",
+      "en": "TV",
+      "es": "TV",
+      "fr": "TV",
+      "de": "Fernseher"
+     }
+    },
+    {
+     "c": "hairdryer",
+     "n": {
+      "it": "Phon",
+      "en": "Hairdryer",
+      "es": "Secador de pelo",
+      "fr": "Sèche-cheveux",
+      "de": "Phon"
+     }
+    },
+    {
+     "c": "cupsglassware",
+     "n": {
+      "it": "Bicchieri",
+      "en": "Cups/glassware",
+      "es": "Copas",
+      "fr": "Verres",
+      "de": "Gläser"
+     }
+    },
+    {
+     "c": "pots_and_pans",
+     "n": {
+      "it": "Pentole e padelle",
+      "en": "Pots and pans",
+      "es": "Ollas y sartenes",
+      "fr": "Casseroles et poêles",
+      "de": "Töpfe und Pfannen"
+     }
+    },
+    {
+     "c": "kitchen_supplies",
+     "n": {
+      "it": "Accessori cucina",
+      "en": "Kitchen supplies",
+      "es": "Accesorios de cocina",
+      "fr": "Accessoires cuisine",
+      "de": "Küchenzubehör"
+     }
+    },
+    {
+     "c": "refrigerator",
+     "n": {
+      "it": "Frigorifero",
+      "en": "Refrigerator",
+      "es": "Nevera",
+      "fr": "Frigo",
+      "de": "Kühlschrank"
+     }
+    },
+    {
+     "c": "smoke_detector",
+     "n": {
+      "it": "Rilevatore di fumo",
+      "en": "Smoke Detector",
+      "es": "Detector de humo",
+      "fr": "Détecteur de fumée",
+      "de": "Rauchmelder"
+     }
+    },
+    {
+     "c": "closets_in_room",
+     "n": {
+      "it": "Armadi in stanza",
+      "en": "Closets in room",
+      "es": "Armarios en la habitación",
+      "fr": "Armoires dans la chambre",
+      "de": "Schränke im Zimmer"
+     }
+    },
+    {
+     "c": "living_room",
+     "n": {
+      "it": "Soggiorno",
+      "en": "Living Room",
+      "es": "Sala de estar",
+      "fr": "Séjour",
+      "de": "Wohnzimmer"
+     }
+    },
+    {
+     "c": "color_television",
+     "n": {
+      "it": "TV a colori",
+      "en": "Color television",
+      "es": "Televisión",
+      "fr": "TV couleur",
+      "de": "Farbfernsehen"
+     }
+    },
+    {
+     "c": "shower",
+     "n": {
+      "it": "Doccia",
+      "en": "Shower",
+      "es": "Ducha",
+      "fr": "Douche",
+      "de": "Dusche"
+     }
+    },
+    {
+     "c": "dining_room",
+     "n": {
+      "it": "Sala da pranzo",
+      "en": "Dining Room",
+      "es": "Comedor",
+      "fr": "Salle à manger",
+      "de": "Speisesaal"
+     }
+    },
+    {
+     "c": "photography",
+     "n": {
+      "it": "Fotografia",
+      "en": "Photography",
+      "es": "Fotografía",
+      "fr": "Photographie",
+      "de": "Fotografie"
+     }
+    },
+    {
+     "c": "outdoor_shower",
+     "n": {
+      "it": "Doccia esterna",
+      "en": "Outdoor Shower",
+      "es": "Ducha exterior",
+      "fr": "Douche extérieure",
+      "de": "Dusche im Freien"
+     }
+    },
+    {
+     "c": "outdoor_grill",
+     "n": {
+      "it": "Griglia all'aperto",
+      "en": "Outdoor grill",
+      "es": "Parrilla al aire libre",
+      "fr": "Barbecue plein air",
+      "de": "Grill im Freien"
+     }
+    },
+    {
+     "c": "self_controlled_heatingcooling_system",
+     "n": {
+      "it": "Riscaldamento / Condizionatore autonomo",
+      "en": "Self-controlled heating/cooling system",
+      "es": "Calefacción / aire acondicionado independiente",
+      "fr": "Chauffage/climatiseur autonome",
+      "de": "Unabhängige Heizung / Klimaanlage"
+     }
+    },
+    {
+     "c": "hangers",
+     "n": {
+      "it": "Appendini",
+      "en": "Hangers",
+      "es": "Perchas",
+      "fr": "Cintres",
+      "de": "Aufhänger"
+     }
+    },
+    {
+     "c": "home_step_free_access",
+     "n": {
+      "it": "Ingresso libero da impedimenti",
+      "en": "Home Step Free Access",
+      "es": "Entrada libre de impedimentos",
+      "fr": "Entrée sans obstacle",
+      "de": "Barrierefreier Zugang"
+     }
+    },
+    {
+     "c": "cribs",
+     "n": {
+      "it": "Culle",
+      "en": "Cribs",
+      "es": "Cunas",
+      "fr": "Berceaux",
+      "de": "Kinderbetten"
+     }
+    },
+    {
+     "c": "cleaning_before_checkout",
+     "n": {
+      "it": "Pulizia prima del pagamento",
+      "en": "Cleaning Before Checkout",
+      "es": "Limpieza antes del check-out",
+      "fr": "Ménage avant le check-out",
+      "de": "Reinigung vor der Bezahlung"
+     }
+    },
+    {
+     "c": "platesglassware",
+     "n": {
+      "it": "Piatti",
+      "en": "Plates/glassware",
+      "es": "Platos",
+      "fr": "Assiettes",
+      "de": "Teller"
+     }
+    },
+    {
+     "c": "fire_alarm",
+     "n": {
+      "it": "Allarme incendio",
+      "en": "Fire alarm",
+      "es": "Alarma de incendios",
+      "fr": "Alarme incendie",
+      "de": "Feueralarm"
+     }
+    },
+    {
+     "c": "hot_water",
+     "n": {
+      "it": "Acqua calda",
+      "en": "Hot Water",
+      "es": "Agua caliente",
+      "fr": "Eau chaude",
+      "de": "Heißes Wasser"
+     }
+    },
+    {
+     "c": "bidet",
+     "n": {
+      "it": "Bidet",
+      "en": "Bidet",
+      "es": "Bidet",
+      "fr": "Bidet",
+      "de": "Bidet"
+     }
+    },
+    {
+     "c": "wide_clearance_to_shower_and_toilet",
+     "n": {
+      "it": "Ampio spazio per doccia e servizi igienici",
+      "en": "Wide Clearance To Shower And Toilet",
+      "es": "Espacio amplio para ducha y servicios igiénicos",
+      "fr": "Amples douche et wc",
+      "de": "Großer Dusch- und Toilettenbereich"
+     }
+    },
+    {
+     "c": "towels",
+     "n": {
+      "it": "Asciugamani",
+      "en": "Towels",
+      "es": "Toallas",
+      "fr": "Serviettes de toilette",
+      "de": "Handtücher"
+     }
+    },
+    {
+     "c": "private_entrance",
+     "n": {
+      "it": "Ingresso privato",
+      "en": "Private Entrance",
+      "es": "Entrada privada",
+      "fr": "Entrée privée",
+      "de": "Privater Eingang"
+     }
+    },
+    {
+     "c": "king_bed",
+     "n": {
+      "it": "Letto matrimoniale",
+      "en": "King bed",
+      "es": "Cama de matrimonio",
+      "fr": "Lit double",
+      "de": "Doppelbett"
+     }
+    },
+    {
+     "c": "plates_and_bowls",
+     "n": {
+      "it": "Piatti e ciotole",
+      "en": "Plates and bowls",
+      "es": "Platos",
+      "fr": "Assiettes et couverts",
+      "de": "Teller und Geschirr"
+     }
+    },
+    {
+     "c": "wide_hallway_clearance",
+     "n": {
+      "it": "Ampio corridio",
+      "en": "Wide Hallway Clearance",
+      "es": "Pasillo ancho",
+      "fr": "Large couloir",
+      "de": "Breiter Korridor"
+     }
+    },
+    {
+     "c": "home_wide_doorway",
+     "n": {
+      "it": "Ampia porta d'ingresso",
+      "en": "Home Wide Doorway",
+      "es": "Entrada amplia",
+      "fr": "Large porte d'entrée",
+      "de": "Breite Zugangstür zu den Gemeinschaftsräumen"
+     }
+    },
+    {
+     "c": "winery_tours",
+     "n": {
+      "it": "Visite alle cantine",
+      "en": "Winery Tours",
+      "es": "Visitas a las bodegas",
+      "fr": "Visites aux caves",
+      "de": "Besichtigung von Weinkellern"
+     }
+    },
+    {
+     "c": "dining_area",
+     "n": {
+      "it": "Sala da pranzo",
+      "en": "Dining Area",
+      "es": "Comedor",
+      "fr": "Salle à manger",
+      "de": "Speisesaal"
+     }
+    },
+    {
+     "c": "seating_area",
+     "n": {
+      "it": "Salotto",
+      "en": "Seating Area",
+      "es": "Sala de estar",
+      "fr": "Salon",
+      "de": "Wohnzimmer"
+     }
+    },
+    {
+     "c": "shampoo",
+     "n": {
+      "it": "Shampoo",
+      "en": "Shampoo",
+      "es": "Champú",
+      "fr": "Shampooing",
+      "de": "Shampoo"
+     }
+    },
+    {
+     "c": "double_beds",
+     "n": {
+      "it": "Letti matrimoniali",
+      "en": "Double beds",
+      "es": "Camas dobles",
+      "fr": "Lits doubles",
+      "de": "Doppelbetten"
+     }
+    },
+    {
+     "c": "walking",
+     "n": {
+      "it": "A passeggio",
+      "en": "Walking",
+      "es": "Paseo",
+      "fr": "Promenades à pied",
+      "de": "Wandern"
+     }
+    },
+    {
+     "c": "first_aid_kit",
+     "n": {
+      "it": "Kit di pronto soccorso",
+      "en": "First Aid Kit",
+      "es": "Kit de primeros auxilios",
+      "fr": "Trousse premiers secours",
+      "de": "Erste-Hilfe-Kasten"
+     }
+    },
+    {
+     "c": "atm_bank",
+     "n": {
+      "it": "Bancomat",
+      "en": "Atm Bank",
+      "es": "Cajero automático",
+      "fr": "Distributeur de billets",
+      "de": "Geldautomat"
+     }
+    },
+    {
+     "c": "path_to_entrance_lit_at_night",
+     "n": {
+      "it": "Ingresso illuminato durante la notte",
+      "en": "Path To Entrance Lit At Night",
+      "es": "Entrada iluminada por la noche",
+      "fr": "Entrée illuminée toute la nuit",
+      "de": "Beleuchteter Eingang bei Nacht"
+     }
+    },
+    {
+     "c": "romantic",
+     "n": {
+      "it": "Romantico",
+      "en": "Romantic",
+      "es": "Romántico",
+      "fr": "Romantique",
+      "de": "Romantisch"
+     }
+    },
+    {
+     "c": "bathroom_step_free_access",
+     "n": {
+      "it": "Bagno libero da impedimenti",
+      "en": "Bathroom Step Free Access",
+      "es": "Baño accesible",
+      "fr": "Salle de bain sans escalier",
+      "de": "Barrierefreies Badezimmer"
+     }
+    },
+    {
+     "c": "shower_only",
+     "n": {
+      "it": "Solo doccia",
+      "en": "Shower only",
+      "es": "Solo ducha",
+      "fr": "Uniquement douche",
+      "de": "Nur Dusche"
+     }
+    },
+    {
+     "c": "pets_allowed",
+     "n": {
+      "it": "Animali domestici permessi",
+      "en": "Pets allowed",
+      "es": "Mascotas permitidas",
+      "fr": "Animaux domestiques bienvenus",
+      "de": "Haustiere erlaubt"
+     }
+    },
+    {
+     "c": "bathroom_amenities",
+     "n": {
+      "it": "Accessori bagno",
+      "en": "Bathroom amenities",
+      "es": "Accesorios de baño",
+      "fr": "Accessoires salle de bain",
+      "de": "Badezimmerzubehör"
+     }
+    },
+    {
+     "c": "smoke_detectors",
+     "n": {
+      "it": "Rilevatori di fumo",
+      "en": "Smoke detectors",
+      "es": "Detectores de furmo",
+      "fr": "Détecteurs de fumée",
+      "de": "Rauchmelder"
+     }
+    },
+    {
+     "c": "scenic_drives",
+     "n": {
+      "it": "Strade panoramiche",
+      "en": "Scenic Drives",
+      "es": "Calle con vistas",
+      "fr": "Routes panoramiques",
+      "de": "Panoramastraßen"
+     }
+    },
+    {
+     "c": "away_from_it_all",
+     "n": {
+      "it": "Lontano da tutto",
+      "en": "Away From It All",
+      "es": "Lejos de todo",
+      "fr": "Isolé",
+      "de": "Weit weg von allem"
+     }
+    },
+    {
+     "c": "enhanced_cleaning",
+     "n": {
+      "it": "Pulizie accurate",
+      "en": "Enhanced cleaning",
+      "es": "Limpieza a fondo",
+      "fr": "Nettoyage approfondi",
+      "de": "Gründliche Reinigung"
+     }
+    },
+    {
+     "c": "fire_extinguisher",
+     "n": {
+      "it": "Estintore",
+      "en": "Fire Extinguisher",
+      "es": "Extintor",
+      "fr": "Extincteur",
+      "de": "Feuerlöscher"
+     }
+    },
+    {
+     "c": "tables_and_chairs",
+     "n": {
+      "it": "Tavolo e sedie",
+      "en": "Tables and chairs",
+      "es": "Mesa y sillas",
+      "fr": "Table et chaises",
+      "de": "Tisch und Stühle"
+     }
+    },
+    {
+     "c": "balconylanaiterrace",
+     "n": {
+      "it": "Balcone/Terrazza",
+      "en": "Balcony/Terrace",
+      "es": "Balcón/Terraza",
+      "fr": "Balcon/terrasse",
+      "de": "Balkon/Terrasse"
+     }
+    },
+    {
+     "c": "private_bathroom",
+     "n": {
+      "it": "Bagno privato",
+      "en": "Private bathroom",
+      "es": "Baño privado",
+      "fr": "Salle de bain privée",
+      "de": "Privates Badezimmer"
+     }
+    },
+    {
+     "c": "family",
+     "n": {
+      "it": "Famiglia",
+      "en": "Family",
+      "es": "Familia",
+      "fr": "Famille",
+      "de": "Familie"
+     }
+    },
+    {
+     "c": "universal_acdc_adaptors",
+     "n": {
+      "it": "Adattatori AC/DC universali",
+      "en": "Universal AC/DC adaptors",
+      "es": "Adaptadores universales de AC/DC",
+      "fr": "Adaptateurs AC/DC",
+      "de": "Universelle AC/DC-Adapter"
+     }
+    },
+    {
+     "c": "museums",
+     "n": {
+      "it": "Musei",
+      "en": "Museums",
+      "es": "Museos",
+      "fr": "Musées",
+      "de": "Museen"
+     }
+    },
+    {
+     "c": "queen_bed",
+     "n": {
+      "it": "Letto queen",
+      "en": "Queen bed",
+      "es": "Cama Queen",
+      "fr": "Lit Queen",
+      "de": "Queen-Bett"
+     }
+    },
+    {
+     "c": "annex_room",
+     "n": {
+      "it": "Dependence",
+      "en": "Annex room",
+      "es": "Dependance",
+      "fr": "Annexe",
+      "de": "Dependence"
+     }
+    },
+    {
+     "c": "naturisme",
+     "n": {
+      "it": "Naturisme",
+      "en": "Naturisme",
+      "es": "Naturisme",
+      "fr": "Naturisme",
+      "de": "Naturisme"
+     }
+    },
+    {
+     "c": "oven",
+     "n": {
+      "it": "Forno",
+      "en": "Kitchen Oven",
+      "es": "Horno",
+      "fr": "Four",
+      "de": "Backofen"
+     }
+    },
+    {
+     "c": "high_speed_wireless",
+     "n": {
+      "it": "WiFi ad alta velocità",
+      "en": "High speed wireless",
+      "es": "WiFi de alta velocidad",
+      "fr": "Wifi haut débit",
+      "de": "High Speed Wifi"
+     }
+    },
+    {
+     "c": "carbon_monoxide_detector",
+     "n": {
+      "it": "Rilevatore di monossido di carbonio",
+      "en": "Carbon Monoxide Detector",
+      "es": "Detector de monóxido de carbono",
+      "fr": "Détecteur de monoxyde de carbone",
+      "de": "Kohlenmonoxid-Detektor"
+     }
+    },
+    {
+     "c": "outdoor_space",
+     "n": {
+      "it": "Spazio esterno",
+      "en": "Outdoor space",
+      "es": "Espacio exterior",
+      "fr": "Espace extérieur",
+      "de": "Platz im Freien"
+     }
+    },
+    {
+     "c": "dish_cleaning_supplies",
+     "n": {
+      "it": "Lava piatti",
+      "en": "Dish-cleaning supplies",
+      "es": "Suministros para lavar platos",
+      "fr": "Produits vaisselle",
+      "de": "Geschirr spülen"
+     }
+    },
+    {
+     "c": "instant_hot_water",
+     "n": {
+      "it": "Doccia calda istantanea",
+      "en": "Instant hot water",
+      "es": "Ducha caliente instantánea",
+      "fr": "Douche chaude instantanée",
+      "de": "Sofortige heiße Dusche"
+     }
+    },
+    {
+     "c": "deck_patio_uncovered",
+     "n": {
+      "it": "Patio scoperto",
+      "en": "Deck Patio Uncovered",
+      "es": "Patio descubierto",
+      "fr": "Patio ouvert",
+      "de": "Außenterrasse"
+     }
+    },
+    {
+     "c": "wheelchair_accessible",
+     "n": {
+      "it": "Accessibile alle sedie a rotelle",
+      "en": "Wheelchair Accessible",
+      "es": "Accesible en silla de ruedas",
+      "fr": "Accessible aux fauteuils roulants",
+      "de": "Zugänglich für Rollstuhlfahrer"
+     }
+    },
+    {
+     "c": "dining_room_seats",
+     "n": {
+      "it": "Sedie stanza da pranzo",
+      "en": "Dining room seats",
+      "es": "Sillas de comedor",
+      "fr": "Chaises de salle à manger",
+      "de": "Esszimmerstühle"
+     }
+    },
+    {
+     "c": "car_recommended",
+     "n": {
+      "it": "Auto consigliata",
+      "en": "Car Recommended",
+      "es": "Coche recomendado",
+      "fr": "Voiture conseillée",
+      "de": "Auto empfohlen"
+     }
+    },
+    {
+     "c": "seating_area_with_sofachair",
+     "n": {
+      "it": "Area seduta con divano/sedie",
+      "en": "Seating area with sofa/chair",
+      "es": "Área de descanso con sofá / sillas",
+      "fr": "Zone de relax avec chaises/canapé",
+      "de": "Sitzecke mit Sofa/Stühlen"
+     }
+    },
+    {
+     "c": "stove",
+     "n": {
+      "it": "Fornelli",
+      "en": "Kitchen Stove",
+      "es": "Fogones",
+      "fr": "Cuisinière",
+      "de": "Herde"
+     }
+    },
+    {
+     "c": "remote_control_television",
+     "n": {
+      "it": "TV con telecomando",
+      "en": "Remote control television",
+      "es": "TV con mando a distancia",
+      "fr": "TV avec télécommande",
+      "de": "Fernseher mit Fernbedienung"
+     }
+    },
+    {
+     "c": "flat_smooth_pathway_to_front_door",
+     "n": {
+      "it": "Percorso alla porta di ingresso pianeggiante",
+      "en": "Flat Smooth Pathway To Front Door",
+      "es": "Camino hasta la entrada sin escalones",
+      "fr": "Entrée et seuil plats",
+      "de": "Flacher Weg zur Eingangstür"
+     }
+    },
+    {
+     "c": "handheld_shower_head",
+     "n": {
+      "it": "Soffione doccia accessibile",
+      "en": "Handheld Shower Head",
+      "es": "Grifo ducha accesible",
+      "fr": "Pommeau de douche PMR",
+      "de": "Zugänglicher Duschkopf"
+     }
+    },
+    {
+     "c": "dishes_and_silverware",
+     "n": {
+      "it": "Piatti e Posate",
+      "en": "Dishes And Cutlery",
+      "es": "Platos y cubiertos",
+      "fr": "Assiettes et couverts",
+      "de": "Teller und Besteck"
+     }
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "slug": "kleos-deluxe-suite",
+   "nome": {
+    "it": "Scala dei Turchi - Kleos Deluxe Suite",
+    "en": "Scala dei Turchi - Kleos Deluxe Suite",
+    "es": "Scala dei Turchi - Kleos Deluxe Suite",
+    "fr": "Scala dei Turchi - Kleos Deluxe Suite",
+    "de": "Scala dei Turchi - Kleos Deluxe Suite"
+   },
+   "citta": "Porto Empedocle",
+   "cin": "IT084028C12RCE46DB",
+   "ospiti": 2,
+   "camere": 1,
+   "bagni": 1,
+   "mq": 23,
+   "letti": [
+    {
+     "tipo": "queen_bed",
+     "n": 1
+    }
+   ],
+   "checkin": "15:00",
+   "checkout": "10:00",
+   "animali": false,
+   "richiesta": false,
+   "foto": [
+    "https://cdn.krossbooking.com/iflivingstays/images/3/7/17863784081052.jpg"
+   ],
+   "descr": {
+    "it": "Ti svegli con la luce che filtra tra le foglie dorate sopra il letto e in 10 minuti sei sulla scogliera bianca più fotografata di Sicilia. Kleos Deluxe Suite è raccolta e curata nei dettagli: testiera in velluto verde smeraldo, doccia cromoterapica in pietra, giardino condiviso con ulivi e palme. Check-in autonomo con card personalizzata, totale privacy. Porto Empedocle è la base ideale per Scala dei Turchi, Valle dei Templi e il mare, in un complesso privato e silenzioso.",
+    "en": "Wake up to light filtering through golden leaves above your bed, and in 10 minutes you're at Sicily's most photographed white cliff. Kleos Deluxe Suite is cosy and carefully designed: emerald velvet headboard, stone chromotherapy shower, shared garden with olive and palm trees. Self check-in with a personal card, total privacy. Porto Empedocle is the ideal base for Scala dei Turchi, the Valley of the Temples and the sea, in a quiet private complex.",
+    "es": "Despiertas con luz filtrándose entre hojas doradas sobre tu cama, y en 10 min estás en el acantilado blanco más fotografiado de Sicilia. Kleos Deluxe Suite es acogedora y cuidada al detalle: cabecero de terciopelo esmeralda, ducha de cromoterapia en piedra, jardín compartido con olivos y palmeras. Check-in autónomo con tarjeta personal, total privacidad. Porto Empedocle es la base ideal para Scala dei Turchi, el Valle de los Templos y el mar, en un complejo privado y tranquilo",
+    "fr": "Réveillez-vous avec la lumière filtrant entre les feuilles dorées au-dessus du lit, et en 10 min vous êtes sur la falaise blanche la plus photographiée de Sicile. La Kleos Deluxe Suite est cosy et soignée: tête de lit velours émeraude, douche à chromothérapie en pierre, jardin partagé avec oliviers et palmiers. Check-in autonome, intimité totale. Porto Empedocle: base idéale pour la Scala dei Turchi, la Vallée des Temples et la mer, en lieu privé et calme",
+    "de": "Wach auf, während Licht durch goldene Blätter über deinem Bett fällt, und sei in 10 Minuten an Siziliens meistfotografierter weißer Klippe. Die Kleos Deluxe Suite ist gemütlich und liebevoll gestaltet: Kopfteil aus smaragdgrünem Samt, Steindusche mit Farbtherapie, gemeinsamer Garten mit Oliven- und Palmbäumen. Self-Check-in mit persönlicher Karte, volle Privatsphäre. Porto Empedocle ist ideal für Scala dei Turchi, das Tal der Tempel und das Meer, in ruhiger, privater Anlage"
+   },
+   "servizi": [
+    {
+     "c": "wireless_internet_connection",
+     "n": {
+      "it": "Internet wireless",
+      "en": "Wi-Fi",
+      "es": "Wifi wireless",
+      "fr": "Internet sans fil",
+      "de": "Internet wireless"
+     }
+    },
+    {
+     "c": "air_conditioning",
+     "n": {
+      "it": "Aria condizionata",
+      "en": "Air conditioning",
+      "es": "Aire acondicionado",
+      "fr": "Climatisation",
+      "de": "Klimatisierung"
+     }
+    },
+    {
+     "c": "free_parking",
+     "n": {
+      "it": "Parcheggio gratuito",
+      "en": "Free Parking",
+      "es": "Estacionamiento gratis",
+      "fr": "Parking gratuit",
+      "de": "Kostenloses Parken"
+     }
+    },
+    {
+     "c": "parking",
+     "n": {
+      "it": "Parcheggio",
+      "en": "Parking",
+      "es": "Aparcamiento",
+      "fr": "Parking",
+      "de": "Parken"
+     }
+    },
+    {
+     "c": "garden",
+     "n": {
+      "it": "Giardino",
+      "en": "Garden",
+      "es": "Jardín",
+      "fr": "Jardin",
+      "de": "Garten"
+     }
+    },
+    {
+     "c": "coffeetea_maker",
+     "n": {
+      "it": "Macchina caffè/te",
+      "en": "Coffee/Tea maker",
+      "es": "Cafetera/ Tetera",
+      "fr": "Cafetière/théière",
+      "de": "Kaffee-/Teemaschine"
+     }
+    },
+    {
+     "c": "tv",
+     "n": {
+      "it": "TV",
+      "en": "TV",
+      "es": "TV",
+      "fr": "TV",
+      "de": "Fernseher"
+     }
+    },
+    {
+     "c": "hairdryer",
+     "n": {
+      "it": "Phon",
+      "en": "Hairdryer",
+      "es": "Secador de pelo",
+      "fr": "Sèche-cheveux",
+      "de": "Phon"
+     }
+    },
+    {
+     "c": "smoke_detector",
+     "n": {
+      "it": "Rilevatore di fumo",
+      "en": "Smoke Detector",
+      "es": "Detector de humo",
+      "fr": "Détecteur de fumée",
+      "de": "Rauchmelder"
+     }
+    },
+    {
+     "c": "closets_in_room",
+     "n": {
+      "it": "Armadi in stanza",
+      "en": "Closets in room",
+      "es": "Armarios en la habitación",
+      "fr": "Armoires dans la chambre",
+      "de": "Schränke im Zimmer"
+     }
+    },
+    {
+     "c": "water_closet",
+     "n": {
+      "it": "Water closet",
+      "en": "Water closet",
+      "es": "Inodoro",
+      "fr": "WC",
+      "de": "WC"
+     }
+    },
+    {
+     "c": "essentials",
+     "n": {
+      "it": "Occorrente essenziale",
+      "en": "Essentials",
+      "es": "Esenciales",
+      "fr": "Les essentiels",
+      "de": "Unverzichtbare Ausrüstung"
+     }
+    },
+    {
+     "c": "beach_view",
+     "n": {
+      "it": "Vista sulla spiaggia",
+      "en": "Beach View",
+      "es": "Vistas al mar",
+      "fr": "Vue sur la plage",
+      "de": "Blick aufs Wasser"
+     }
+    },
+    {
+     "c": "living_room",
+     "n": {
+      "it": "Soggiorno",
+      "en": "Living Room",
+      "es": "Sala de estar",
+      "fr": "Séjour",
+      "de": "Wohnzimmer"
+     }
+    },
+    {
+     "c": "lock_on_bedroom_door",
+     "n": {
+      "it": "Camera da letto con chiusura",
+      "en": "Lock On Bedroom Door",
+      "es": "Dormitorio con cerradura",
+      "fr": "Chambre avec serrure",
+      "de": "Schlafzimmer mit Schließung."
+     }
+    },
+    {
+     "c": "color_television",
+     "n": {
+      "it": "TV a colori",
+      "en": "Color television",
+      "es": "Televisión",
+      "fr": "TV couleur",
+      "de": "Farbfernsehen"
+     }
+    },
+    {
+     "c": "shower",
+     "n": {
+      "it": "Doccia",
+      "en": "Shower",
+      "es": "Ducha",
+      "fr": "Douche",
+      "de": "Dusche"
+     }
+    },
+    {
+     "c": "movies",
+     "n": {
+      "it": "Film",
+      "en": "Movies",
+      "es": "Películas",
+      "fr": "Films",
+      "de": "Film"
+     }
+    },
+    {
+     "c": "sink_in_room",
+     "n": {
+      "it": "Lavandino in stanza",
+      "en": "Sink in-room",
+      "es": "Lavabo en la habitación",
+      "fr": "Lavabo dans la chambre",
+      "de": "Waschbecken im Zimmer"
+     }
+    },
+    {
+     "c": "photography",
+     "n": {
+      "it": "Fotografia",
+      "en": "Photography",
+      "es": "Fotografía",
+      "fr": "Photographie",
+      "de": "Fotografie"
+     }
+    },
+    {
+     "c": "self_controlled_heatingcooling_system",
+     "n": {
+      "it": "Riscaldamento / Condizionatore autonomo",
+      "en": "Self-controlled heating/cooling system",
+      "es": "Calefacción / aire acondicionado independiente",
+      "fr": "Chauffage/climatiseur autonome",
+      "de": "Unabhängige Heizung / Klimaanlage"
+     }
+    },
+    {
+     "c": "luggage_dropoff_allowed",
+     "n": {
+      "it": "Deposito bagagli consentito",
+      "en": "Luggage Dropoff Allowed",
+      "es": "Se permite el almacenamiento de equipaje",
+      "fr": "Dépôt de bagages autorisé",
+      "de": "Gepäckaufbewahrung erlaubt"
+     }
+    },
+    {
+     "c": "hangers",
+     "n": {
+      "it": "Appendini",
+      "en": "Hangers",
+      "es": "Perchas",
+      "fr": "Cintres",
+      "de": "Aufhänger"
+     }
+    },
+    {
+     "c": "duvet",
+     "n": {
+      "it": "Piumone",
+      "en": "Duvet",
+      "es": "Edredón",
+      "fr": "Couette",
+      "de": "Bettdecke"
+     }
+    },
+    {
+     "c": "home_step_free_access",
+     "n": {
+      "it": "Ingresso libero da impedimenti",
+      "en": "Home Step Free Access",
+      "es": "Entrada libre de impedimentos",
+      "fr": "Entrée sans obstacle",
+      "de": "Barrierefreier Zugang"
+     }
+    },
+    {
+     "c": "swimming",
+     "n": {
+      "it": "Nuoto",
+      "en": "Swimming",
+      "es": "Natación",
+      "fr": "Nage",
+      "de": "Schwimmen"
+     }
+    },
+    {
+     "c": "paddle_boating",
+     "n": {
+      "it": "Pedalò",
+      "en": "Paddle Boating",
+      "es": "Paddle Boating",
+      "fr": "Pédalo",
+      "de": "Paddelboot"
+     }
+    },
+    {
+     "c": "non_smoking",
+     "n": {
+      "it": "Non fumatori",
+      "en": "Non-smoking",
+      "es": "No fumadores",
+      "fr": "Non fumeur",
+      "de": "Nichtraucher"
+     }
+    },
+    {
+     "c": "cleaning_before_checkout",
+     "n": {
+      "it": "Pulizia prima del pagamento",
+      "en": "Cleaning Before Checkout",
+      "es": "Limpieza antes del check-out",
+      "fr": "Ménage avant le check-out",
+      "de": "Reinigung vor der Bezahlung"
+     }
+    },
+    {
+     "c": "fire_alarm",
+     "n": {
+      "it": "Allarme incendio",
+      "en": "Fire alarm",
+      "es": "Alarma de incendios",
+      "fr": "Alarme incendie",
+      "de": "Feueralarm"
+     }
+    },
+    {
+     "c": "hot_water",
+     "n": {
+      "it": "Acqua calda",
+      "en": "Hot Water",
+      "es": "Agua caliente",
+      "fr": "Eau chaude",
+      "de": "Heißes Wasser"
+     }
+    },
+    {
+     "c": "ruins",
+     "n": {
+      "it": "Rovine",
+      "en": "Ruins",
+      "es": "Restos",
+      "fr": "Ruines",
+      "de": "Ruinen"
+     }
+    },
+    {
+     "c": "desk",
+     "n": {
+      "it": "Scrivania",
+      "en": "Desk",
+      "es": "Escritorio",
+      "fr": "Bureau",
+      "de": "Schreibtisch"
+     }
+    },
+    {
+     "c": "bidet",
+     "n": {
+      "it": "Bidet",
+      "en": "Bidet",
+      "es": "Bidet",
+      "fr": "Bidet",
+      "de": "Bidet"
+     }
+    },
+    {
+     "c": "wide_clearance_to_shower_and_toilet",
+     "n": {
+      "it": "Ampio spazio per doccia e servizi igienici",
+      "en": "Wide Clearance To Shower And Toilet",
+      "es": "Espacio amplio para ducha y servicios igiénicos",
+      "fr": "Amples douche et wc",
+      "de": "Großer Dusch- und Toilettenbereich"
+     }
+    },
+    {
+     "c": "meal_included_breakfast",
+     "n": {
+      "it": "Colazione inclusa",
+      "en": "Meal included - breakfast",
+      "es": "Desayuno incluido",
+      "fr": "Petit-déjeuner inclus",
+      "de": "Inklusive Frühstück"
+     }
+    },
+    {
+     "c": "towels",
+     "n": {
+      "it": "Asciugamani",
+      "en": "Towels",
+      "es": "Toallas",
+      "fr": "Serviettes de toilette",
+      "de": "Handtücher"
+     }
+    },
+    {
+     "c": "accessible_height_bed",
+     "n": {
+      "it": "Altezza del letto accessibile",
+      "en": "Accessible Height Bed",
+      "es": "Cama con altura accesible",
+      "fr": "Lit accessible PMR",
+      "de": "Zugängliche Betthöhe"
+     }
+    },
+    {
+     "c": "private_entrance",
+     "n": {
+      "it": "Ingresso privato",
+      "en": "Private Entrance",
+      "es": "Entrada privada",
+      "fr": "Entrée privée",
+      "de": "Privater Eingang"
+     }
+    },
+    {
+     "c": "minibar",
+     "n": {
+      "it": "Minibar",
+      "en": "Minibar",
+      "es": "Minibar",
+      "fr": "Frigobar",
+      "de": "Minibar"
+     }
+    },
+    {
+     "c": "home_wide_doorway",
+     "n": {
+      "it": "Ampia porta d'ingresso",
+      "en": "Home Wide Doorway",
+      "es": "Entrada amplia",
+      "fr": "Large porte d'entrée",
+      "de": "Breite Zugangstür zu den Gemeinschaftsräumen"
+     }
+    },
+    {
+     "c": "shampoo",
+     "n": {
+      "it": "Shampoo",
+      "en": "Shampoo",
+      "es": "Champú",
+      "fr": "Shampooing",
+      "de": "Shampoo"
+     }
+    },
+    {
+     "c": "free_moviesvideo",
+     "n": {
+      "it": "Film/Video gratuiti",
+      "en": "Free movies/video",
+      "es": "Film/videos gratuitos",
+      "fr": "Films/vidéos gratuits",
+      "de": "Kostenlose Filme/Videos"
+     }
+    },
+    {
+     "c": "beach",
+     "n": {
+      "it": "Spiaggia",
+      "en": "Beach",
+      "es": "Playa",
+      "fr": "Plage",
+      "de": "Strand"
+     }
+    },
+    {
+     "c": "walking",
+     "n": {
+      "it": "A passeggio",
+      "en": "Walking",
+      "es": "Paseo",
+      "fr": "Promenades à pied",
+      "de": "Wandern"
+     }
+    },
+    {
+     "c": "first_aid_kit",
+     "n": {
+      "it": "Kit di pronto soccorso",
+      "en": "First Aid Kit",
+      "es": "Kit de primeros auxilios",
+      "fr": "Trousse premiers secours",
+      "de": "Erste-Hilfe-Kasten"
+     }
+    },
+    {
+     "c": "atm_bank",
+     "n": {
+      "it": "Bancomat",
+      "en": "Atm Bank",
+      "es": "Cajero automático",
+      "fr": "Distributeur de billets",
+      "de": "Geldautomat"
+     }
+    },
+    {
+     "c": "path_to_entrance_lit_at_night",
+     "n": {
+      "it": "Ingresso illuminato durante la notte",
+      "en": "Path To Entrance Lit At Night",
+      "es": "Entrada iluminada por la noche",
+      "fr": "Entrée illuminée toute la nuit",
+      "de": "Beleuchteter Eingang bei Nacht"
+     }
+    },
+    {
+     "c": "romantic",
+     "n": {
+      "it": "Romantico",
+      "en": "Romantic",
+      "es": "Romántico",
+      "fr": "Romantique",
+      "de": "Romantisch"
+     }
+    },
+    {
+     "c": "high_speed_internet_connection",
+     "n": {
+      "it": "Internet ad alta velocità",
+      "en": "High speed internet connection",
+      "es": "Internet de alta velocidad",
+      "fr": "Internet haut débit",
+      "de": "High-Speed-Internet"
+     }
+    },
+    {
+     "c": "lighted_makeup_mirror",
+     "n": {
+      "it": "Specchio illuminato per trucco",
+      "en": "Lighted makeup mirror",
+      "es": "Espejo de maquillaje iluminado",
+      "fr": "Miroir de maquillage lumineux",
+      "de": "Beleuchteter Make-up-Spiegel"
+     }
+    },
+    {
+     "c": "sports_activities",
+     "n": {
+      "it": "Attività sportive",
+      "en": "Sports Activities",
+      "es": "Actividades deportivas",
+      "fr": "Activités sportive",
+      "de": "Sportliche Aktivitäten"
+     }
+    },
+    {
+     "c": "bathroom_step_free_access",
+     "n": {
+      "it": "Bagno libero da impedimenti",
+      "en": "Bathroom Step Free Access",
+      "es": "Baño accesible",
+      "fr": "Salle de bain sans escalier",
+      "de": "Barrierefreies Badezimmer"
+     }
+    },
+    {
+     "c": "bathroom_amenities",
+     "n": {
+      "it": "Accessori bagno",
+      "en": "Bathroom amenities",
+      "es": "Accesorios de baño",
+      "fr": "Accessoires salle de bain",
+      "de": "Badezimmerzubehör"
+     }
+    },
+    {
+     "c": "scenic_drives",
+     "n": {
+      "it": "Strade panoramiche",
+      "en": "Scenic Drives",
+      "es": "Calle con vistas",
+      "fr": "Routes panoramiques",
+      "de": "Panoramastraßen"
+     }
+    },
+    {
+     "c": "fire_extinguisher",
+     "n": {
+      "it": "Estintore",
+      "en": "Fire Extinguisher",
+      "es": "Extintor",
+      "fr": "Extincteur",
+      "de": "Feuerlöscher"
+     }
+    },
+    {
+     "c": "tables_and_chairs",
+     "n": {
+      "it": "Tavolo e sedie",
+      "en": "Tables and chairs",
+      "es": "Mesa y sillas",
+      "fr": "Table et chaises",
+      "de": "Tisch und Stühle"
+     }
+    },
+    {
+     "c": "historic",
+     "n": {
+      "it": "Storico",
+      "en": "Historic",
+      "es": "Histórico",
+      "fr": "Historique",
+      "de": "Historisch"
+     }
+    },
+    {
+     "c": "tourist_attractions",
+     "n": {
+      "it": "Attrazioni turistiche",
+      "en": "Tourist Attractions",
+      "es": "Atracciones turísticas",
+      "fr": "Attractions touristiques",
+      "de": "Touristische Attraktionen"
+     }
+    },
+    {
+     "c": "complimentary_high_speed_internet_in_room",
+     "n": {
+      "it": "Internet ad alta velocità in camera",
+      "en": "Complimentary high speed internet in room",
+      "es": "Internet de alta velocidad en la habitación",
+      "fr": "Internet haut débit dans la chambre",
+      "de": "High-Speed-Internet im Zimmer"
+     }
+    },
+    {
+     "c": "modem",
+     "n": {
+      "it": "Modem",
+      "en": "Modem",
+      "es": "Módem",
+      "fr": "Modem",
+      "de": "Modem"
+     }
+    },
+    {
+     "c": "bedroom_wide_doorway",
+     "n": {
+      "it": "Ampia porta della camera da letto",
+      "en": "Bedroom Wide Doorway",
+      "es": "Puerta de la habitación ancha",
+      "fr": "Chambre à porte large",
+      "de": "Breite Badezimmertür"
+     }
+    },
+    {
+     "c": "private_bathroom",
+     "n": {
+      "it": "Bagno privato",
+      "en": "Private bathroom",
+      "es": "Baño privado",
+      "fr": "Salle de bain privée",
+      "de": "Privates Badezimmer"
+     }
+    },
+    {
+     "c": "family",
+     "n": {
+      "it": "Famiglia",
+      "en": "Family",
+      "es": "Familia",
+      "fr": "Famille",
+      "de": "Familie"
+     }
+    },
+    {
+     "c": "museums",
+     "n": {
+      "it": "Musei",
+      "en": "Museums",
+      "es": "Museos",
+      "fr": "Musées",
+      "de": "Museen"
+     }
+    },
+    {
+     "c": "queen_bed",
+     "n": {
+      "it": "Letto queen",
+      "en": "Queen bed",
+      "es": "Cama Queen",
+      "fr": "Lit Queen",
+      "de": "Queen-Bett"
+     }
+    },
+    {
+     "c": "naturisme",
+     "n": {
+      "it": "Naturisme",
+      "en": "Naturisme",
+      "es": "Naturisme",
+      "fr": "Naturisme",
+      "de": "Naturisme"
+     }
+    },
+    {
+     "c": "chair_provided_with_desk",
+     "n": {
+      "it": "Sedia e scrivania",
+      "en": "Chair provided with desk",
+      "es": "Silla y escritorio",
+      "fr": "Bureau et chaises",
+      "de": "Stuhl und Schreibtisch"
+     }
+    },
+    {
+     "c": "high_speed_wireless",
+     "n": {
+      "it": "WiFi ad alta velocità",
+      "en": "High speed wireless",
+      "es": "WiFi de alta velocidad",
+      "fr": "Wifi haut débit",
+      "de": "High Speed Wifi"
+     }
+    },
+    {
+     "c": "carbon_monoxide_detector",
+     "n": {
+      "it": "Rilevatore di monossido di carbonio",
+      "en": "Carbon Monoxide Detector",
+      "es": "Detector de monóxido de carbono",
+      "fr": "Détecteur de monoxyde de carbone",
+      "de": "Kohlenmonoxid-Detektor"
+     }
+    },
+    {
+     "c": "outdoor_space",
+     "n": {
+      "it": "Spazio esterno",
+      "en": "Outdoor space",
+      "es": "Espacio exterior",
+      "fr": "Espace extérieur",
+      "de": "Platz im Freien"
+     }
+    },
+    {
+     "c": "instant_hot_water",
+     "n": {
+      "it": "Doccia calda istantanea",
+      "en": "Instant hot water",
+      "es": "Ducha caliente instantánea",
+      "fr": "Douche chaude instantanée",
+      "de": "Sofortige heiße Dusche"
+     }
+    },
+    {
+     "c": "car_recommended",
+     "n": {
+      "it": "Auto consigliata",
+      "en": "Car Recommended",
+      "es": "Coche recomendado",
+      "fr": "Voiture conseillée",
+      "de": "Auto empfohlen"
+     }
+    },
+    {
+     "c": "wide_clearance_to_bed",
+     "n": {
+      "it": "Ampia distanza dal letto",
+      "en": "Wide Clearance To Bed",
+      "es": "Gran distancia de la cama",
+      "fr": "Ample distance du lit",
+      "de": "Großer Bettabstand"
+     }
+    },
+    {
+     "c": "bedroom_step_free_access",
+     "n": {
+      "it": "Accesso alla camera da letto libero da impedimenti",
+      "en": "Bedroom Step Free Access",
+      "es": "Habitación accesible",
+      "fr": "Chambre sans escalier",
+      "de": "Accesso alla camera da letto libero da impedimenti"
+     }
+    },
+    {
+     "c": "street_parking",
+     "n": {
+      "it": "Parcheggio in strada",
+      "en": "Street Parking",
+      "es": "Estacionamiento en la calle",
+      "fr": "Stationnement dans la rue",
+      "de": "Parken auf der Straße"
+     }
+    },
+    {
+     "c": "safe",
+     "n": {
+      "it": "Cassaforte",
+      "en": "Safe",
+      "es": "Caja fuerte",
+      "fr": "Coffre fort",
+      "de": "Safe"
+     }
+    },
+    {
+     "c": "flat_smooth_pathway_to_front_door",
+     "n": {
+      "it": "Percorso alla porta di ingresso pianeggiante",
+      "en": "Flat Smooth Pathway To Front Door",
+      "es": "Camino hasta la entrada sin escalones",
+      "fr": "Entrée et seuil plats",
+      "de": "Flacher Weg zur Eingangstür"
+     }
+    },
+    {
+     "c": "common_space_step_free_access",
+     "n": {
+      "it": "Spazi comuni liberi da impedimenti",
+      "en": "Common Space Step Free Access",
+      "es": "Espacios comunes libres de impedimentos",
+      "fr": "Accès aux espaces communs sans escalier",
+      "de": "Gemeinsame Räume ungehindert"
+     }
+    }
+   ]
+  }
+ ]
+}

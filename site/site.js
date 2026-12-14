@@ -22,5 +22,14 @@ d.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;
 /* mail forms */
 d.querySelectorAll('form[data-to]').forEach(function(f){f.onsubmit=function(e){e.preventDefault();
 var b=[];[].forEach.call(f.elements,function(x){if(x.name&&x.value)b.push(x.getAttribute('data-l')+': '+x.value)});
+var w=f.getAttribute('data-wa');if(w){window.open('https://wa.me/'+w+'?text='+encodeURIComponent(f.getAttribute('data-s')+'\n\n'+b.join('\n')),'_blank','noopener');return}
 location.href='mailto:'+f.getAttribute('data-to')+'?subject='+encodeURIComponent(f.getAttribute('data-s'))+'&body='+encodeURIComponent(b.join('\n'))}});
+/* ricerca: porta al Booking Engine Kross con date, ospiti e destinazione */
+d.querySelectorAll('form[data-be]').forEach(function(f){var fr=f.elements.from,to=f.elements.to,p=function(n){return n<10?'0'+n:''+n},iso=function(t){return t.getFullYear()+'-'+p(t.getMonth()+1)+'-'+p(t.getDate())},nx=function(v){var n=new Date(v+'T12:00:00');n.setDate(n.getDate()+1);return iso(n)};
+fr.min=iso(new Date());to.min=nx(fr.min);
+fr.addEventListener('change',function(){if(fr.value){to.min=nx(fr.value);if(!to.value||to.value<=fr.value)to.value=nx(fr.value)}});
+f.onsubmit=function(e){e.preventDefault();var q=[],c=f.elements.city.value;
+if(fr.value&&to.value&&to.value>fr.value)q.push('from='+fr.value,'to='+to.value);
+q.push('guests_rooms='+(f.elements.guests.value||'2')+',0;');if(c)q.push('city='+encodeURIComponent(c));
+location.href=f.action+'?'+q.join('&')}});
 })();

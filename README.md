@@ -8,3 +8,29 @@ Sito di Living Stays e Living Experiences (livingstays.vercel.app).
 Collegato a Vercel il 6 novembre 2026.
 
 - `tools/blog/` — testi tradotti degli articoli (EN/DE/ES/FR) e script che genera le pagine del blog: `python3 tools/blog/build_blog_i18n.py site`
+
+## Le case arrivano da KrossBooking
+
+Le schede della pagina Strutture e della home e le pagine delle singole case
+(`/strutture/<casa>/`, `/en/stays/<casa>/` …) si costruiscono dai dati di Kross:
+nome sul Booking Engine, foto, descrizione per lingua, dotazioni, ospiti, camere, bagni,
+letti, orari, animali, CIN. **Per cambiarli si cambiano su Kross, non nel codice.**
+
+- **Quali case compaiono:** quelle pubblicate sul Booking Engine (`iflivingstays.kross.travel`),
+  spuntate in Kross → Utilità → Servizi Esterni e con almeno una foto. «Solo su richiesta»
+  sul Booking Engine = sul sito la richiesta va su WhatsApp/email.
+- **Prezzi e pagamento** non stanno sul sito: «Verifica prezzo e prenota» apre la casa sul
+  Booking Engine con date e ospiti già inseriti.
+- **Collegamento:** `api/case.js` (case) e `api/calendario.js` (notti occupate) chiedono a Kross
+  attraverso il gateway Mattone. Servono due impostazioni del progetto Vercel, in Production e
+  Preview: `MATTONE_GATEWAY_URL` e `KROSS_STUDENT_TOKEN` (è una password: mai nel codice).
+  Le risposte restano in cache (30 minuti le case, 5 il calendario): Kross accetta poche
+  richieste al minuto, non togliere la cache.
+- **Aggiornamento:** il browser chiede `/api/case` e ridisegna schede e pagine se su Kross è
+  cambiato qualcosa. Per riscrivere anche le pagine statiche (Google, nuove case con un indirizzo
+  proprio): `node tools/kross/genera.js --da-sito https://livingstays.vercel.app`, poi ramo e PR.
+  Senza `--da-sito` usa l'ultima fotografia (`tools/kross/case.json`).
+- Una casa nuova ancora senza pagina statica si apre lo stesso: l'indirizzo viene servito dalla
+  pagina `…/casa/`, che la disegna dai dati vivi (vedi `rewrites` in `vercel.json`).
+- `site/case.js` disegna schede, pagina della casa, calendario e riquadro di prenotazione,
+  nelle 5 lingue; lo stile sta in fondo a `site/s.css` (blocco «case da Kross»).
