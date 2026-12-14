@@ -147,7 +147,7 @@ function detail(c, list) {
   for (const l of LANGS) urls[l] = R.url(c, l);
   for (const l of LANGS) {
     const m = R.meta(c, l);
-    write(pageFile(urls[l]), pageFromListing(l, urls, m.titolo, m.descrizione, m.immagine, R.dettaglio(c, list, l)));
+    write(pageFile(urls[l]), pageFromListing(l, urls, m.titolo, m.descrizione, m.immagine, R.dettaglio(c, list, l), R.schema(c, l, ORIGIN)));
   }
   return Object.values(urls);
 }

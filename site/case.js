@@ -288,9 +288,34 @@
   }
 
   // ─── testi per la testata della pagina (usati da tools/kross/genera.js) ──
+  var TIPO = { it: 'Casa vacanza', en: 'Holiday rental', es: 'Alquiler vacacional', fr: 'Location de vacances', de: 'Ferienunterkunft' };
+  var A = { it: 'a', en: 'in', es: 'en', fr: 'à', de: 'in' };
   function meta(c, lang) {
-    var d = breve(descr(c, lang).replace(/\n/g, ' '), 155);
-    return { titolo: nome(c, lang) + (c.citta ? ' — ' + c.citta : '') + ' | Living Stays', descrizione: d || nome(c, lang), immagine: c.foto[0] };
+    var d = breve(descr(c, lang).replace(/\n/g, ' '), 155), n = nome(c, lang), tipo = TIPO[lang] || TIPO.it;
+    // La città entra nel titolo una volta sola: se il nome la contiene già non si ripete.
+    var titolo = (c.citta && n.indexOf(c.citta) < 0) ? n + ' — ' + tipo + ' ' + (A[lang] || 'a') + ' ' + c.citta : n + ' — ' + tipo;
+    return { titolo: titolo + ' | Living Stays', descrizione: d || n, immagine: c.foto[0] };
+  }
+
+  // ─── dati strutturati schema.org per Google (usati da tools/kross/genera.js) ──
+  function schema(c, lang, origin) {
+    var o = {
+      '@context': 'https://schema.org', '@type': 'Accommodation',
+      name: nome(c, lang), url: origin + url(c, lang),
+      description: breve(descr(c, lang).replace(/\n/g, ' '), 300),
+      image: (c.foto || []).slice(0, 8),
+      address: { '@type': 'PostalAddress', addressLocality: c.citta, addressRegion: 'Sicilia', addressCountry: 'IT' },
+      provider: { '@type': 'Organization', '@id': origin + '/#org', name: 'Living Stays', url: origin + '/' }
+    };
+    if (c.ospiti) o.occupancy = { '@type': 'QuantitativeValue', maxValue: c.ospiti };
+    if (c.camere) o.numberOfBedrooms = c.camere;
+    if (c.bagni) o.numberOfBathroomsTotal = c.bagni;
+    if (c.mq) o.floorSize = { '@type': 'QuantitativeValue', value: c.mq, unitCode: 'MTK' };
+    if (typeof c.animali === 'boolean') o.petsAllowed = c.animali;
+    if (c.cin) o.identifier = { '@type': 'PropertyValue', name: 'CIN', value: c.cin };
+    var s = (c.servizi || []).map(function (x) { return { '@type': 'LocationFeatureSpecification', name: (x.n && (x.n[lang] || x.n.it)) || x.c, value: true }; });
+    if (s.length) o.amenityFeature = s;
+    return '<script type="application/ld+json">' + JSON.stringify(o).replace(/</g, '\\u003c') + '</script>';
   }
 
   // ─── browser ────────────────────────────────────────────────────────────
@@ -496,7 +521,7 @@
 
   return {
     LANGS: LANGS, BASE: BASE, T: T,
-    grid: grid, card: card, dettaglio: dettaglio, nonTrovata: nonTrovata, meta: meta, hash: hash, beUrl: beUrl, url: url, nome: nome,
+    grid: grid, card: card, dettaglio: dettaglio, nonTrovata: nonTrovata, meta: meta, schema: schema, hash: hash, beUrl: beUrl, url: url, nome: nome,
     citta: citta, opzioniCitta: opzioniCitta,
     avvia: avvia
   };
