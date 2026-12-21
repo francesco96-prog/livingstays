@@ -5,35 +5,49 @@ import en_posts, de_posts, es_posts, fr_posts
 SITE = sys.argv[1]
 B = "https://living-stays.com"
 
-# Italian originals: slug, image, minutes (order = blog order)
-IT = [("cin-cir-affitti-brevi-sicilia", "/img/p/pantano-2.webp", 6),
+# Italian originals: slug, image, minutes (order = blog order, newest first)
+IT = [("gestione-affitti-brevi-catania-property-manager-costi", "/img/p/pantano-5.webp", 7),
+      ("cin-cir-affitti-brevi-sicilia", "/img/p/pantano-2.webp", 6),
       ("tasse-affitti-brevi-2026-cedolare-secca", "/img/p/kleos-3.webp", 5),
       ("quanto-si-guadagna-affitto-breve-catania", "/img/p/pantano-1.webp", 6),
       ("cosa-fa-un-co-host-quanto-costa", "/img/p/villa-2.webp", 5),
       ("airbnb-o-booking-dove-pubblicare", "/img/p/kleos-1.webp", 5)]
 
+# Publication date of the articles that came after the first five (5 November 2026)
+DATES = {"gestione-affitti-brevi-catania-property-manager-costi": "2026-12-21"}
+MONTHS = {
+ "it": "gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre".split(),
+ "en": "January February March April May June July August September October November December".split(),
+ "es": "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split(),
+ "fr": "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split(),
+ "de": "Januar Februar März April Mai Juni Juli August September Oktober November Dezember".split()}
+def iso(it_slug): return DATES.get(it_slug, "2026-11-05")
+def date(lang, it_slug):
+    y, m, d = iso(it_slug).split("-"); d = int(d); m = MONTHS[lang][int(m) - 1]
+    return {"es": f"{d} de {m} de {y}", "de": f"{d}. {m} {y}"}.get(lang, f"{d} {m} {y}")
+
 EN = {p["it"]: dict(slug=p["en"], title=p["title"], desc=p["desc"], body=p["body"]) for p in en_posts.POSTS}
 
 L = {
- "en": dict(posts=EN, contact=("/en/contact/", "Contact"), owners="/en/owners/", explore="Explore", date="5 November 2026",
+ "en": dict(posts=EN, contact=("/en/contact/", "Contact"), owners="/en/owners/", explore="Explore", seo="Short-term rentals in Sicily: owner guides | Living Stays",
    readnext="Read next", allart="All articles", gtitle="Owner guides",
    glede="Rules, taxes, earnings and management: everything you need to know to rent short-term in Sicily, explained clearly.",
    gdesc="Practical guides for owners renting short-term in Sicily: CIN and CIR, taxes, earnings, co-hosting, Airbnb and Booking.com.",
    cta=("Own a property in Sicily?", "We’ll give you a free estimate of its rental potential and explain how we would manage it, with no obligation.", "Request a free valuation",
         "Hi, I read your blog and would like a valuation for my property")),
- "de": dict(posts=de_posts.POSTS, contact=("/de/kontakt/", "Kontakt"), owners="/de/eigentuemer/", explore="Entdecken", date="5. November 2026",
+ "de": dict(posts=de_posts.POSTS, contact=("/de/kontakt/", "Kontakt"), owners="/de/eigentuemer/", explore="Entdecken", seo="Ferienvermietung auf Sizilien: Ratgeber für Eigentümer | Living Stays",
    readnext="Weiterlesen", allart="Alle Artikel", gtitle="Ratgeber für Eigentümer",
    glede="Vorschriften, Steuern, Einnahmen und Verwaltung: alles, was Sie für die Kurzzeitvermietung in Sizilien wissen müssen, klar erklärt.",
    gdesc="Praxisratgeber für Eigentümer mit Kurzzeitvermietung in Sizilien: CIN und CIR, Steuern, Einnahmen, Co-Gastgeber, Airbnb und Booking.com.",
    cta=("Sie besitzen eine Immobilie in Sizilien?", "Wir schätzen kostenlos das Vermietungspotenzial und erklären Ihnen, wie wir sie verwalten würden – unverbindlich.", "Kostenlose Bewertung anfragen",
         "Hallo, ich habe Ihren Blog gelesen und möchte eine Bewertung meiner Immobilie")),
- "es": dict(posts=es_posts.POSTS, contact=("/es/contacto/", "Contacto"), owners="/es/propietarios/", explore="Explorar", date="5 de noviembre de 2026",
+ "es": dict(posts=es_posts.POSTS, contact=("/es/contacto/", "Contacto"), owners="/es/propietarios/", explore="Explorar", seo="Alquiler vacacional en Sicilia: guías para propietarios | Living Stays",
    readnext="Sigue leyendo", allart="Todos los artículos", gtitle="Guías para propietarios",
    glede="Normativa, impuestos, ingresos y gestión: todo lo que necesitas saber para alquilar a corto plazo en Sicilia, explicado con claridad.",
    gdesc="Guías prácticas para propietarios con alquiler vacacional en Sicilia: CIN y CIR, impuestos, ingresos, coanfitriones, Airbnb y Booking.com.",
    cta=("¿Tienes un inmueble en Sicilia?", "Te damos una estimación gratuita de su potencial de alquiler y te explicamos cómo lo gestionaríamos, sin compromiso.", "Solicita una valoración gratuita",
         "Hola, he leído vuestro blog y quiero una valoración de mi inmueble")),
- "fr": dict(posts=fr_posts.POSTS, contact=("/fr/contact/", "Contact"), owners="/fr/proprietaires/", explore="Explorer", date="5 novembre 2026",
+ "fr": dict(posts=fr_posts.POSTS, contact=("/fr/contact/", "Contact"), owners="/fr/proprietaires/", explore="Explorer", seo="Location courte durée en Sicile : guides propriétaires | Living Stays",
    readnext="À lire aussi", allart="Tous les articles", gtitle="Guides pour propriétaires",
    glede="Règles, impôts, revenus et gestion : tout ce qu’il faut savoir pour louer en courte durée en Sicile, expliqué clairement.",
    gdesc="Guides pratiques pour les propriétaires en location courte durée en Sicile : CIN et CIR, impôts, revenus, co-hosting, Airbnb et Booking.com.",
@@ -67,7 +81,7 @@ def footer_langs(u):
 
 def set_langs(html, u, cur):
     html = re.sub(r'(<details class="lang"><summary>[^<]*</summary><div>).*?(</div></details>)', lambda m: m.group(1) + switcher(u, cur) + m.group(2), html, count=1, flags=re.S)
-    html = re.sub(r'(<h4 style="margin-top:20px">[^<]*</h4>).*?(</div></div><small>)', lambda m: m.group(1) + footer_langs(u) + m.group(2), html, count=1, flags=re.S)
+    html = re.sub(r'(<h4>[^<]*</h4>)(?:<a href="[^"]*" lang="[^"]*">[^<]*</a>)+(</div></div><small>)', lambda m: m.group(1) + footer_langs(u) + m.group(2), html, count=1, flags=re.S)
     return html
 
 def set_alternates(html, u, cur_url):
@@ -89,7 +103,17 @@ def add_blog_link(html, lang, on=False):
 def card(lang, it_slug, img, mins):
     p = L[lang]["posts"][it_slug]
     return (f'<a class="bcard rv" href="/{lang}/blog/{p["slug"]}/"><div class="im"><img src="{img}" alt="{p["title"]}" loading="lazy" decoding="async"></div>'
-            f'<div class="bd"><span class="k">{L[lang]["date"]} · {mins} min</span><h3>{p["title"]}</h3><p>{p["desc"]}</p></div></a>')
+            f'<div class="bd"><span class="k">{date(lang, it_slug)} · {mins} min</span><h3>{p["title"]}</h3><p>{p["desc"]}</p></div></a>')
+
+def set_cards(html, cards):
+    """Replace the article cards of the (only) grid of a page."""
+    return re.sub(r'(<div class="bgrid">)(?:<a class="bcard rv".*?</a>)*(</div>)', lambda m: m.group(1) + cards + m.group(2), html, count=1, flags=re.S)
+
+def card_it(it_slug, img, mins):
+    s = rd(f"blog/{it_slug}/index.html")
+    t = re.search(r"<h1>(.*?)</h1>", s).group(1); d = re.search(r'<meta name="description" content="(.*?)">', s).group(1)
+    return (f'<a class="bcard rv" href="/blog/{it_slug}/"><div class="im"><img src="{img}" alt="{t}" loading="lazy" decoding="async"></div>'
+            f'<div class="bd"><span class="k">{date("it", it_slug)} · {mins} min</span><h3>{t}</h3><p>{d}</p></div></a>')
 
 def chrome(lang, u):
     owners = rd(L[lang]["owners"].strip("/") + "/index.html")
@@ -101,10 +125,11 @@ def chrome(lang, u):
     return set_langs(hdr, u, lang), set_langs(ftr, u, lang)
 
 def page(tpl, lang, title, desc, u, cur_url, img, og_type, main, ld=None):
+    title = title if "| Living Stays" in title else title + " — Living Stays"
     s = tpl.replace('<html lang="it">', f'<html lang="{lang}">')
     s = re.sub(r'<title>.*?</title>.*?(<link rel="icon")', lambda m:
-        f'<title>{title} — Living Stays</title><meta name="description" content="{desc}">'
-        f'<meta property="og:title" content="{title} — Living Stays"><meta property="og:description" content="{desc}">'
+        f'<title>{title}</title><meta name="description" content="{desc}">'
+        f'<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">'
         f'<meta property="og:image" content="{B}{img}"><meta property="og:type" content="{og_type}">'
         + (f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>' if ld else '') + m.group(1), s, count=1, flags=re.S)
     s = set_alternates(s, u, cur_url)
@@ -116,7 +141,7 @@ for lang, c in L.items():
     for i, (it_slug, img, mins) in enumerate(IT):
         p = c["posts"][it_slug]; u = urls_for(it_slug); cur = u[lang]
         ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["desc"],
-              "datePublished": "2026-11-05", "dateModified": "2026-11-06", "image": B + img, "inLanguage": lang,
+              "datePublished": iso(it_slug), "dateModified": DATES.get(it_slug, "2026-11-06"), "image": B + img, "inLanguage": lang,
               "author": {"@type": "Organization", "name": "Living Stays"},
               "publisher": {"@type": "Organization", "name": "Living Stays", "logo": {"@type": "ImageObject", "url": B + "/img/lion.png"}},
               "mainEntityOfPage": B + cur}
@@ -124,7 +149,7 @@ for lang, c in L.items():
         cta = (f'<div class="cta"><h3>{h3}</h3><p>{ptxt}</p><div class="row"><a class="btn" href="{c["owners"]}#form">{btn} <span aria-hidden="true">→</span></a>'
                f'<a class="btn o" href="https://wa.me/393928896029?text={__import__("urllib.parse").parse.quote(wa)}">WhatsApp</a></div></div>')
         others = [x for x in IT if x[0] != it_slug][:3]
-        main = (f'<main><article class="post"><header class="ph"><div class="w"><a class="eb" href="/{lang}/blog/" style="justify-content:center">Blog · {c["date"]} · {mins} min</a>'
+        main = (f'<main><article class="post"><header class="ph"><div class="w"><a class="eb" href="/{lang}/blog/" style="justify-content:center">Blog · {date(lang, it_slug)} · {mins} min</a>'
                 f'<h1>{p["title"]}</h1></div></header><div class="w pw"><div class="pimg"><img src="{img}" alt="{p["title"]}" decoding="async"></div>'
                 f'<div class="pbody">{p["body"]}{cta}</div></div></article>'
                 f'<section class="sec alt"><div class="w"><h2 class="st c">{c["readnext"]}</h2><div class="bgrid">{"".join(card(lang, *x) for x in others)}</div></div></section></main>')
@@ -134,7 +159,7 @@ for lang, c in L.items():
     u = urls_for(None)
     main = (f'<main><section class="ph"><div class="w"><span class="eb">Blog</span><h1>{c["gtitle"]}</h1><p class="lede">{c["glede"]}</p></div></section>'
             f'<section class="sec" style="padding-top:20px"><div class="w"><div class="bgrid">{"".join(card(lang, *x) for x in IT)}</div></div></section></main>')
-    wr(f"{lang}/blog/index.html", page(rd("blog/index.html"), lang, c["gtitle"], c["gdesc"], u, u[lang], "/img/p/kleos-1.webp", "website", main))
+    wr(f"{lang}/blog/index.html", page(rd("blog/index.html"), lang, c["seo"], c["gdesc"], u, u[lang], "/img/p/kleos-1.webp", "website", main))
     new_urls.append(u[lang])
     # existing pages of this language: Blog link; owners page: guides section
     for root, _, files in os.walk(os.path.join(SITE, lang)):
@@ -148,12 +173,17 @@ for lang, c in L.items():
                        f'<div class="bgrid">{"".join(card(lang, *x) for x in IT[:3])}</div><div class="c" style="margin-top:36px">'
                        f'<a class="btn o" href="/{lang}/blog/">{c["allart"]} <span aria-hidden="true">→</span></a></div></div></section>')
                 s = s.replace('</main>', sec + '</main>', 1)
+            if "/" + rel.replace(os.sep, "/").rsplit("index.html", 1)[0] == c["owners"]:
+                s = set_cards(s, "".join(card(lang, *x) for x in IT[:3]))
             wr(rel, s)
 
-# Italian blog pages: full alternates + switchers
+# Italian blog pages: full alternates + switchers + cards (blog index, "Leggi anche", Proprietari)
 for it_slug in [None] + [x[0] for x in IT]:
     u = urls_for(it_slug); rel = u["it"].strip("/") + "/index.html"
-    wr(rel, set_langs(set_alternates(rd(rel), u, u["it"]), u, "it"))
+    cards = IT if it_slug is None else [x for x in IT if x[0] != it_slug][:3]
+    wr(rel, set_cards(set_langs(set_alternates(rd(rel), u, u["it"]), u, "it"), "".join(card_it(*x) for x in cards)))
+    new_urls.append(u["it"])
+wr("proprietari/index.html", set_cards(rd("proprietari/index.html"), "".join(card_it(*x) for x in IT[:3])))
 
 sm = rd("sitemap.xml")
 add = ''.join(f'<url><loc>{B}{x}</loc></url>' for x in new_urls if f'{B}{x}<' not in sm)
