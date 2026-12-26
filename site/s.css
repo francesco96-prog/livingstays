@@ -305,3 +305,20 @@ mark.todo{background:#ffe3e3;color:#8a1c1c;padding:1px 6px;border-radius:4px}
 @media (min-width:1600px){.cs-ph-m img{object-position:50% 60%}}
 @media (min-width:2200px){.cs-ph-m img{object-position:50% 50%}}
 /* === fine case da Kross === */
+
+/* schede esperienze: carosello, voci apribili, riquadro prenota */
+.car{position:relative;border-radius:18px;overflow:hidden;background:var(--night)}
+.car-t{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.car-t::-webkit-scrollbar{display:none}
+.car-t figure{flex:0 0 100%;margin:0;scroll-snap-align:start}
+.car-t img{width:100%;aspect-ratio:16/8;object-fit:cover;object-position:50% 60%}
+.car-b{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border:0;border-radius:50%;background:rgba(251,248,242,.92);color:var(--ink);font:400 28px/1 var(--f);cursor:pointer}
+.car-b.p{left:16px}.car-b.n{right:16px}
+.car-c{position:absolute;right:18px;bottom:16px;padding:4px 12px;border-radius:99px;background:rgba(28,20,14,.72);color:#fff;font-size:13px}
+.ac{border-top:1px solid var(--line)}.ac:last-of-type{border-bottom:1px solid var(--line)}
+.ac summary{padding:18px 0;cursor:pointer;font-family:var(--s);font-size:23px}.ac div{padding:0 0 18px}
+.xbox{position:sticky;top:100px;padding:28px;border:1px solid var(--line);border-radius:16px;background:var(--paper)}
+.xbox .btn{margin:18px 0 12px;justify-content:center;width:100%}.xbox .xpr{margin:16px 0;font-family:var(--s);font-size:26px}.xbox .hl{grid-template-columns:1fr}
+.td{display:inline-block;padding:1px 10px;border-radius:6px;background:var(--light);color:var(--ink);font:400 14px var(--f)}
+@media (max-width:700px){.car-t img{aspect-ratio:4/3}.car-b{width:40px;height:40px}}
+@media (max-width:960px){.xbox{position:static}}
