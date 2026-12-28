@@ -6,7 +6,8 @@ SITE = sys.argv[1]
 B = "https://living-stays.com"
 
 # Italian originals: slug, image, minutes (order = blog order, newest first)
-IT = [("gestione-affitti-brevi-catania-property-manager-costi", "/img/p/pantano-5.webp", 7),
+IT = [("tassa-di-soggiorno-catania-affitti-brevi", "/img/p/pantano-3.webp", 6),
+      ("gestione-affitti-brevi-catania-property-manager-costi", "/img/p/pantano-5.webp", 7),
       ("cin-cir-affitti-brevi-sicilia", "/img/p/pantano-2.webp", 6),
       ("tasse-affitti-brevi-2026-cedolare-secca", "/img/p/kleos-3.webp", 5),
       ("quanto-si-guadagna-affitto-breve-catania", "/img/p/pantano-1.webp", 6),
@@ -14,7 +15,8 @@ IT = [("gestione-affitti-brevi-catania-property-manager-costi", "/img/p/pantano-
       ("airbnb-o-booking-dove-pubblicare", "/img/p/kleos-1.webp", 5)]
 
 # Publication date of the articles that came after the first five (5 November 2026)
-DATES = {"gestione-affitti-brevi-catania-property-manager-costi": "2026-12-21"}
+DATES = {"tassa-di-soggiorno-catania-affitti-brevi": "2026-12-28",
+         "gestione-affitti-brevi-catania-property-manager-costi": "2026-12-21"}
 MONTHS = {
  "it": "gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre".split(),
  "en": "January February March April May June July August September October November December".split(),
@@ -115,6 +117,28 @@ def card_it(it_slug, img, mins):
     return (f'<a class="bcard rv" href="/blog/{it_slug}/"><div class="im"><img src="{img}" alt="{t}" loading="lazy" decoding="async"></div>'
             f'<div class="bd"><span class="k">{date("it", it_slug)} · {mins} min</span><h3>{t}</h3><p>{d}</p></div></a>')
 
+HOME = {"it": "/", "en": "/en/", "es": "/es/", "fr": "/fr/", "de": "/de/"}
+
+def article_ld(lang, it_slug, title, desc, img, cur, blog_name):
+    """Structured data of an article: BlogPosting + breadcrumb (Home > Blog > article)."""
+    post = {"@type": "BlogPosting", "headline": title, "description": desc,
+            "datePublished": iso(it_slug), "dateModified": DATES.get(it_slug, "2026-11-06"), "image": B + img, "inLanguage": lang,
+            "author": {"@type": "Organization", "name": "Living Stays", "url": B + HOME[lang]},
+            "publisher": {"@type": "Organization", "name": "Living Stays", "logo": {"@type": "ImageObject", "url": B + "/img/lion.png"}},
+            "mainEntityOfPage": B + cur}
+    crumbs = {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Living Stays", "item": B + HOME[lang]},
+        {"@type": "ListItem", "position": 2, "name": blog_name, "item": B + (f"/{lang}/blog/" if lang != "it" else "/blog/")},
+        {"@type": "ListItem", "position": 3, "name": title, "item": B + cur}]}
+    return {"@context": "https://schema.org", "@graph": [post, crumbs]}
+
+def set_ld_it(html, it_slug, img):
+    """Italian article pages are written by hand: rebuild their structured data from title and description."""
+    t = re.search(r"<h1>(.*?)</h1>", html).group(1); d = re.search(r'<meta name="description" content="(.*?)">', html).group(1)
+    ld = article_ld("it", it_slug, t, d, img, f"/blog/{it_slug}/", "Guide per proprietari")
+    return re.sub(r'<script type="application/ld\+json">.*?</script>',
+                  lambda m: '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>', html, count=1, flags=re.S)
+
 def chrome(lang, u):
     owners = rd(L[lang]["owners"].strip("/") + "/index.html")
     hdr = re.search(r'<header class="hd">.*?</header>', owners, re.S).group(0)
@@ -140,11 +164,7 @@ new_urls = []
 for lang, c in L.items():
     for i, (it_slug, img, mins) in enumerate(IT):
         p = c["posts"][it_slug]; u = urls_for(it_slug); cur = u[lang]
-        ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["desc"],
-              "datePublished": iso(it_slug), "dateModified": DATES.get(it_slug, "2026-11-06"), "image": B + img, "inLanguage": lang,
-              "author": {"@type": "Organization", "name": "Living Stays"},
-              "publisher": {"@type": "Organization", "name": "Living Stays", "logo": {"@type": "ImageObject", "url": B + "/img/lion.png"}},
-              "mainEntityOfPage": B + cur}
+        ld = article_ld(lang, it_slug, p["title"], p["desc"], img, cur, c["gtitle"])
         h3, ptxt, btn, wa = c["cta"]
         cta = (f'<div class="cta"><h3>{h3}</h3><p>{ptxt}</p><div class="row"><a class="btn" href="{c["owners"]}#form">{btn} <span aria-hidden="true">→</span></a>'
                f'<a class="btn o" href="https://wa.me/393928896029?text={__import__("urllib.parse").parse.quote(wa)}">WhatsApp</a></div></div>')
@@ -181,7 +201,10 @@ for lang, c in L.items():
 for it_slug in [None] + [x[0] for x in IT]:
     u = urls_for(it_slug); rel = u["it"].strip("/") + "/index.html"
     cards = IT if it_slug is None else [x for x in IT if x[0] != it_slug][:3]
-    wr(rel, set_cards(set_langs(set_alternates(rd(rel), u, u["it"]), u, "it"), "".join(card_it(*x) for x in cards)))
+    html = set_cards(set_langs(set_alternates(rd(rel), u, u["it"]), u, "it"), "".join(card_it(*x) for x in cards))
+    if it_slug:
+        html = set_ld_it(html, it_slug, next(x[1] for x in IT if x[0] == it_slug))
+    wr(rel, html)
     new_urls.append(u["it"])
 wr("proprietari/index.html", set_cards(rd("proprietari/index.html"), "".join(card_it(*x) for x in IT[:3])))
 

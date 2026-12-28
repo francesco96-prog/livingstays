@@ -54,3 +54,10 @@ Lavoro settimanale automatico (sessione programmata). Regole:
   Proprietari (miglioramento «Link interni», da spuntare insieme al tema quando la PR è unita).
   Script del blog corretto: non cancella più email e WhatsApp dal piè di pagina, tiene i titoli Google
   degli elenchi e aggiorna da solo le schede degli articoli anche in italiano.
+- 2026-12-28 (in attesa di ok, ramo `seo/2026-12-28`, contiene anche il lavoro del 21/12): articolo «Tassa di
+  soggiorno a Catania: come funziona per chi affitta a breve» in 5 lingue (regolamento comunale n. 65/2025,
+  3 € a notte per case vacanza dal 1° febbraio 2026, PayTourist, scadenze, sanzioni), con link da e verso gli
+  altri articoli, la pagina Proprietari e Pantano House. Miglioramento «Breadcrumb e dati strutturati degli
+  articoli»: tutti gli articoli in 5 lingue hanno BlogPosting + BreadcrumbList (da spuntare quando la PR è unita).
+  Controllo immagini: le sole immagini con alt vuoto sono decorative (nascoste ai lettori di schermo), va bene così.
+  Ramo del 21/12 riallineato a main (testi «host» e contatti nel piè di pagina).
