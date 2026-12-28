@@ -49,3 +49,8 @@ Lavoro settimanale automatico (sessione programmata). Regole:
 - 2026-12-15: titoli e descrizioni Google di 35 pagine in 5 lingue; dati strutturati
   (Organization/WebSite in home, Accommodation nelle case); dominio living-stays.com e
   Search Console con sitemap.
+- 2026-12-21 (in attesa di ok, ramo `seo/2026-12-21`): articolo «Gestione affitti brevi a Catania: come
+  funziona e quanto costa» in 5 lingue; link interni tra i 5 articoli già online, le case e la pagina
+  Proprietari (miglioramento «Link interni», da spuntare insieme al tema quando la PR è unita).
+  Script del blog corretto: non cancella più email e WhatsApp dal piè di pagina, tiene i titoli Google
+  degli elenchi e aggiorna da solo le schede degli articoli anche in italiano.
