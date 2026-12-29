@@ -84,7 +84,7 @@ def footer_langs(u):
 
 def set_langs(html, u, cur):
     html = re.sub(r'(<details class="lang"><summary>[^<]*</summary><div>).*?(</div></details>)', lambda m: m.group(1) + switcher(u, cur) + m.group(2), html, count=1, flags=re.S)
-    html = re.sub(r'(<h4>[^<]*</h4>)(?:<a href="[^"]*" lang="[^"]*">[^<]*</a>)+(</div></div><small>)', lambda m: m.group(1) + footer_langs(u) + m.group(2), html, count=1, flags=re.S)
+    html = re.sub(r'(<h4>[^<]*</h4>)(?:<a href="[^"]*" lang="[^"]*">[^<]*</a>)+(</div>)', lambda m: m.group(1) + footer_langs(u) + m.group(2), html, count=1, flags=re.S)
     return html
 
 def set_alternates(html, u, cur_url):

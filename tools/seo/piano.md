@@ -71,5 +71,5 @@ Lavoro settimanale automatico (sessione programmata). Regole:
 - Niente scambi di link e niente articoli pubblicati in automatico senza controllo.
 - Illustrazioni in `tools/blog/illustrazioni.py`; se se ne crea una nuova, aggiungerla anche a `TEMA` in `arricchisci.py`.
 - Niente firma degli autori negli articoli (scelta di Francesco, 29/12/2026).
-- Dopo ogni modifica alle pagine, per ultimo: `python3 tools/seo/dati.py` (dati strutturati).
+- Dopo ogni modifica alle pagine: `python3 tools/pagine/piede.py` (piè di pagina) e, per ultimo, `python3 tools/seo/dati.py` (dati strutturati).
 - Mai calcolatori, stime o percentuali Living Stays che permettano al proprietario di farsi la valutazione da solo: ogni articolo per proprietari porta alla valutazione gratuita (`/proprietari/#form`).
