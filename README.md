@@ -7,6 +7,9 @@ Sito di Living Stays e Living Experiences (living-stays.com).
 
 Collegato a Vercel il 6 novembre 2026.
 
+- `tools/pagine/` — Proprietari, Chi siamo, Contatti e le fasce comuni di Home e Strutture (voti, recensioni, Transfer/Domande): `python3 tools/pagine/genera.py`. Testi in `testi.py`. Dopo `tools/blog` va rilanciato.
+- `tools/esperienze/percorso.py` — disegni animati dei percorsi (scena, tappe, quote, distanza da Catania); `recensioni.py` — recensioni vere con originale e traduzioni.
+- `tools/blog/illustrazioni.py` — disegni animati degli articoli (`site/img/blog/`).
 - `tools/blog/` — testi tradotti degli articoli (EN/DE/ES/FR) e script che genera le pagine del blog: `python3 tools/blog/build_blog_i18n.py site`
 
 ## Le case arrivano da KrossBooking
@@ -50,3 +53,9 @@ Si generano con `python3 tools/faq/genera.py` (testi nello stesso file); lo scri
 ## Transfer (5 lingue)
 
 `python3 tools/transfer/genera.py`, da lanciare dopo `tools/faq/genera.py` (usa la pagina FAQ come base).
+
+### Restyling: strumenti in più
+- `tools/blog/arricchisci.py`: indice, barra di lettura, condivisione e filtri del blog (sempre per ultimo).
+- `tools/pagine/video.py`: video della piattaforma in 5 lingue (dati d'esempio), in `site/video/`.
+- Il logo completo del piè di pagina è `site/img/logo-negativo.webp`.
+- Chi siamo e Contatti: testi in `tools/pagine/noi.py`, medaglioni in `medaglioni.py`, le tre scene animate in `scene.py` (`site/img/scena-*.svg`). In Contatti non c'è più il modulo: la conversazione (`site/site.js`) raccoglie gli stessi dati e prepara il messaggio per WhatsApp o email.

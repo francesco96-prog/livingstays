@@ -5,7 +5,10 @@ Lavoro settimanale automatico (sessione programmata). Regole:
 - **Niente va pubblicato senza l'ok di Francesco.** Ogni settimana si lavora su un ramo
   `seo/AAAA-MM-GG` e si apre una Pull Request verso `main`, con l'anteprima Vercel.
   Si unisce a `main` solo quando Francesco scrive "ok".
-- Non si toccano: la scritta "Co-hosting" nella pagina Proprietari, il collegamento a
+- Francesco (29/12/2026) non vuole la parola "co-hosting"/"co-host" sul sito: si scrive "host".
+- Le immagini degli articoli sono illustrazioni animate a tema (`tools/blog/illustrazioni.py`), mai foto delle case:
+  per un articolo nuovo si aggiunge un disegno, si rilancia lo script e si esporta anche il .webp.
+- Non si toccano: il collegamento a
   KrossBooking (booking engine, `api/`, `site/case.js` per la parte dati), i dati legali.
 - Nella descrizione Google della pagina Proprietari si usa "Property manager", non "co-host".
 - Testi in italiano naturale e corretto, poi tradotti in EN, ES, FR, DE. Niente dati inventati:
@@ -22,7 +25,7 @@ Lavoro settimanale automatico (sessione programmata). Regole:
 - [ ] Come aumentare le prenotazioni di una casa vacanza a Catania
 - [ ] Gestire da soli o affidarsi a un property manager: pro e contro
 - [ ] Affitti brevi ad Agrigento e alla Scala dei Turchi: cosa sapere
-- [ ] Affitti brevi a Verona e sul Lago di Garda (Veneto)
+- Veneto: tolto dal sito su richiesta di Francesco (29/12/2026). Niente articoli o pagine sul Veneto finché non lo dice lui.
 
 ### Per gli ospiti
 - [ ] Dove dormire a Catania: le zone migliori
@@ -37,7 +40,7 @@ Lavoro settimanale automatico (sessione programmata). Regole:
 - [x] Link interni: dagli articoli alle case e alla pagina Proprietari, e viceversa
 - [ ] Testi alternativi (alt) delle immagini dove mancano
 - [x] Breadcrumb e dati strutturati degli articoli (BlogPosting) completi
-- [ ] Domande frequenti (FAQ) nella pagina Proprietari, con dati strutturati FAQPage
+- [x] Domande frequenti (FAQ) nella pagina Proprietari, con dati strutturati FAQPage (`tools/pagine/valutazione.py`)
 - [ ] Pagine Strutture ed Esperienze: un paragrafo di testo in più con le zone (Catania, Agrigento, Enna)
 
 ## Da segnalare a Francesco (cose che si fanno su KrossBooking o fuori dal sito)
@@ -61,3 +64,12 @@ Lavoro settimanale automatico (sessione programmata). Regole:
   articoli»: tutti gli articoli in 5 lingue hanno BlogPosting + BreadcrumbList (da spuntare quando la PR è unita).
   Controllo immagini: le sole immagini con alt vuoto sono decorative (nascoste ai lettori di schermo), va bene così.
   Ramo del 21/12 riallineato a main (testi «host» e contatti nel piè di pagina).
+
+## Blog: dopo ogni articolo nuovo
+- Lanciare `python3 tools/blog/arricchisci.py` dopo `build_blog_i18n.py` e `tools/pagine/genera.py`: aggiunge indice, barra di lettura, invito a metà, condivisione e filtri. Si può rilanciare senza doppioni.
+- Il primo paragrafo risponde subito alla domanda del titolo; a fine articolo 3-4 domande frequenti reali; almeno 2 link ad altri articoli.
+- Niente scambi di link e niente articoli pubblicati in automatico senza controllo.
+- Illustrazioni in `tools/blog/illustrazioni.py`; se se ne crea una nuova, aggiungerla anche a `TEMA` in `arricchisci.py`.
+- Niente firma degli autori negli articoli (scelta di Francesco, 29/12/2026).
+- Dopo ogni modifica alle pagine, per ultimo: `python3 tools/seo/dati.py` (dati strutturati).
+- Mai calcolatori, stime o percentuali Living Stays che permettano al proprietario di farsi la valutazione da solo: ogni articolo per proprietari porta alla valutazione gratuita (`/proprietari/#form`).

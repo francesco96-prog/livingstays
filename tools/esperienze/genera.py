@@ -6,6 +6,7 @@ from html import escape
 sys.dont_write_bytecode=True
 from dati import ESP
 from traduzioni import T
+import percorso,recensioni
 S=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','site')
 B='https://living-stays.com';LS=['it','en','es','fr','de']
 HUB={'it':'/esperienze/','en':'/en/experiences/','es':'/es/experiencias/','fr':'/fr/experiences/','de':'/de/erlebnisse/'}
@@ -55,7 +56,15 @@ RQ={'it':('Su richiesta','Ancora mare',('Tour subacqueo','Alla scoperta dei fond
 'fr':('Sur demande','Encore la mer',('Sortie plongée','À la découverte des fonds marins siciliens.'),('Catane en bateau','Excursion le long de la côte de Catane.'),('Syracuse en bateau','Excursion le long de la côte orientale.'),'Taormine, Catane et Syracuse en bateau, et sortie plongée.'),
 'de':('Auf Anfrage','Noch mehr Meer',('Tauchtour','Entdecken Sie die Unterwasserwelt Siziliens.'),('Catania mit dem Boot','Ausflug entlang der Küste von Catania.'),('Syrakus mit dem Boot','Ausflug entlang der Ostküste.'),'Taormina, Catania und Syrakus mit dem Boot, dazu Tauchtouren.')}
 for _l in LS: U[_l]['k3']=RQ[_l][5]
-RF=('sub-1','barca-gruppo-6','barca-gruppo-4')
+RF=('sub-1','t-catania','t-siracusa')
+V={'it':dict(h='Il percorso',ca='Da Catania',au='in auto',ri='Rivedi il percorso',ta='Tappa',tt='Ti portiamo noi',tx='Transfer andata e ritorno da casa, aeroporto o stazione, a ogni ora. È un servizio extra: ti diciamo prima quanto costa.',tb='Chiedi il transfer',tu='/transfer/',gg='Leggi tutte le recensioni su Google',ci='circa'),
+'en':dict(h='The route',ca='From Catania',au='by car',ri='Replay the route',ta='Stop',tt='We’ll drive you there',tx='Return transfers from your home, the airport or the station, at any hour. It’s an extra service: we tell you the cost beforehand.',tb='Ask for a transfer',tu='/en/transfer/',gg='Read all reviews on Google',ci='about'),
+'es':dict(h='El recorrido',ca='Desde Catania',au='en coche',ri='Ver de nuevo el recorrido',ta='Etapa',tt='Te llevamos nosotros',tx='Traslado de ida y vuelta desde casa, aeropuerto o estación, a cualquier hora. Es un servicio extra: te decimos antes cuánto cuesta.',tb='Pide el traslado',tu='/es/traslados/',gg='Leer todas las reseñas en Google',ci='unos'),
+'fr':dict(h='Le parcours',ca='Depuis Catane',au='en voiture',ri='Revoir le parcours',ta='Étape',tt='Nous vous emmenons',tx='Transfert aller-retour depuis votre logement, l’aéroport ou la gare, à toute heure. C’est un service en supplément : nous vous donnons le prix à l’avance.',tb='Demander le transfert',tu='/fr/transfert/',gg='Lire tous les avis sur Google',ci='environ'),
+'de':dict(h='Die Strecke',ca='Ab Catania',au='mit dem Auto',ri='Strecke noch einmal ansehen',ta='Station',tt='Wir bringen Sie hin',tx='Hin- und Rücktransfer ab Unterkunft, Flughafen oder Bahnhof, rund um die Uhr. Es ist ein Extra: Den Preis nennen wir Ihnen vorab.',tb='Transfer anfragen',tu='/de/transfer/',gg='Alle Bewertungen auf Google lesen',ci='ca.')}
+VAN='<svg viewBox="0 0 220 110" aria-hidden="true"><path class="tb-r" d="M0 96H220"/><g class="tb-v"><path fill="#fff" d="M34 30Q36 22 46 22H142Q152 22 158 30L176 54Q190 57 192 66V84H28V44Z"/><path fill="#b8892b" d="M28 66H192V74H28Z"/><path fill="#31475c" d="M44 32H74V52H42ZM82 32H112V52H82ZM120 32H142L158 52H120Z"/><circle cx="62" cy="86" r="13" fill="#1c140e"/><circle cx="62" cy="86" r="5" fill="#e2c98f"/><circle cx="160" cy="86" r="13" fill="#1c140e"/><circle cx="160" cy="86" r="5" fill="#e2c98f"/></g></svg>'
+def tband(l):
+    v=V[l];return f'<div class="tb">{VAN}<div><h3>{v["tt"]}</h3><p>{v["tx"]}</p></div><a class="btn" href="{v["tu"]}">{v["tb"]} <span aria-hidden="true">→</span></a></div>'
 # Recensioni reali dal profilo fornitore GetYourGuide, testo completo. Tutte e due per l'opzione «Etna Sud 2900m».
 GT='Mount Etna: Guided Hike with Volcanologist and Jeep Ride · Etna Sud 2900m'
 R1={'it':'Ieri ho vissuto un’esperienza indimenticabile sull’Etna. Un’escursione davvero spettacolare, tra paesaggi mozzafiato, lava, crateri e panorami che lasciano senza parole. L’organizzazione è stata eccellente, tutto ben gestito e in sicurezza. Un ringraziamento speciale alla guida, preparata, appassionata e capace di trasmettere con entusiasmo la storia e la forza di questo vulcano straordinario. Consiglio questa esperienza a chiunque visiti la Sicilia: salire sull’Etna è qualcosa che emoziona e rimane nel cuore. Un’avventura che rifarei senza esitazione',
@@ -97,27 +106,20 @@ def card(l,e,k=4):
     u=U[l]
     return f'<article class="xp" data-cat="{e["cat"]}" data-liv="{e["liv"]}"><div class="car" data-car><div class="car-t">{"".join(f"<figure><a href=\"{url(l,e)}\" tabindex=\"-1\">"+im(l,e,i,i==1)+"</a></figure>" for i in range(1,k+1))}</div>{bot(l)}<span class="car-c">1 / {k}</span></div><a class="xp-b" href="{url(l,e)}"><span class="k">{u["cat"][e["cat"]]} · {e["dur"]}</span><h3>{e["t"]}</h3><p>{e["sub"]}</p><span class="cf">{met(l,e["liv"])}<b>{u["scopri"]} →</b></span></a></article>'
 def monte(l,e):
-    if 'quota' not in e: return ''
-    u=U[l];a,z=e['quota'];f=lambda m:num(l,m)
-    x=lambda m:40+(m-1000)*.15
-    y=lambda m:210-(m-1000)*.075
-    dot=lambda m:f'<circle cx="{x(m):.0f}" cy="{y(m):.0f}" r="7"/>'
-    lab=lambda m,t:f'<text x="{x(m)-14:.0f}" y="{y(m)-10:.0f}" text-anchor="end">{t}</text>'
-    line=f'<path class="mo-l" pathLength="1" d="M{x(a):.0f} {y(a):.0f}L{x(z):.0f} {y(z):.0f}"/>' if a else ''
-    if not a: p=dot(z)+lab(z,f'{u["quo"]} {f(z)} m')
-    elif z-a<400: p=line+dot(a)+dot(z)+lab(z,f'{f(a)}–{f(z)} m')
-    else: p=line+dot(a)+dot(z)+lab(a,f'{u["par"]} {f(a)} m')+lab(z,f'{u["arr"]} {f(z)} m')
-    t=f'{f(a)}–{f(z)} m' if a else f'{f(z)} m'
-    return f'<h2 class="cs-h">{u["sale"]}</h2><svg class="mo" viewBox="-70 0 830 225" role="img" aria-label="{t}"><path class="mo-f" d="M40 210L400 30L432 44L452 34L720 210Z"/><text x="470" y="34" class="mo-v">{u["vet"]}</text>{p}</svg>'
+    v=V[l];u=U[l];q,(km,ora)=percorso.P[e['id']][3:]
+    if l=='de': ora=ora.replace(' h',' Std.')
+    qt=lambda m:f'<em>{num(l,m)} m</em>' if m else ''
+    li=''.join(f'<li><button type="button"{" aria-current=step" if n==0 else ""}><i>{n+1}</i><b>{a}</b><span>{b}</span>{qt(m)}</button></li>' for n,((a,b),m) in enumerate(zip(e['passi'],q)))
+    return f'<div class="rt" data-rt><div class="rt-h"><h2 class="cs-h">{v["h"]}</h2><p>{v["ca"]}: <b>{v["ci"]} {km} km</b>, {ora} {v["au"]}</p></div><div class="rt-w">{percorso.svg(e["id"],escape(v["h"]+": "+", ".join(a for a,_ in e["passi"])))}<button type="button" class="rt-p">↻ <span>{v["ri"]}</span></button></div><ol>{li}</ol></div>'
 def rec(l):
     u=U[l];st='<span class="gs" role="img" aria-label="5/5">★★★★★</span>'
     def one(ini,nome,paese,data,iso,testi,o,reply=''):
         if o==l: tx=f'<p class="gt">{testi[o]}</p>'
         else: tx=f'<div data-tr><p class="gt">{testi[l]}</p><p class="gt" lang="{o}" hidden>{testi[o]}</p><p class="gl"><span>{u["tda"][o]}</span> <button type="button" data-o="{u["orig"]}" data-t="{u["trad"]}">{u["orig"]}</button></p></div>'
-        return f'<article class="gr"><header><span class="ga" aria-hidden="true">{ini}</span><div><b>{nome}</b><span>{paese}</span></div><time datetime="{iso}">{data}</time></header><p class="gv">{st} <b>5</b></p>{tx}{reply}<footer><span>{u["tour"]}: {GT}</span><span class="gy">{u["ru"]}</span></footer></article>'
+        return f'<article class="gr"><header><span class="ga getyourguide" aria-hidden="true">{ini}</span><div><b>{nome}</b><span>{paese}</span></div><time datetime="{iso}">{data}</time></header><p class="gv">{st} <b>5</b></p>{tx}{reply}<footer><span>{u["tour"]}: {GT}</span><span class="gy getyourguide">{recensioni.SU[l]} GetYourGuide</span></footer></article>'
     r=f'<div class="gp"><b>{u["risp"]}</b><p>{A1[l]}</p></div>'
-    med='5.0' if l=='en' else '5,0'
-    return f'<section class="sec revsec" id="recensioni"><div class="w"><h2 class="st">{u["rt"]}</h2><p class="gh"><strong>{med}</strong><span>{st}<em>{u["rn"]}</em></span></p><div class="grs">{one("V",u["vg"],u["ch"],u["d1"],"2026-07-16",R1,"it",r)}{one("E","Erik",u["nl"],u["d2"],"2026-07-28",R2,"nl")}</div></div></section>'
+    c=[one("V",u["vg"],u["ch"],u["d1"],"2026-07-16",R1,"it",r),one("E","Erik",u["nl"],u["d2"],"2026-07-28",R2,"nl")]+[recensioni.carta(l,x,'') for x in recensioni.ESPER]
+    return f'<section class="sec revsec" id="recensioni"><div class="w"><h2 class="st">{u["rt"]}</h2>{recensioni.voti(l,("GetYourGuide","Google"))}<div class="grs g2"><div>{c[0]}</div><div>{c[2]}{c[3]}{c[1]}</div></div><p class="c gm"><a class="btn o" href="https://www.google.com/maps/search/?api=1&query=Living+Experiences+Valverde+CT" target="_blank" rel="noopener">{V[l]["gg"]}</a></p></div></section>'
 def page(l,path,alts,title,desc,img,main,extra=''):
     h=hub[l][:hub[l].index('<main>')];f=hub[l][hub[l].index('</main>'):]
     h=re.sub(r'\s*<link rel="alternate"[^>]*>','',h)
@@ -136,7 +138,7 @@ def page(l,path,alts,title,desc,img,main,extra=''):
 def ric(l):
     r=RQ[l]
     c=''.join(f'<a class="xc" href="{wa(U[l]["ciao"]+n)}" target="_blank" rel="noopener"><img src="/img/esp/{g}.webp" alt="{n}" loading="lazy" decoding="async"><div><h3>{n}</h3><p>{s}</p></div></a>' for g,(n,s) in zip(RF,r[2:5]))
-    return f'<section class="sec alt" id="richiesta"><div class="w"><span class="eb">{r[0]}</span><h2 class="st">{r[1]}</h2><div class="xcat">{c}</div><p class="rn">{U[l]["tr"]}</p></div></section>'
+    return f'<section class="sec alt" id="richiesta"><div class="w"><span class="eb">{r[0]}</span><h2 class="st">{r[1]}</h2><div class="xcat">{c}</div>{tband(l)}</div></section>'
 hub={l:rd(HUB[l].strip('/')+'/index.html') for l in LS}
 urls=[]
 for l in LS:
@@ -151,14 +153,14 @@ for l in LS:
         fx=[(u['dur'],e['dur']),(u['ore'],ore(l,e)),(u['eta'],e['eta']),(u['rit'],e['luogo'])]+([(u['per'],u['sempre'])] if e.get('sempre') else [])
         lab,mx,st={'persona':(u['pers'],10,2),'barca':(u['max6'],6,2),'quad':(u['quad'],6,1)}[e['unita']]
         box=f'''<aside class="xbox" data-c="{escape(u['ciao']+e['t'])}" data-l="{escape('|'.join([u['data'],u['ora'],u['quad'] if e['unita']=='quad' else u['pers'],u['def_']]))}"><h2>{u['box']}</h2><label>{u['data']}<input type="date" name="data"></label><label>{u['ora']}<select name="ora">{''.join(f'<option>{o}</option>' for o in ore(l,e).split(' · '))}</select></label><label>{lab}<input type="number" name="n" min="1" max="{mx}" value="{st}"></label><a class="btn" href="{wa(u['ciao']+e['t'])}" target="_blank" rel="noopener">{u['btn']}</a><p class="fnote">{u['note']}</p></aside>'''
-        main=f'''<section class="cs-top"><div class="w"><a class="cs-back" href="{curl(l)}">← {u['back']}</a></div><div class="stp" data-stp><div class="stp-t" tabindex="0" role="region" aria-label="{escape(e['t'])}">{''.join(im(l,e,i,i<3) for i in range(1,e['n']+1))}</div>{bot(l)}</div></section><section class="cs-body"><div class="w cs-grid"><div class="cs-main"><span class="eb">{u['cat'][e['cat']]}</span><h1>{e['t']}</h1><p class="lede">{e['sub']}</p>{met(l,e['liv'])}<dl class="fx">{''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in fx)}</dl><h2 class="cs-h">{u['esp']}</h2>{''.join(f'<p>{x}</p>' for x in e['d'])}{monte(l,e)}<h2 class="cs-h">{u['come']}</h2><ol class="tl">{''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a,b in e['passi'])}</ol><div class="io"><div><h2 class="cs-h">{u['inc']}</h2><ul class="si">{li(e['si'])}</ul></div><div><h2 class="cs-h">{u['no']}</h2><ul class="no">{li(e['no'])}</ul></div></div>{f'<h2 class="cs-h">{u["porta"]}</h2><ul class="hl">'+li(e['porta'])+'</ul>' if e['porta'] else ''}<h2 class="cs-h">{u['pun']}</h2><p>{e['luogo']}. <a href="https://www.google.com/maps/search/?api=1&query={quote(e['mappa'])}" target="_blank" rel="noopener">{u['maps']}</a></p><h2 class="cs-h">{u['canc']}</h2><p>{e['canc']}</p></div>{box}</div></section><section class="sec alt"><div class="w"><h2 class="st c">{u['alt']}</h2><div class="xps">{''.join(card(l,x) for x in alt)}</div></div></section>'''
+        main=f'''<section class="cs-top"><div class="w"><a class="cs-back" href="{curl(l)}">← {u['back']}</a></div><div class="stp" data-stp><div class="stp-t" tabindex="0" role="region" aria-label="{escape(e['t'])}">{''.join(im(l,e,i,i<3) for i in range(1,e['n']+1))}</div>{bot(l)}</div></section><section class="cs-body"><div class="w cs-grid"><div class="cs-main"><span class="eb">{u['cat'][e['cat']]}</span><h1>{e['t']}</h1><p class="lede">{e['sub']}</p>{met(l,e['liv'])}<dl class="fx">{''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in fx)}</dl><h2 class="cs-h">{u['esp']}</h2>{''.join(f'<p>{x}</p>' for x in e['d'])}{monte(l,e)}<div class="io"><div><h2 class="cs-h">{u['inc']}</h2><ul class="si">{li(e['si'])}</ul></div><div><h2 class="cs-h">{u['no']}</h2><ul class="no">{li(e['no'])}</ul></div></div>{f'<h2 class="cs-h">{u["porta"]}</h2><ul class="hl">'+li(e['porta'])+'</ul>' if e['porta'] else ''}<h2 class="cs-h">{u['pun']}</h2><p>{e['luogo']}. <a href="https://www.google.com/maps/search/?api=1&query={quote(e['mappa'])}" target="_blank" rel="noopener">{u['maps']}</a></p>{tband(l)}<h2 class="cs-h">{u['canc']}</h2><p>{e['canc']}</p></div>{box}</div></section><section class="sec alt"><div class="w"><h2 class="st c">{u['alt']}</h2><div class="xps">{''.join(card(l,x) for x in alt)}</div></div></section>'''
         ld={'@context':'https://schema.org','@type':'TouristTrip','name':e['t'],'description':e['d'][0],'image':f'{B}/img/esp/{e["id"]}-1.webp','url':B+p,'provider':{'@type':'Organization','name':'Living Experiences','url':B+HUB[l]}}
         page(l,p,{k:url(k,D[k][n]) for k in LS},f'{e["t"]} | Living Experiences',f'{e["sub"]}. {u["dur"]}: {e["dur"]}. {u["dif"]}: {u["liv"][e["liv"]-1].lower()}. {e["luogo"]}.',f'/img/esp/{e["id"]}-1.webp',main,'<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False)+'</script>')
     # pagina Esperienze
     row=lambda e:f'<a class="xi" href="{url(l,e)}"><img src="/img/esp/{e["id"]}-1.webp" alt="" loading="lazy" decoding="async"><span><b>{e["t"]}</b><em>{e["dur"]}</em>{met(l,e["liv"])}</span><i aria-hidden="true">→</i></a>'
     rr=''.join(f'<a class="xi" href="{wa(u["ciao"]+n)}" target="_blank" rel="noopener"><img src="/img/esp/{g}.webp" alt="" loading="lazy" decoding="async"><span><b>{n}</b><em>{RQ[l][0]}</em></span><i aria-hidden="true">→</i></a>' for g,(n,s) in zip(RF,RQ[l][2:5]))
     sez=lambda i,n,s,c,a,coda='':f'<section class="sec{" alt" if a else ""}" id="{i}"><div class="w"><span class="eb">{n}</span><h2 class="st">{s[0]}</h2><p class="lede">{s[1]}</p><div class="xis">{"".join(row(e) for e in E if e["cat"]==c)}{rr if c=="mare" else ""}</div>{coda}</div></section>'
-    new='<!--esperienze-->'+sez('trek','01',u['s1'],'etna',1)+sez('taste','02',u['s2'],'vino',0)+sez('lux','03',u['s3'],'mare',1,f'<p class="rn">{u["tr"]}</p>')+rec(l)+'<!--/esperienze-->'
+    new='<!--esperienze-->'+sez('trek','01',u['s1'],'etna',1)+sez('taste','02',u['s2'],'vino',0)+sez('lux','03',u['s3'],'mare',1,tband(l))+rec(l)+'<!--/esperienze-->'
     h=hub[l]
     if '<!--esperienze-->' in h: h=re.sub(r'<!--esperienze-->.*?<!--/esperienze-->',lambda m:new,h,flags=re.S)
     else: h=h[:h.index('<section class="sec alt" id="trek"')]+new+h[h.index('<section class="sec wa"'):]
@@ -167,7 +169,7 @@ for l in LS:
     # le tre schede grandi, qui e in home
     def tre(t):
         i=t.index('<div class="xcat">');j=t.index('<small>03</small>',i);j=t.index('</a>',j)+4;b=t[i:j]
-        P=[('summit-1',u['s1'][0],u['k1']),('vino-3',None,u['k2']),('barca-gruppo-1',None,u['k3'])]
+        P=[('t-etna',u['s1'][0],u['k1']),('t-vino',None,u['k2']),('t-mare',None,u['k3'])]
         a=b.split('<a class="xc');assert len(a)==4
         for q,(g,n,k) in enumerate(P,1):
             a[q]=re.sub(r'href="[^"]*"',f'href="{curl(l)}#{["etna","vino","mare"][q-1]}"',a[q],count=1)
