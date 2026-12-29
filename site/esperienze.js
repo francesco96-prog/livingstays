@@ -12,7 +12,8 @@ var fl=d.querySelector('.flt');
 if(fl){var cat='tutte',bs=all('button',fl),se=fl.querySelector('select'),xs=all('.cat .xp'),n=d.querySelector('.flt-n');
 var ap=function(){var q=0;xs.forEach(function(x){var ok=(cat==='tutte'||x.dataset.cat===cat)&&(!se.value||x.dataset.liv===se.value);x.hidden=!ok;if(ok)q++});
 bs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===cat)});n.textContent=q?q+' '+(q===1?fl.dataset.one:fl.dataset.many):fl.dataset.none};
-bs.forEach(function(b){b.onclick=function(){cat=b.dataset.f;ap()}});se.onchange=ap}
+bs.forEach(function(b){b.onclick=function(){cat=b.dataset.f;ap()}});se.onchange=ap;
+var hs=function(){var k=location.hash.slice(1);if(bs.some(function(b){return b.dataset.f===k})){cat=k;ap();fl.scrollIntoView()}};hs();addEventListener('hashchange',hs)}
 /* richiesta: messaggio WhatsApp */
 all('.xbox').forEach(function(b){var f=function(n){return b.querySelector('[name='+n+']')},a=b.querySelector('.btn'),l=b.dataset.l.split('|');
 f('data').min=new Date().toLocaleDateString('sv');
