@@ -338,3 +338,16 @@ mark.todo{background:#ffe3e3;color:#8a1c1c;padding:1px 6px;border-radius:4px}
 @media (max-width:640px){.xps,.revs.due,.io{grid-template-columns:1fr}.flt label{margin-left:0}.stp-t img{height:300px}.xi img{width:96px;height:112px}.xi{gap:14px;padding-right:14px}.xi>span>b{font-size:22px}.fx{gap:14px 18px}.mo text{font-size:24px}.mo .mo-v{display:none}}
 .xp-b .mt{margin-bottom:18px;align-self:flex-start}.xp-b .cf{padding-top:14px}
 @media (max-width:640px){.mo text{font-size:26px}}
+
+.xp-b .cf{align-items:center;border-top:0}.xp-b .cf .mt{margin:0}.xbox h2{font-family:var(--s);font-size:27px;font-weight:500;margin:0 0 18px;line-height:1.15}
+/* recensioni GetYourGuide */
+.gh{display:flex;align-items:center;gap:16px;margin:14px 0 28px}.gh strong{font:500 54px/1 var(--s)}.gh em{display:block;font-style:normal;color:var(--soft);font-size:16px}
+.gs{color:var(--gold);letter-spacing:2px;font-size:18px}.grs{display:grid;grid-template-columns:1.35fr 1fr;gap:24px;align-items:start}
+.gr{padding:26px 28px 22px;border:1px solid var(--line);border-radius:16px;background:var(--paper)}.gr header{display:flex;align-items:center;gap:14px}.gr header div{flex:1;line-height:1.3}.gr header b{display:block;font-weight:500}.gr header div span,.gr time{color:var(--soft);font-size:15px}
+.ga{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;font:500 18px var(--f);flex:none}
+.gv{margin:14px 0 6px}.gv b{font-weight:500}.gt{margin:0;font-size:17px;line-height:1.6}.gt[hidden],.gl span[hidden]{display:none}
+.gl{margin:8px 0 0;font-size:14.5px;color:var(--soft)}.gl button{border:0;background:none;padding:4px 0;color:var(--deep);font:400 14.5px var(--f);text-decoration:underline;cursor:pointer}
+.gp{margin-top:18px;padding:14px 18px;border-radius:12px;background:var(--ivory);font-size:15.5px;line-height:1.55}.gp b{font-weight:500}.gp p{margin:4px 0 0}
+.gr footer{all:unset;display:block;margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--soft);line-height:1.5}.gr footer span{display:block}.gr .gy{margin-top:4px;color:var(--ink);font-weight:500}
+@media (max-width:800px){.grs{grid-template-columns:1fr}.gr{padding:22px 20px}}
+.xp-b .cf{flex-wrap:nowrap;justify-content:space-between}.xp-b .cf>b{margin-left:auto}.xp-b .cf .mt b{color:var(--ink);font-weight:400;font-size:15px}

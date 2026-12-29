@@ -11,14 +11,14 @@ c.querySelector('.n').onclick=function(){var e=t.scrollLeft+t.clientWidth>=t.scr
 var fl=d.querySelector('.flt');
 if(fl){var cat='tutte',bs=all('button',fl),se=fl.querySelector('select'),xs=all('.cat .xp'),n=d.querySelector('.flt-n');
 var ap=function(){var q=0;xs.forEach(function(x){var ok=(cat==='tutte'||x.dataset.cat===cat)&&(!se.value||x.dataset.liv===se.value);x.hidden=!ok;if(ok)q++});
-bs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===cat)});n.textContent=q?q+(q===1?' esperienza':' esperienze'):'Nessuna esperienza con questi filtri: prova un’altra difficoltà.'};
+bs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===cat)});n.textContent=q?q+' '+(q===1?fl.dataset.one:fl.dataset.many):fl.dataset.none};
 bs.forEach(function(b){b.onclick=function(){cat=b.dataset.f;ap()}});se.onchange=ap}
-/* richiesta: totale e messaggio WhatsApp */
-all('.xbox').forEach(function(b){var f=function(n){return b.querySelector('[name='+n+']')},a=b.querySelector('.btn'),o=b.querySelector('.xtot strong'),px=+b.dataset.px,un=b.dataset.un;
+/* richiesta: messaggio WhatsApp */
+all('.xbox').forEach(function(b){var f=function(n){return b.querySelector('[name='+n+']')},a=b.querySelector('.btn'),l=b.dataset.l.split('|');
 f('data').min=new Date().toLocaleDateString('sv');
-var up=function(){var n=Math.max(1,Math.min(+f('n').max,parseInt(f('n').value,10)||1)),tot=un==='barca'?px:px*n;
-o.textContent=tot.toLocaleString('it-IT',{minimumFractionDigits:tot%1?2:0,maximumFractionDigits:2})+' €';
-var g=f('data').value?f('data').value.split('-').reverse().join('/'):'da definire';
-a.href='https://wa.me/393928896029?text='+encodeURIComponent('Ciao! Vorrei prenotare: '+b.dataset.t+'\nData: '+g+'\nOrario: '+f('ora').value+'\n'+(un==='quad'?'Quad: ':'Persone: ')+n)};
+var up=function(){var n=Math.max(1,Math.min(+f('n').max,parseInt(f('n').value,10)||1)),g=f('data').value?f('data').value.split('-').reverse().join('/'):l[3];
+a.href='https://wa.me/393928896029?text='+encodeURIComponent(b.dataset.c+'\n'+l[0]+': '+g+'\n'+l[1]+': '+f('ora').value+'\n'+l[2]+': '+n)};
 b.addEventListener('input',up);up()});
+/* recensioni: originale / traduzione */
+all('[data-tr]').forEach(function(x){var p=all('.gt',x),b=x.querySelector('button'),s=x.querySelector('.gl span');b.onclick=function(){var o=p[1].hidden;p[1].hidden=!o;p[0].hidden=o;s.hidden=o;b.textContent=o?b.dataset.t:b.dataset.o}});
 })();
