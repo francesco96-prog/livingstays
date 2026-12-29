@@ -1,5 +1,6 @@
 (function(){var d=document;
 var s=d.querySelector('[data-strada]');if(s){var up=function(){var r=s.querySelector('svg').getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight*.62-r.top)/r.height));s.style.setProperty('--p',p);s.querySelectorAll('.tp').forEach(function(x){x.classList.toggle('on',x.getBoundingClientRect().top<innerHeight*.66)})};addEventListener('scroll',up,{passive:true});addEventListener('resize',up);up()}
+var ic=d.querySelector('[data-inc]');if(ic)new IntersectionObserver(function(e,o){if(e[0].isIntersecting){ic.classList.add('on');o.disconnect()}},{threshold:.2}).observe(ic);
 var log=d.querySelector('[data-chat]');if(!log)return;var ris=d.querySelector('.ris'),re=d.querySelector('[data-re]'),fermo=matchMedia('(prefers-reduced-motion:reduce)').matches,giro=0;
 var N='Come ti chiami?',F={
 'Un soggiorno':['vorrei informazioni su un soggiorno.',{q:'Che bello! Per quando, e in quanti siete?',ph:'Es. 10–14 maggio, in 4',l:'Date e ospiti'}],
