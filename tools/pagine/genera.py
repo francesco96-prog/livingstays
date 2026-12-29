@@ -6,7 +6,10 @@ from urllib.parse import quote
 sys.dont_write_bytecode=True
 Q=os.path.dirname(os.path.abspath(__file__));S=os.path.join(Q,'..','..','site');sys.path+=[os.path.join(Q,'..','esperienze')]
 import recensioni as R
+import json
 from valutazione import quiz,faq
+from noi import P,C as CHAT,F as FL
+from medaglioni import med
 from testi import T,U,LS,NOI,VID
 rd=lambda p:open(os.path.join(S,p),encoding='utf-8').read()
 def wr(p,t): open(os.path.join(S,p),'w',encoding='utf-8').write(t)
@@ -69,21 +72,21 @@ for l in LS:
     m+=f'<section class="sec"><div class="w split od">{telefono(l)}<div class="rv"><h2 class="st">{t["mh"]}</h2><p class="lede">{t["ml"]}</p><ul class="fa">'+''.join(f'<li>{ic(a)}<span><b>{b}</b>{c}</span></li>' for a,(b,c) in zip(('cal','msg','graf'),t['mi']))+f'</ul><a class="btn o" href="{area}" rel="noopener">{t["area"]} {fr}</a></div></div></section>'
     guide=re.sub('^<section class="sec">','<section class="sec alt">',guide)
     wr(p,main(s,m+quiz(l)+faq(l)+guide))
-    # ---- Chi siamo
-    p=f(u['cs']);s=rd(p);h1=re.search(r'<h1>(.*?)</h1>',s)[1];le=re.search(r'<p class="lede">(.*?)</p>',s)[1];eb=re.search(r'<span class="eb">(.*?)</span>',s)[1]
-    q=NOI[l];per=lambda n,x:f'<article class="pp rv"><img src="/img/{n.lower()}.webp" alt="{n}, Living Stays" width="725" height="740" decoding="async"><div><h2>{n}</h2><p class="pp-q">{x[0]}</p><p>{x[1]}</p></div></article>'
-    m=f'<section class="ph"><div class="w"><span class="eb">{eb}</span><h1>{h1}</h1><p class="lede">{le}</p></div></section><section class="noi"><div class="w"><div class="noi-g">{per("Ivana",q["i"])}{per("Francesco",q["f"])}</div><p class="noi-u rv">{q["u"]}</p></div></section>'
-    m+=f'<section class="sec alt"><div class="w"><h2 class="st c">{q["o"]}</h2><div class="fai">'+''.join(f'<a class="rv" href="{h}">{ic(k)}<h3>{a}</h3><p>{b}</p></a>' for (a,b),k,h in zip(q['c'],('casa','mont','chi'),(u['st'],u['xp'],u['pr'])))+'</div></div></section>'
+    # ---- Chi siamo: ritratti, due strade brevi, tre scene (testi in noi.py)
+    p=f(u['cs']);s=rd(p);q=NOI[l];n=P[l]
+    m='<section class="spl spc">'+''.join(f'<article tabindex="0"><img src="/img/{a.lower()}-g.webp" alt="{a}, Living Stays" decoding="async"><div><h2>{a}</h2><p class="q">{x[0]}</p><div class="mo"><p>{x[1]}</p></div></div></article>' for a,x in (('Ivana',q['i']),('Francesco',q['f'])))+'</section>'
+    passi=lambda Z,ks,c:f'<ol class="{c}">'+''.join(f'<li>{med(k)}<b>{a}</b><span>{b}</span></li>' for (a,b),k in zip(Z,ks))+'</ol>'
+    m+=f'<section class="inc" data-inc><div class="w"><h1>{n["h"]}</h1><div class="inc-g">{passi(n["i"],("hotel","etna","laurea"),"l")}<div class="cen"><img src="/img/logo-stays.png" alt="Living Stays"></div>{passi(n["f"],("lingue","camion","palazzo"),"r")}<svg class="uni" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M25 0C25 65 50 45 50 100M75 0C75 65 50 45 50 100"/></svg><p class="mot">{n["m"]}</p></div><div class="brd">'+''.join(f'<div><h2>{a}</h2><p>{b}</p></div>' for a,b in (n['b'],n['o']))+'</div><div class="sto">'+''.join(f'<details class="ac"><summary>{n["s"]} {a}</summary><div><p>{x[1]}</p></div></details>' for a,x in (('Ivana',q['i']),('Francesco',q['f'])))+'</div></div></section>'
+    m+=f'<section class="sec alt"><div class="w"><h2 class="st c">{q["o"]}</h2><div class="nic">'+''.join(f'<a class="rv" href="{h}"><span class="arc"><object type="image/svg+xml" data="/img/scena-{k}.svg" aria-hidden="true" tabindex="-1"></object></span><h3>{a}</h3><p>{b}</p></a>' for h,k,(a,b) in zip((u['st'],u['xp'],u['pr']),('case','esperienze','proprietari'),q['c']))+'</div></div></section>'
     m+=f'<section class="sec mp" data-map><div class="w"><div class="mp-t"><h2 class="st">{t["dv"]}</h2><p class="lede">{t["dl"]}</p><ul>'+''.join(f'<li><a class="{"on" if n==0 else ""}" data-n="{n}" href="{DET[l]}{c[0]}/"><img src="/img/p/{c[1]}.webp" alt="" loading="lazy" decoding="async"><span><small>{a}</small><b>{b}</b>{d}</span></a></li>' for n,((a,b,d),c) in enumerate(zip(t['pos'],CASE)))+f'</ul></div>{mappa(l)}</div></section>'
-    m+=f'<section class="sec"><div class="w"><h2 class="st c">{t["du"]}</h2><div class="dv">'+''.join(f'<a href="{h}" class="rv"><img src="{g}" alt="" loading="lazy" decoding="async"><div><h3>{x[0]}</h3><p>{x[1]}</p><b>{x[2]} {fr}</b></div></a>' for h,g,x in [(u['st'],'/img/p/villa-1.webp',t['ds']),(u['xp'],'/img/esp/barca-gruppo-3.webp',t['de'])])+'</div></div></section>'
     m+=f'<section class="sec wa"><div class="w rv"><h2>{t["fh"]}</h2><p class="lede">{t["fl"]}</p><div class="row"><a class="btn" href="{u["ct"]}">{t["fa"]} {fr}</a><a class="btn l" href="{u["pr"]}">{t["fb"]}</a></div></div></section>'
     wr(p,main(s,m))
-    # ---- Contatti: ogni riquadro ha WhatsApp, numero, email e Instagram
-    p=f(u['ct']);s=senzaduo(rd(p));i=s.index('<div class="w pill">') if '<div class="w pill">' in s else s.index('<div class="w ctc">');j=s.index('</section>',i)
-    ST=('iflivingstays@gmail.com','living_stays');XP=('livingexperiences26@gmail.com','_livingexperiences_')
-    c=''.join(f'<div class="cc rv">{ic(k)}<h2>{a}</h2><p>{b}</p><a class="btn" href="{wa(w)}" target="_blank" rel="noopener">{t["wa"]}</a><dl><div><dt>WhatsApp</dt><dd><a href="tel:+393928896029">+39 392 889 6029</a></dd></div><div><dt>{t["em"]}</dt><dd><a href="mailto:{x[0]}">{x[0]}</a></dd></div><div><dt>Instagram</dt><dd><a href="https://www.instagram.com/{x[1]}/" target="_blank" rel="noopener">@{x[1]}</a></dd></div></dl></div>' for k,(a,b),w,x in zip(('casa','mont','chi'),t['c'],t['wm'],(ST,XP,ST)))
-    s=s[:i]+f'<div class="w ctc">{c}</div>'+s[j:];j=s.index('</section>',s.index('<div class="w ctc">'))+10
-    wr(p,s[:j]+duo(l)+s[j:])
+    # ---- Contatti: una conversazione che raccoglie tutto, poi WhatsApp o email (testi in noi.py)
+    p=f(u['ct']);s=senzaduo(rd(p));eb=re.search(r'<span class="eb">(.*?)</span>',s)[1];h1=re.search(r'<h1>(.*?)</h1>',s)[1];n=CHAT[l]
+    li=''.join(f'<li><small>{a}</small><a href="{h}">{b}</a></li>' for a,(b,h) in zip(n['dt'],(('+39 392 889 6029','tel:+393928896029'),('iflivingstays@gmail.com','mailto:iflivingstays@gmail.com'),('livingexperiences26@gmail.com','mailto:livingexperiences26@gmail.com'),('@living_stays','https://www.instagram.com/living_stays/'),('@_livingexperiences_','https://www.instagram.com/_livingexperiences_/'))))
+    dati=json.dumps({**{k:v for k,v in n.items() if k not in ('lede','dt')},'f':FL,'l':l},ensure_ascii=False).replace('</','<\\/')
+    m=f'<section class="cha"><div class="w"><div class="cha-t"><span class="eb">{eb}</span><h1>{h1}</h1><p class="lede">{n["lede"]}</p><ul class="ctl">{li}</ul></div><div class="box"><header><span class="fcz"><img src="/img/ivana.webp" alt="Ivana"><img src="/img/francesco.webp" alt="Francesco"></span><div><b>Ivana &amp; Francesco</b><small>Living Stays</small></div><button type="button" data-re hidden aria-label="{n["re"]}">↺<span> {n["re"]}</span></button></header><div class="pgr" aria-hidden="true"><i></i></div><div class="log" aria-live="polite"><noscript><a class="btn" href="https://wa.me/393928896029">{t["wa"]}</a></noscript></div><div class="ris"></div><button type="button" class="ind" hidden>← {n["back"]}</button><template><div class="frb">{med("palazzo")}</div></template><script type="application/json" data-chat>{dati}</script></div></div></section>'
+    wr(p,main(s,m+duo(l)))
     # ---- Strutture
     p=f(u['st']);s=senzaduo(rd(p)).replace(*t['lino']);s=re.sub(r'(?<=<div class="cs-ph-m" aria-hidden="true">).*?(?=</div>)|(?<=<div class="cs-ph-m v" aria-hidden="true">).*?(?=</div>)',TRE,s,count=1,flags=re.S);s=s.replace('cs-ph-m" aria','cs-ph-m v" aria') # niente seconda veduta con l'Etna: c'è già in Home
     i,j=sez(s,'sec revsec')

@@ -58,3 +58,4 @@ Si generano con `python3 tools/faq/genera.py` (testi nello stesso file); lo scri
 - `tools/blog/arricchisci.py`: indice, barra di lettura, condivisione e filtri del blog (sempre per ultimo).
 - `tools/pagine/video.py`: video della piattaforma in 5 lingue (dati d'esempio), in `site/video/`.
 - Il logo completo del piè di pagina è `site/img/logo-negativo.webp`.
+- Chi siamo e Contatti: testi in `tools/pagine/noi.py`, medaglioni in `medaglioni.py`, le tre scene animate in `scene.py` (`site/img/scena-*.svg`). In Contatti non c'è più il modulo: la conversazione (`site/site.js`) raccoglie gli stessi dati e prepara il messaggio per WhatsApp o email.
