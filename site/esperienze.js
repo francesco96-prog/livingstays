@@ -20,6 +20,17 @@ f('data').min=new Date().toLocaleDateString('sv');
 var up=function(){var n=Math.max(1,Math.min(+f('n').max,parseInt(f('n').value,10)||1)),g=f('data').value?f('data').value.split('-').reverse().join('/'):l[3];
 a.href='https://wa.me/393928896029?text='+encodeURIComponent(b.dataset.c+'\n'+l[0]+': '+g+'\n'+l[1]+': '+f('ora').value+'\n'+l[2]+': '+n)};
 b.addEventListener('input',up);up()});
-/* recensioni: originale / traduzione */
-all('[data-tr]').forEach(function(x){var p=all('.gt',x),b=x.querySelector('button'),s=x.querySelector('.gl span');b.onclick=function(){var o=p[1].hidden;p[1].hidden=!o;p[0].hidden=o;s.hidden=o;b.textContent=o?b.dataset.t:b.dataset.o}});
+/* percorso illustrato */
+all('[data-rt]').forEach(function(c){var s=c.querySelector('svg'),w=c.querySelector('.rt-w'),l=s.querySelector('.rt-l'),m=s.querySelector('.rt-m'),bs=all('ol button',c),st=all('.rt-s',s),sg=s.dataset.t.split('|'),L=l.getTotalLength(),at=[0],cur=0,pos=0,raf,play=false,tm,
+calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+for(var i=2;i<=sg.length;i++){var p=d.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',sg.slice(0,i).join(''));at.push(p.getTotalLength())}
+l.style.strokeDasharray=L;
+var put=function(x){pos=x;l.style.strokeDashoffset=L-x;var p=l.getPointAtLength(x);m.setAttribute('transform','translate('+p.x+' '+p.y+')');
+var sw=s.getBoundingClientRect().width,ov=sw-w.clientWidth;s.style.transform=ov>1?'translateX('+-Math.max(0,Math.min(ov,p.x/1000*sw-w.clientWidth/2))+'px)':'';};
+var mark=function(k){cur=k;bs.forEach(function(b,i){i===k?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')});st.forEach(function(g,i){g.classList.toggle('on',i===k);g.classList.toggle('ok',i<k)})};
+var go=function(k,cb){cancelAnimationFrame(raf);clearTimeout(tm);mark(k);var a=pos,b=at[k],t0,D=calm?1:Math.max(500,Math.abs(b-a)*5);
+var f=function(t){t0=t0||t;var z=Math.min(1,(t-t0)/D),e=z<.5?2*z*z:1-Math.pow(-2*z+2,2)/2;put(a+(b-a)*e);if(z<1)raf=requestAnimationFrame(f);else if(cb)cb()};raf=requestAnimationFrame(f)};
+var run=function(){put(0);mark(0);var n=function(k){if(k<at.length)tm=setTimeout(function(){go(k,function(){n(k+1)})},calm?0:900)};n(1)};
+bs.forEach(function(b,k){b.onclick=function(){go(k)}});c.querySelector('.rt-p').onclick=run;put(0);mark(0);addEventListener('resize',function(){put(pos)});
+if('IntersectionObserver' in window){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();run()}},{threshold:.5});o.observe(w)}});
 })();

@@ -32,4 +32,9 @@ f.onsubmit=function(e){e.preventDefault();var q=[],c=f.elements.city.value;
 if(fr.value&&to.value&&to.value>fr.value)q.push('from='+fr.value,'to='+to.value);
 q.push('guests_rooms='+(f.elements.guests.value||'2')+',0;');if(c)q.push('city='+encodeURIComponent(c));
 location.href=f.action+'?'+q.join('&')}});
+/* recensioni: originale / traduzione */
+d.querySelectorAll('[data-tr]').forEach(function(x){var p=x.querySelectorAll('.gt'),b=x.querySelector('button'),s=x.querySelector('.gl span');b.onclick=function(){var o=p[1].hidden;p[1].hidden=!o;p[0].hidden=o;s.hidden=o;b.textContent=o?b.dataset.t:b.dataset.o}});
+/* mappa: case e segnaposto si accendono insieme */
+d.querySelectorAll('[data-map]').forEach(function(m){var x=[].slice.call(m.querySelectorAll('[data-n]')),on=function(n){x.forEach(function(e){e.classList.toggle('on',e.getAttribute('data-n')===n)})};
+x.forEach(function(e){['mouseenter','focus','click'].forEach(function(v){e.addEventListener(v,function(){on(e.getAttribute('data-n'))})})})});
 })();

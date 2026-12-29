@@ -5,7 +5,10 @@ Lavoro settimanale automatico (sessione programmata). Regole:
 - **Niente va pubblicato senza l'ok di Francesco.** Ogni settimana si lavora su un ramo
   `seo/AAAA-MM-GG` e si apre una Pull Request verso `main`, con l'anteprima Vercel.
   Si unisce a `main` solo quando Francesco scrive "ok".
-- Non si toccano: la scritta "Co-hosting" nella pagina Proprietari, il collegamento a
+- Francesco (29/12/2026) non vuole la parola "co-hosting"/"co-host" sul sito: si scrive "host".
+- Le immagini degli articoli sono illustrazioni animate a tema (`tools/blog/illustrazioni.py`), mai foto delle case:
+  per un articolo nuovo si aggiunge un disegno, si rilancia lo script e si esporta anche il .webp.
+- Non si toccano: il collegamento a
   KrossBooking (booking engine, `api/`, `site/case.js` per la parte dati), i dati legali.
 - Nella descrizione Google della pagina Proprietari si usa "Property manager", non "co-host".
 - Testi in italiano naturale e corretto, poi tradotti in EN, ES, FR, DE. Niente dati inventati:

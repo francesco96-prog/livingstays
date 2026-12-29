@@ -5,14 +5,15 @@ import en_posts, de_posts, es_posts, fr_posts
 SITE = sys.argv[1]
 B = "https://living-stays.com"
 
+# Images: animated illustrations from tools/blog/illustrazioni.py (svg on the page, webp for social/LD). Never photos of the houses.
 # Italian originals: slug, image, minutes (order = blog order, newest first)
-IT = [("tassa-di-soggiorno-catania-affitti-brevi", "/img/p/pantano-3.webp", 6),
-      ("gestione-affitti-brevi-catania-property-manager-costi", "/img/p/pantano-5.webp", 7),
-      ("cin-cir-affitti-brevi-sicilia", "/img/p/pantano-2.webp", 6),
-      ("tasse-affitti-brevi-2026-cedolare-secca", "/img/p/kleos-3.webp", 5),
-      ("quanto-si-guadagna-affitto-breve-catania", "/img/p/pantano-1.webp", 6),
-      ("cosa-fa-un-co-host-quanto-costa", "/img/p/villa-2.webp", 5),
-      ("airbnb-o-booking-dove-pubblicare", "/img/p/kleos-1.webp", 5)]
+IT = [("tassa-di-soggiorno-catania-affitti-brevi", "/img/blog/tassa.svg", 6),
+      ("gestione-affitti-brevi-catania-property-manager-costi", "/img/blog/gestione.svg", 7),
+      ("cin-cir-affitti-brevi-sicilia", "/img/blog/cin.svg", 6),
+      ("tasse-affitti-brevi-2026-cedolare-secca", "/img/blog/tasse.svg", 5),
+      ("quanto-si-guadagna-affitto-breve-catania", "/img/blog/guadagno.svg", 6),
+      ("cosa-fa-un-co-host-quanto-costa", "/img/blog/host.svg", 5),
+      ("airbnb-o-booking-dove-pubblicare", "/img/blog/portali.svg", 5)]
 
 # Publication date of the articles that came after the first five (5 November 2026)
 DATES = {"tassa-di-soggiorno-catania-affitti-brevi": "2026-12-28",
@@ -99,7 +100,9 @@ def add_blog_link(html, lang, on=False):
         a = f'<a href="{path}"{c}>{label}</a>'
         html = html.replace(a + '<details', a + f'<a href="{blog}"{cls}>Blog</a><details', 1)
     ex = re.escape(L[lang]["explore"]); pa = re.escape(f'<a href="{path}">{label}</a>')
-    html = re.sub(rf'(<h4>{ex}</h4>.*?{pa})(?!<a href="{blog}">)', rf'\1<a href="{blog}">Blog</a>', html, count=1, flags=re.S)
+    col = re.search(rf'<h4>{ex}</h4>.*?</div>', html, re.S)
+    if not (col and f'<a href="{blog}">' in col.group(0)):  # Transfer and FAQ links may sit between Contacts and Blog
+        html = re.sub(rf'(<h4>{ex}</h4>.*?{pa})(?!<a href="{blog}">)', rf'\1<a href="{blog}">Blog</a>', html, count=1, flags=re.S)
     return html
 
 def card(lang, it_slug, img, mins):
@@ -122,7 +125,7 @@ HOME = {"it": "/", "en": "/en/", "es": "/es/", "fr": "/fr/", "de": "/de/"}
 def article_ld(lang, it_slug, title, desc, img, cur, blog_name):
     """Structured data of an article: BlogPosting + breadcrumb (Home > Blog > article)."""
     post = {"@type": "BlogPosting", "headline": title, "description": desc,
-            "datePublished": iso(it_slug), "dateModified": DATES.get(it_slug, "2026-11-06"), "image": B + img, "inLanguage": lang,
+            "datePublished": iso(it_slug), "dateModified": DATES.get(it_slug, "2026-11-06"), "image": B + img.replace(".svg", ".webp"), "inLanguage": lang,
             "author": {"@type": "Organization", "name": "Living Stays", "url": B + HOME[lang]},
             "publisher": {"@type": "Organization", "name": "Living Stays", "logo": {"@type": "ImageObject", "url": B + "/img/lion.png"}},
             "mainEntityOfPage": B + cur}
@@ -154,7 +157,7 @@ def page(tpl, lang, title, desc, u, cur_url, img, og_type, main, ld=None):
     s = re.sub(r'<title>.*?</title>.*?(<link rel="icon")', lambda m:
         f'<title>{title}</title><meta name="description" content="{desc}">'
         f'<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">'
-        f'<meta property="og:image" content="{B}{img}"><meta property="og:type" content="{og_type}">'
+        f'<meta property="og:image" content="{B}{img.replace('.svg', '.webp')}"><meta property="og:type" content="{og_type}">'
         + (f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>' if ld else '') + m.group(1), s, count=1, flags=re.S)
     s = set_alternates(s, u, cur_url)
     hdr, ftr = chrome(lang, u)
@@ -170,7 +173,7 @@ for lang, c in L.items():
                f'<a class="btn o" href="https://wa.me/393928896029?text={__import__("urllib.parse").parse.quote(wa)}">WhatsApp</a></div></div>')
         others = [x for x in IT if x[0] != it_slug][:3]
         main = (f'<main><article class="post"><header class="ph"><div class="w"><a class="eb" href="/{lang}/blog/" style="justify-content:center">Blog · {date(lang, it_slug)} · {mins} min</a>'
-                f'<h1>{p["title"]}</h1></div></header><div class="w pw"><div class="pimg"><img src="{img}" alt="{p["title"]}" decoding="async"></div>'
+                f'<h1>{p["title"]}</h1></div></header><div class="w pw"><div class="pimg"><object type="image/svg+xml" data="{img}" role="img" aria-label="{p["title"]}"><img src="{img.replace(".svg", ".webp")}" alt=""></object></div>'
                 f'<div class="pbody">{p["body"]}{cta}</div></div></article>'
                 f'<section class="sec alt"><div class="w"><h2 class="st c">{c["readnext"]}</h2><div class="bgrid">{"".join(card(lang, *x) for x in others)}</div></div></section></main>')
         wr(cur.strip("/") + "/index.html", page(rd(f"blog/{it_slug}/index.html"), lang, p["title"], p["desc"], u, cur, img, "article", main, ld))
@@ -179,7 +182,7 @@ for lang, c in L.items():
     u = urls_for(None)
     main = (f'<main><section class="ph"><div class="w"><span class="eb">Blog</span><h1>{c["gtitle"]}</h1><p class="lede">{c["glede"]}</p></div></section>'
             f'<section class="sec" style="padding-top:20px"><div class="w"><div class="bgrid">{"".join(card(lang, *x) for x in IT)}</div></div></section></main>')
-    wr(f"{lang}/blog/index.html", page(rd("blog/index.html"), lang, c["seo"], c["gdesc"], u, u[lang], "/img/p/kleos-1.webp", "website", main))
+    wr(f"{lang}/blog/index.html", page(rd("blog/index.html"), lang, c["seo"], c["gdesc"], u, u[lang], "/img/blog/gestione.svg", "website", main))
     new_urls.append(u[lang])
     # existing pages of this language: Blog link; owners page: guides section
     for root, _, files in os.walk(os.path.join(SITE, lang)):

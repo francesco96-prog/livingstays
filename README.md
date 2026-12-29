@@ -7,6 +7,9 @@ Sito di Living Stays e Living Experiences (living-stays.com).
 
 Collegato a Vercel il 6 novembre 2026.
 
+- `tools/pagine/` — Proprietari, Chi siamo, Contatti e le fasce comuni di Home e Strutture (voti, recensioni, Transfer/Domande): `python3 tools/pagine/genera.py`. Testi in `testi.py`. Dopo `tools/blog` va rilanciato.
+- `tools/esperienze/percorso.py` — disegni animati dei percorsi (scena, tappe, quote, distanza da Catania); `recensioni.py` — recensioni vere con originale e traduzioni.
+- `tools/blog/illustrazioni.py` — disegni animati degli articoli (`site/img/blog/`).
 - `tools/blog/` — testi tradotti degli articoli (EN/DE/ES/FR) e script che genera le pagine del blog: `python3 tools/blog/build_blog_i18n.py site`
 
 ## Le case arrivano da KrossBooking

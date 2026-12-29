@@ -1,0 +1,84 @@
+"""Proprietari, Chi siamo, Contatti e le fasce comuni di Home e Strutture, in 5 lingue.
+Uso: python3 tools/pagine/genera.py (si può rilanciare). Testi: testi.py. Recensioni: tools/esperienze/recensioni.py.
+Recensioni: per esteso solo in Strutture (case) ed Esperienze (tour); in Home i soli voti; in Chi siamo niente."""
+import os,re,sys
+from urllib.parse import quote
+sys.dont_write_bytecode=True
+Q=os.path.dirname(os.path.abspath(__file__));S=os.path.join(Q,'..','..','site');sys.path+=[os.path.join(Q,'..','esperienze')]
+import recensioni as R
+from testi import T,U,LS
+rd=lambda p:open(os.path.join(S,p),encoding='utf-8').read()
+def wr(p,t): open(os.path.join(S,p),'w',encoding='utf-8').write(t)
+f=lambda u:(u.strip('/')+'/index.html').strip('/')
+fr='<span aria-hidden="true">→</span>'
+wa=lambda t:'https://wa.me/393928896029?text='+quote(t)
+def main(t,m): return t[:t.index('<main>')+6]+m+t[t.index('</main>'):]
+def sez(t,cl): # la sezione con quella classe
+    i=t.index(f'<section class="{cl}');return i,t.index('</section>',i)+10
+I=dict(van='<path d="M3 7h11l4 4h3v6h-3M3 7v10h2M9 17h6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M14 7v4h4"/>',help='<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1.9-1.1 1.8M12 16.5v.1"/>',
+ casa='<path d="M4 11l8-7 8 7M6 10v10h12V10M10 20v-6h4v6"/>',mont='<path d="M2 20l7-13 3 4 2-3 8 12z"/><path d="M7 11l2 2 2-2"/>',chi='<circle cx="8" cy="9" r="4"/><path d="M11 12l8 8M16 17l2-2M19 20l1.5-1.5"/>',cal='<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',msg='<path d="M4 5h16v11H10l-4 4v-4H4z"/>',graf='<path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/>')
+ic=lambda k:f'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{I[k]}</svg>'
+def duo(l):
+    t=T[l];return '<!--duo--><section class="duo-s"><div class="w duo">'+''.join(f'<a class="du rv" href="{U[l][u]}">{ic(k)}<span><b>{a}</b>{b}</span><i>{fr}</i></a>' for u,k,a,b in [('tr','van',t['tt'],t['tx']),('fq','help',t['qt'],t['qx'])])+'</div></section><!--/duo-->'
+def senzaduo(t): return re.sub(r'<!--duo-->.*?<!--/duo-->','',t,flags=re.S)
+# Sicilia: costa semplificata (lon, lat)
+C=[(15.65,38.27),(15.56,38.19),(15.45,38.02),(15.29,37.85),(15.2,37.72),(15.17,37.61),(15.09,37.5),(15.08,37.4),(15.2,37.3),(15.25,37.21),(15.21,37.15),(15.29,37.06),(15.33,36.98),(15.16,36.92),(15.1,36.79),(15.14,36.68),(15.07,36.65),(14.85,36.72),(14.68,36.73),(14.52,36.79),(14.44,36.89),(14.25,37.06),(13.95,37.1),(13.73,37.16),(13.58,37.26),(13.52,37.285),(13.28,37.39),(13.08,37.5),(12.9,37.57),(12.67,37.56),(12.57,37.66),(12.43,37.8),(12.5,38.02),(12.65,38.09),(12.73,38.18),(12.81,38.06),(12.9,38.03),(13.05,38.08),(13.1,38.19),(13.3,38.22),(13.37,38.12),(13.53,38.11),(13.75,37.98),(14.02,38.04),(14.35,38.02),(14.6,38.07),(14.74,38.16),(14.95,38.15),(15.1,38.13),(15.22,38.26),(15.28,38.19),(15.5,38.29)]
+xy=lambda a,b:((a-12.3)*.793*265,(38.42-b)*265)
+def costa():
+    p=[xy(*c) for c in C];n=len(p);d=f'M{p[0][0]:.0f} {p[0][1]:.0f}'
+    for i in range(n):
+        a,b,c,e=p[i-1],p[i],p[(i+1)%n],p[(i+2)%n];k=7
+        d+=f'C{b[0]+(c[0]-a[0])/k:.0f} {b[1]+(c[1]-a[1])/k:.0f} {c[0]-(e[0]-b[0])/k:.0f} {c[1]-(e[1]-b[1])/k:.0f} {c[0]:.0f} {c[1]:.0f}'
+    return d+'Z'
+PIN=[(15.087,37.502),(13.527,37.29),(14.27,37.59)];CASE=[('pantano-house','pantano-1'),('kleos-deluxe-suite','kleos-1'),('villa-anna','villa-1')]
+def mappa(l):
+    e=xy(14.99,37.75);pins=''.join((lambda x,y:f'<g class="pn{" on" if n==0 else ""}" data-n="{n}" transform="translate({x:.0f} {y:.0f})"><circle class="pu" r="8"/><path d="M0 0C-5-12-17-18-17-31a17 17 0 0 1 34 0C17-18 5-12 0 0Z"/><circle cy="-31" r="6.5"/><text {chr(120)+"=\"28\" y=\"-22\" class=\"lx\"" if n==0 else "y=\"-60\" text-anchor=\"middle\""}>{T[l]["pos"][n][0].split(",")[0]}</text></g>')(*xy(*PIN[n])) for n in (2,1,0))
+    return f'<svg class="sic" viewBox="-14 -10 750 500" role="img" aria-label="{T[l]["dv"]}"><path class="mr" d="{costa()}"/><path class="tr" d="{costa()}"/><path class="et" d="M{e[0]-34:.0f} {e[1]+20:.0f}l26-40 6 5 7-6 29 41z"/>{pins}</svg>'
+DET={'it':'/strutture/','en':'/en/stays/','es':'/es/alojamientos/','fr':'/fr/hebergements/','de':'/de/unterkuenfte/'}
+def mock(l):
+    m=T[l]['mk'];pren={(0,1):(3,'a'),(0,5):(2,'b'),(1,0):(2,'b'),(1,3):(4,'c'),(2,1):(5,'a'),(3,0):(3,'c'),(3,4):(3,'b')}
+    cel=''.join(f'<span>{g}</span>' for g in m[5])
+    for r in range(4): cel+=''.join(f'<i style="grid-row:{r+2};grid-column:{c+1}">{r*7+c+1}</i>' for c in range(7))+''.join(f'<em class="{k}" style="grid-row:{r+2};grid-column:{c+1}/span {n};animation-delay:{.25+r*.25+c*.06:.2f}s"></em>' for (q,c),(n,k) in pren.items() if q==r)
+    bar=''.join(f'<i style="--h:{h}%;animation-delay:{.6+n*.08:.2f}s"></i>' for n,h in enumerate([34,42,55,68,74,88,100,96,80,62,40,46]))
+    nt=''.join(f'<li style="animation-delay:{1+n*.55:.2f}s">{ic(k)}{x}</li>' for n,(k,x) in enumerate([('cal',m[2]),('casa',m[3]),('graf',m[4])]))
+    return f'<div class="mk" aria-hidden="true"><div class="mk-w"><header><b>{m[0]}</b><small>{m[1]}</small></header><div class="mk-c">{cel}</div><p>{m[6]}</p><div class="mk-b">{bar}</div></div><ul>{nt}</ul></div>'
+for l in LS:
+    t=T[l];u=U[l]
+    # ---- Proprietari
+    p=f(u['pr']);s=rd(p);h1=re.search(r'<h1>(.*?)</h1>',s)[1]
+    k=lambda a,z,q=0:s[s.index(a,q):s.index(z,s.index(a,q))+len(z)]
+    svc=k('<h2 class="st c rv">','</h2><div class="svc rv">');i=s.index('<div class="svc rv">');j=s.index('</section>',i);servizi=s[i:j].rsplit('</div>',1)[0]
+    ti=svc[:svc.index('</h2>')+5]
+    i=s.index('<div class="num rv">');q=s.rindex('<h2 class="st c rv">',0,i);come=s[q:s.index('</section>',i)].rsplit('</div>',1)[0]
+    s=s.replace('<section class="sec alt" id="form">','<section class="sec" id="form">');i=s.index('<section class="sec" id="form">');form=s[i:s.index('</section>',i)+10];gi=s.index('</section>',i)+10;guide=s[gi:s.index('</main>')]
+    area='https://vr.krossbooking.com/iflivingstays/login?logout=true'
+    m=f'<section class="oh"><div class="w"><div><span class="eb">{t["eb"]}</span><h1>{h1}</h1><p class="lede">{t["pl"]}</p><div class="row"><a class="btn" href="#form">{t["cta"]} {fr}</a><a class="btn l" href="{area}" rel="noopener">{t["area"]}</a></div></div>{mock(l)}</div></section>'
+    m+=f'<section class="sec"><div class="w">{ti}{servizi}</div></section><section class="sec alt how"><div class="w">{come}</div></section>'
+    m+=f'<section class="sec"><div class="w split od"><div class="rv od-i"><img src="https://cdn.krossbooking.com/iflivingstays/images/3/6/17857654506085.jpg" alt="Villa Anna, Calascibetta" loading="lazy" decoding="async"></div><div class="rv"><h2 class="st">{t["mh"]}</h2><p class="lede">{t["ml"]}</p><ul class="fa">'+''.join(f'<li>{ic(a)}<span><b>{b}</b>{c}</span></li>' for a,(b,c) in zip(('cal','msg','graf'),t['mi']))+f'</ul><a class="btn o" href="{area}" rel="noopener">{t["area"]} {fr}</a></div></div></section>'
+    wr(p,main(s,m+form.replace('<section class="sec" id="form">','<section class="sec alt" id="form">')+guide.replace('<section class="sec alt">','<section class="sec">')))
+    # ---- Chi siamo
+    p=f(u['cs']);s=rd(p);h1=re.search(r'<h1>(.*?)</h1>',s)[1];le=re.search(r'<p class="lede">(.*?)</p>',s)[1];eb=re.search(r'<span class="eb">(.*?)</span>',s)[1]
+    m=f'<section class="ah"><div class="w"><div><span class="eb">{eb}</span><h1>{h1}</h1><p class="lede">{le}</p><p>{t["csl"]}</p></div><div class="ah-f"><img src="https://cdn.krossbooking.com/iflivingstays/images/3/2/17822238331839.jpg" alt="Pantano House, Catania" fetchpriority="high"><img src="/img/esp/t-etna.webp" alt="Etna"><img src="/img/p/villa-5.webp" alt="Villa Anna, Calascibetta"></div></div></section>'
+    m+=f'<section class="sec mp" data-map><div class="w"><div class="mp-t"><h2 class="st">{t["dv"]}</h2><p class="lede">{t["dl"]}</p><ul>'+''.join(f'<li><a class="{"on" if n==0 else ""}" data-n="{n}" href="{DET[l]}{c[0]}/"><img src="/img/p/{c[1]}.webp" alt="" loading="lazy" decoding="async"><span><small>{a}</small><b>{b}</b>{d}</span></a></li>' for n,((a,b,d),c) in enumerate(zip(t['pos'],CASE)))+f'</ul></div>{mappa(l)}</div></section>'
+    m+=f'<section class="sec"><div class="w"><h2 class="st c">{t["du"]}</h2><div class="dv">'+''.join(f'<a href="{h}" class="rv"><img src="{g}" alt="" loading="lazy" decoding="async"><div><h3>{x[0]}</h3><p>{x[1]}</p><b>{x[2]} {fr}</b></div></a>' for h,g,x in [(u['st'],'/img/p/villa-1.webp',t['ds']),(u['xp'],'/img/esp/barca-gruppo-3.webp',t['de'])])+'</div></div></section>'
+    m+=f'<section class="sec wa"><div class="w rv"><h2>{t["fh"]}</h2><p class="lede">{t["fl"]}</p><div class="row"><a class="btn" href="{u["ct"]}">{t["fa"]} {fr}</a><a class="btn l" href="{u["pr"]}">{t["fb"]}</a></div></div></section>'
+    wr(p,main(s,m))
+    # ---- Contatti: ogni riquadro ha WhatsApp, numero, email e Instagram
+    p=f(u['ct']);s=senzaduo(rd(p));i=s.index('<div class="w pill">') if '<div class="w pill">' in s else s.index('<div class="w ctc">');j=s.index('</section>',i)
+    ST=('iflivingstays@gmail.com','living_stays');XP=('livingexperiences26@gmail.com','_livingexperiences_')
+    c=''.join(f'<div class="cc rv">{ic(k)}<h2>{a}</h2><p>{b}</p><a class="btn" href="{wa(w)}" target="_blank" rel="noopener">{t["wa"]}</a><dl><div><dt>WhatsApp</dt><dd><a href="tel:+393928896029">+39 392 889 6029</a></dd></div><div><dt>{t["em"]}</dt><dd><a href="mailto:{x[0]}">{x[0]}</a></dd></div><div><dt>Instagram</dt><dd><a href="https://www.instagram.com/{x[1]}/" target="_blank" rel="noopener">@{x[1]}</a></dd></div></dl></div>' for k,(a,b),w,x in zip(('casa','mont','chi'),t['c'],t['wm'],(ST,XP,ST)))
+    s=s[:i]+f'<div class="w ctc">{c}</div>'+s[j:];j=s.index('</section>',s.index('<div class="w ctc">'))+10
+    wr(p,s[:j]+duo(l)+s[j:])
+    # ---- Strutture
+    p=f(u['st']);s=senzaduo(rd(p)).replace(*t['lino']);i,j=sez(s,'sec revsec')
+    ca=lambda n:R.carta(l,R.CASE[n],'Pantano House')
+    rv=f'<section class="sec revsec" id="recensioni"><div class="w"><h2 class="st">{t["rh"]}</h2><p class="lede">{t["rl"]}</p>{R.voti(l,("Airbnb","Booking"))}<div class="grs g3"><div>{ca(0)}{ca(4)}</div><div>{ca(3)}</div><div>{ca(2)}{ca(1)}{""}</div></div></div></section>'
+    wr(p,s[:i]+duo(l)+rv+s[j:])
+    # ---- Home
+    p=f(u['ho']);s=senzaduo(rd(p));i,j=sez(s,'sec revsec')
+    vt=f'<section class="sec revsec"><div class="w c"><h2 class="st">{t["vh"]}</h2><p class="lede">{t["vl"]}</p>{R.voti(l,("Airbnb","Booking","Google","GetYourGuide"))}<div class="row"><a class="btn o" href="{u["st"]}#recensioni">{t["vb"][0]}</a><a class="btn o" href="{u["xp"]}#recensioni">{t["vb"][1]}</a></div></div></section>'
+    s=s[:i]+vt+s[j:]
+    s=re.sub(r'<li>★ [^<]*</li>',f'<li>{t["voto"]}</li>',s)
+    s=re.sub(rf'(<a class="btn" href="{u["pr"]}">)[^<]*<',lambda m:f'{m[1]}{t["host"]} <',s)
+    i,j=sez(s,'why');wr(p,s[:j]+duo(l)+s[j:])
+print('ok')
