@@ -95,7 +95,7 @@ def im(l,e,i,first=False):
 def bot(l): return f'<button type="button" class="car-b p" aria-label="{U[l]["prev"]}">‹</button><button type="button" class="car-b n" aria-label="{U[l]["next"]}">›</button>'
 def card(l,e,k=4):
     u=U[l]
-    return f'<article class="xp" data-cat="{e["cat"]}" data-liv="{e["liv"]}"><div class="car" data-car><div class="car-t">{"".join("<figure>"+im(l,e,i,i==1)+"</figure>" for i in range(1,k+1))}</div>{bot(l)}<span class="car-c">1 / {k}</span></div><a class="xp-b" href="{url(l,e)}"><span class="k">{u["cat"][e["cat"]]} · {e["dur"]}</span><h3>{e["t"]}</h3><p>{e["sub"]}</p><span class="cf">{met(l,e["liv"])}<b>{u["scopri"]} →</b></span></a></article>'
+    return f'<article class="xp" data-cat="{e["cat"]}" data-liv="{e["liv"]}"><div class="car" data-car><div class="car-t">{"".join(f"<figure><a href=\"{url(l,e)}\" tabindex=\"-1\">"+im(l,e,i,i==1)+"</a></figure>" for i in range(1,k+1))}</div>{bot(l)}<span class="car-c">1 / {k}</span></div><a class="xp-b" href="{url(l,e)}"><span class="k">{u["cat"][e["cat"]]} · {e["dur"]}</span><h3>{e["t"]}</h3><p>{e["sub"]}</p><span class="cf">{met(l,e["liv"])}<b>{u["scopri"]} →</b></span></a></article>'
 def monte(l,e):
     if 'quota' not in e: return ''
     u=U[l];a,z=e['quota'];f=lambda m:num(l,m)
@@ -170,6 +170,7 @@ for l in LS:
         P=[('summit-1',u['s1'][0],u['k1']),('vino-3',None,u['k2']),('barca-gruppo-1',None,u['k3'])]
         a=b.split('<a class="xc');assert len(a)==4
         for q,(g,n,k) in enumerate(P,1):
+            a[q]=re.sub(r'href="[^"]*"',f'href="{curl(l)}#{["etna","vino","mare"][q-1]}"',a[q],count=1)
             a[q]=re.sub(r'src="[^"]*"',f'src="/img/esp/{g}.webp"',a[q],count=1);a[q]=re.sub(r'<p>.*?</p>',lambda m:f'<p>{k}</p>',a[q],count=1)
             if n: a[q]=re.sub(r'<h3>.*?</h3>',f'<h3>{n}</h3>',a[q]);a[q]=re.sub(r'alt="[^"]*"',f'alt="{n}"',a[q],count=1)
         return t[:i]+'<a class="xc'.join(a)+t[j:]
