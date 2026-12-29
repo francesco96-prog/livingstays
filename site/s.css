@@ -600,3 +600,5 @@ body:has(main>.hx:first-child) .hd,body:has(main>.oh:first-child) .hd,body:has(m
 @media (min-width:1001px){.ft-g .fw{flex-wrap:nowrap;gap:24px}.ft small{font-size:13px;gap:2px 14px;flex-wrap:nowrap;white-space:nowrap}.ft-l{gap:0 15px;flex-wrap:nowrap}.ft .ft-l a[lang]{font-size:13.5px;gap:6px}}@media (min-width:1001px) and (max-width:1180px){.ft-g .fw{flex-wrap:wrap}}
 @media (max-width:960px){.hd .nav .lang summary{display:none!important}}
 .cs-list{overflow-x:clip}@media (max-width:1240px){.fas-l{left:12px}.fas:nth-child(even) .fas-l{right:12px}}
+/* testata stretta attorno al contenuto */
+@media (min-width:961px){.hd .w{width:max-content;max-width:calc(100vw - 32px);height:52px;gap:22px;padding:0 7px 0 18px}.hd.sc .w{height:48px}.nav{gap:0!important}.nav>a:first-child{display:none}.brand img,.hd.sc .brand img{width:31px}.brand b{font-size:14px;letter-spacing:.11em}.brand{gap:9px}.nav>a:not(.hcta){font-size:14.5px!important;padding:9px 10px!important}.nav .lang{margin:0 6px 0 4px}.nav .lang summary{padding:7px 10px!important;font-size:13.5px!important}.nav .hcta{padding:11px 18px!important;font-size:14px!important}}
