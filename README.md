@@ -37,3 +37,8 @@ letti, orari, animali, CIN. **Per cambiarli si cambiano su Kross, non nel codice
   pagina `…/casa/`, che la disegna dai dati vivi (vedi `rewrites` in `vercel.json`).
 - `site/case.js` disegna schede, pagina della casa, calendario e riquadro di prenotazione,
   nelle 5 lingue; lo stile sta in fondo a `site/s.css` (blocco «case da Kross»).
+
+## Esperienze (5 lingue)
+
+Catalogo (`/esperienze/catalogo/`) e schede si generano da `tools/esperienze/dati.py` (testi da
+Catania City Pass, senza prezzi) e `traduzioni.py` con `python3 tools/esperienze/genera.py`. Foto in `site/img/esp/`. Non modificare le pagine a mano.
