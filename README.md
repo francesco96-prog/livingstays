@@ -46,3 +46,7 @@ Catania City Pass, senza prezzi) e `traduzioni.py` con `python3 tools/esperienze
 ## Domande frequenti (5 lingue)
 
 Si generano con `python3 tools/faq/genera.py` (testi nello stesso file); lo script aggiunge anche il link nel piè di pagina.
+
+## Transfer (5 lingue)
+
+`python3 tools/transfer/genera.py`, da lanciare dopo `tools/faq/genera.py` (usa la pagina FAQ come base).
