@@ -351,3 +351,4 @@ mark.todo{background:#ffe3e3;color:#8a1c1c;padding:1px 6px;border-radius:4px}
 .gr footer{all:unset;display:block;margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--soft);line-height:1.5}.gr footer span{display:block}.gr .gy{margin-top:4px;color:var(--ink);font-weight:500}
 @media (max-width:800px){.grs{grid-template-columns:1fr}.gr{padding:22px 20px}}
 .xp-b .cf{flex-wrap:nowrap;justify-content:space-between}.xp-b .cf>b{margin-left:auto}.xp-b .cf .mt b{color:var(--ink);font-weight:400;font-size:15px}
+.xcat.x2{grid-template-columns:1fr 1fr;margin-top:26px}.xcat.x2 .xc{aspect-ratio:16/10;min-height:0}@media (max-width:640px){.xcat.x2{grid-template-columns:1fr}}
