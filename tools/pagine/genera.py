@@ -6,6 +6,7 @@ from urllib.parse import quote
 sys.dont_write_bytecode=True
 Q=os.path.dirname(os.path.abspath(__file__));S=os.path.join(Q,'..','..','site');sys.path+=[os.path.join(Q,'..','esperienze')]
 import recensioni as R
+from valutazione import quiz,faq
 from testi import T,U,LS,NOI,VID
 rd=lambda p:open(os.path.join(S,p),encoding='utf-8').read()
 def wr(p,t): open(os.path.join(S,p),'w',encoding='utf-8').write(t)
@@ -57,7 +58,7 @@ for l in LS:
     svc=k('<h2 class="st c rv">','</h2><div class="svc rv">');i=s.index('<div class="svc rv">');j=s.index('</section>',i);servizi=s[i:j].rsplit('</div>',1)[0]
     ti=svc[:svc.index('</h2>')+5]
     i=s.index('<div class="num rv">');q=s.rindex('<h2 class="st c rv">',0,i);come=s[q:s.index('</section>',i)].rsplit('</div>',1)[0]
-    s=s.replace('<section class="sec alt" id="form">','<section class="sec" id="form">');i=s.index('<section class="sec" id="form">');form=s[i:s.index('</section>',i)+10];gi=s.index('</section>',i)+10;guide=s[gi:s.index('</main>')]
+    i=s.index('<div class="bgrid');gi=s.rindex('<section class="sec',0,i);guide=s[gi:s.index('</main>')]
     area='https://vr.krossbooking.com/iflivingstays/login?logout=true'
     m=f'<section class="oh"><div class="w"><div><span class="eb">{t["eb"]}</span><h1>{h1}</h1><p class="lede">{t["pl"]}</p><div class="row"><a class="btn" href="#form">{t["cta"]} {fr}</a><a class="btn l" href="{area}" rel="noopener">{t["area"]}</a></div></div>{mock(l)}</div></section>'
     def disegni(b,ks):
@@ -66,7 +67,8 @@ for l in LS:
     servizi=disegni(servizi,('annunci','prezzi','ospiti','pulizie','manutenzione','burocrazia'));come=disegni(come,('passo1','passo2','passo3','passo4'))
     m+=f'<section class="sec"><div class="w">{ti}{servizi}</div></section><section class="sec alt how"><div class="w">{come}</div></section>'
     m+=f'<section class="sec"><div class="w split od">{telefono(l)}<div class="rv"><h2 class="st">{t["mh"]}</h2><p class="lede">{t["ml"]}</p><ul class="fa">'+''.join(f'<li>{ic(a)}<span><b>{b}</b>{c}</span></li>' for a,(b,c) in zip(('cal','msg','graf'),t['mi']))+f'</ul><a class="btn o" href="{area}" rel="noopener">{t["area"]} {fr}</a></div></div></section>'
-    wr(p,main(s,m+form.replace('<section class="sec" id="form">','<section class="sec alt" id="form">')+guide.replace('<section class="sec alt">','<section class="sec">')))
+    guide=re.sub('^<section class="sec">','<section class="sec alt">',guide)
+    wr(p,main(s,m+quiz(l)+faq(l)+guide))
     # ---- Chi siamo
     p=f(u['cs']);s=rd(p);h1=re.search(r'<h1>(.*?)</h1>',s)[1];le=re.search(r'<p class="lede">(.*?)</p>',s)[1];eb=re.search(r'<span class="eb">(.*?)</span>',s)[1]
     q=NOI[l];per=lambda n,x:f'<article class="pp rv"><img src="/img/{n.lower()}.webp" alt="{n}, Living Stays" width="725" height="740" decoding="async"><div><h2>{n}</h2><p class="pp-q">{x[0]}</p><p>{x[1]}</p></div></article>'

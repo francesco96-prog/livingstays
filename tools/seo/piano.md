@@ -40,7 +40,7 @@ Lavoro settimanale automatico (sessione programmata). Regole:
 - [x] Link interni: dagli articoli alle case e alla pagina Proprietari, e viceversa
 - [ ] Testi alternativi (alt) delle immagini dove mancano
 - [x] Breadcrumb e dati strutturati degli articoli (BlogPosting) completi
-- [ ] Domande frequenti (FAQ) nella pagina Proprietari, con dati strutturati FAQPage
+- [x] Domande frequenti (FAQ) nella pagina Proprietari, con dati strutturati FAQPage (`tools/pagine/valutazione.py`)
 - [ ] Pagine Strutture ed Esperienze: un paragrafo di testo in più con le zone (Catania, Agrigento, Enna)
 
 ## Da segnalare a Francesco (cose che si fanno su KrossBooking o fuori dal sito)
@@ -71,3 +71,5 @@ Lavoro settimanale automatico (sessione programmata). Regole:
 - Niente scambi di link e niente articoli pubblicati in automatico senza controllo.
 - Illustrazioni in `tools/blog/illustrazioni.py`; se se ne crea una nuova, aggiungerla anche a `TEMA` in `arricchisci.py`.
 - Niente firma degli autori negli articoli (scelta di Francesco, 29/12/2026).
+- Dopo ogni modifica alle pagine, per ultimo: `python3 tools/seo/dati.py` (dati strutturati).
+- Mai calcolatori, stime o percentuali Living Stays che permettano al proprietario di farsi la valutazione da solo: ogni articolo per proprietari porta alla valutazione gratuita (`/proprietari/#form`).

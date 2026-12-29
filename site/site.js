@@ -44,4 +44,14 @@ if('IntersectionObserver' in window)new IntersectionObserver(function(e){if(e[0]
 /* blog: barra di lettura e filtri */
 var br=d.querySelector('.bar i');if(br){var ar=d.querySelector('.pbody'),up=function(){var r=ar.getBoundingClientRect();br.style.transform='scaleX('+Math.max(0,Math.min(1,(innerHeight*.6-r.top)/r.height))+')'};addEventListener('scroll',up,{passive:true});up()}
 var bg=d.querySelector('[data-blog]');if(bg)d.querySelectorAll('.bf button').forEach(function(b){b.onclick=function(){d.querySelectorAll('.bf button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});bg.classList.toggle('fl',b.dataset.f!=='0');bg.querySelectorAll('.bcard').forEach(function(c){c.hidden=b.dataset.f!=='0'&&c.dataset.k!==b.dataset.f})}});
+/* valutazione a domande: una alla volta, poi WhatsApp */
+d.querySelectorAll('form[data-qz]').forEach(function(f){var s=[].slice.call(f.querySelectorAll('.qs')),i=0,bk=f.querySelector('.qk'),dn=f.querySelector('.qd'),pr=f.querySelector('.qp i'),
+go=function(n,fo){i=n;s.forEach(function(x,k){x.hidden=k!==n});bk.hidden=n===0||n>=s.length;dn.hidden=n<s.length;pr.style.width=Math.round(Math.min(n+1,s.length)/s.length*100)+'%';if(fo){var q=n<s.length?s[n].querySelector('input:checked')||s[n].querySelector('input'):dn;q.focus({preventScroll:true});var y=f.getBoundingClientRect().top;if(y<70||y>innerHeight*.6)scrollTo({top:scrollY+y-110,behavior:'smooth'})}};
+f.classList.add('js');go(0);
+/* clic o tocco: avanti da soli; con le frecce della tastiera si sceglie e si conferma con Invio */
+s.forEach(function(x,k){x.querySelectorAll('.qo label').forEach(function(l){l.addEventListener('click',function(e){if(e.target.tagName==='INPUT'&&e.detail===0)return;if(e.target.tagName!=='INPUT')setTimeout(function(){if(i===k)go(k+1,1)},260)})})});
+f.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.type==='radio'){e.preventDefault();e.target.checked=true;go(i+1,1)}});
+bk.onclick=function(){go(i-1,1)};
+f.onsubmit=function(e){e.preventDefault();var b=[];[].forEach.call(f.elements,function(x){if(x.name&&x.value&&(x.type!=='radio'||x.checked))b.push(x.getAttribute('data-l')+': '+x.value)});
+var u='https://wa.me/'+f.getAttribute('data-wa')+'?text='+encodeURIComponent(f.getAttribute('data-s')+'\n\n'+b.join('\n'));f.querySelector('.qd a').href=u;window.open(u,'_blank','noopener');go(s.length,1)}});
 })();
