@@ -102,7 +102,7 @@ h1,h2,h3{font-family:var(--s);font-weight:500;letter-spacing:.005em;line-height:
 mark.todo{background:#ffe3e3;color:#8a1c1c;padding:1px 6px;border-radius:4px}
 
 /* ===== Restyling Mattone, secondo giro (12/12/2026) ===== */
-/* apertura: due foto (Sicilia e Veneto), testo e due pulsanti */
+/* apertura: tre foto di Catania, testo e due pulsanti */
 .hx{min-height:min(84vh,760px);align-items:center}
 .hx-m{grid-template-columns:1fr 1fr}
 .hx-m img:first-child{object-position:50% 60%}
@@ -440,3 +440,4 @@ mark.todo{background:#ffe3e3;color:#8a1c1c;padding:1px 6px;border-radius:4px}
 @media (prefers-reduced-motion:reduce){.hx-m img{animation:none!important}}
 .hx-c:before{content:"";position:absolute;z-index:-1;left:50%;top:0;bottom:-8%;width:min(1050px,130%);transform:translateX(-50%);background:radial-gradient(closest-side,rgba(20,14,10,.66),rgba(20,14,10,.42) 55%,transparent);pointer-events:none}.hx .lede{text-shadow:0 1px 14px rgba(0,0,0,.6)}@media (min-width:761px){.hx{align-items:flex-end}.hx .hx-c{padding-bottom:58px}}
 .hx .hx-c .eb{color:#f3dca6;font-weight:500;text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 16px rgba(0,0,0,.8)}
+.cs-ph-m.v img{object-position:50% 45%}@media (max-width:700px){.cs-ph-m.v img{object-position:30% 40%}}

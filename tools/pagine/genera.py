@@ -42,6 +42,7 @@ def mock(l):
     bar=''.join(f'<i style="--h:{h}%;animation-delay:{.6+n*.08:.2f}s"></i>' for n,h in enumerate([34,42,55,68,74,88,100,96,80,62,40,46]))
     nt=''.join(f'<li style="animation-delay:{1+n*.55:.2f}s">{ic(k)}{x}</li>' for n,(k,x) in enumerate([('cal',m[2]),('casa',m[3]),('graf',m[4])]))
     return f'<div class="mk" aria-hidden="true"><div class="mk-w"><header><b>{m[0]}</b><small>{m[1]}</small></header><div class="mk-c">{cel}</div><p>{m[6]}</p><div class="mk-b">{bar}</div></div><ul>{nt}</ul></div>'
+VILLA='https://cdn.krossbooking.com/iflivingstays/images/3/6/17857654506085.jpg'
 HOME=['home-via','home-porto','home-elefante'] # sinistra, centro, destra
 HX=f'<div class="hx-m n{len(HOME)}" aria-hidden="true">'+''.join(f'<img src="/img/{x}.webp" alt=""{" fetchpriority=high" if n==0 else ""} decoding="async">' for n,x in enumerate(HOME))+'</div>'
 for l in LS:
@@ -56,7 +57,7 @@ for l in LS:
     area='https://vr.krossbooking.com/iflivingstays/login?logout=true'
     m=f'<section class="oh"><div class="w"><div><span class="eb">{t["eb"]}</span><h1>{h1}</h1><p class="lede">{t["pl"]}</p><div class="row"><a class="btn" href="#form">{t["cta"]} {fr}</a><a class="btn l" href="{area}" rel="noopener">{t["area"]}</a></div></div>{mock(l)}</div></section>'
     m+=f'<section class="sec"><div class="w">{ti}{servizi}</div></section><section class="sec alt how"><div class="w">{come}</div></section>'
-    m+=f'<section class="sec"><div class="w split od"><div class="rv od-i"><img src="https://cdn.krossbooking.com/iflivingstays/images/3/6/17857654506085.jpg" alt="Villa Anna, Calascibetta" loading="lazy" decoding="async"></div><div class="rv"><h2 class="st">{t["mh"]}</h2><p class="lede">{t["ml"]}</p><ul class="fa">'+''.join(f'<li>{ic(a)}<span><b>{b}</b>{c}</span></li>' for a,(b,c) in zip(('cal','msg','graf'),t['mi']))+f'</ul><a class="btn o" href="{area}" rel="noopener">{t["area"]} {fr}</a></div></div></section>'
+    m+=f'<section class="sec"><div class="w split od"><div class="rv od-i"><img src="https://cdn.krossbooking.com/iflivingstays/images/3/2/17822238479877.jpg" alt="Pantano House, Catania" loading="lazy" decoding="async"></div><div class="rv"><h2 class="st">{t["mh"]}</h2><p class="lede">{t["ml"]}</p><ul class="fa">'+''.join(f'<li>{ic(a)}<span><b>{b}</b>{c}</span></li>' for a,(b,c) in zip(('cal','msg','graf'),t['mi']))+f'</ul><a class="btn o" href="{area}" rel="noopener">{t["area"]} {fr}</a></div></div></section>'
     wr(p,main(s,m+form.replace('<section class="sec" id="form">','<section class="sec alt" id="form">')+guide.replace('<section class="sec alt">','<section class="sec">')))
     # ---- Chi siamo
     p=f(u['cs']);s=rd(p);h1=re.search(r'<h1>(.*?)</h1>',s)[1];le=re.search(r'<p class="lede">(.*?)</p>',s)[1];eb=re.search(r'<span class="eb">(.*?)</span>',s)[1]
@@ -72,7 +73,8 @@ for l in LS:
     s=s[:i]+f'<div class="w ctc">{c}</div>'+s[j:];j=s.index('</section>',s.index('<div class="w ctc">'))+10
     wr(p,s[:j]+duo(l)+s[j:])
     # ---- Strutture
-    p=f(u['st']);s=senzaduo(rd(p)).replace(*t['lino']);i,j=sez(s,'sec revsec')
+    p=f(u['st']);s=senzaduo(rd(p)).replace(*t['lino']);s=re.sub(r'<picture>.*?</picture>',f'<img src="{VILLA}" alt="" fetchpriority="high" decoding="async">',s,count=1,flags=re.S);s=s.replace('cs-ph-m" aria','cs-ph-m v" aria') # niente seconda veduta con l'Etna: c'è già in Home
+    i,j=sez(s,'sec revsec')
     ca=lambda n:R.carta(l,R.CASE[n],'Pantano House')
     rv=f'<section class="sec revsec" id="recensioni"><div class="w"><h2 class="st">{t["rh"]}</h2><p class="lede">{t["rl"]}</p>{R.voti(l,("Airbnb","Booking"))}<div class="grs g3"><div>{ca(0)}{ca(4)}</div><div>{ca(3)}</div><div>{ca(2)}{ca(1)}{""}</div></div></div></section>'
     wr(p,s[:i]+duo(l)+rv+s[j:])

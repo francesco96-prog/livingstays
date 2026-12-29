@@ -10,7 +10,7 @@ T={
 'it':dict(
  host='Scopri il servizio host',eb='Il tuo host in Sicilia',pl='Annunci, ospiti, pulizie e burocrazia li seguiamo noi. Tu controlli prenotazioni e incassi dalla tua piattaforma.',cta='Valutazione gratuita',area='Area proprietari',
  mk=('La tua piattaforma','Esempio','Prenotazione confermata','Pulizie completate','Report del mese pronto','LMMGVSD','Occupazione'),
- mh='Segui tutto anche da lontano',ml='Con l’accesso alla tua area riservata vedi le stesse cose che vediamo noi.',mi=[('Calendario','Quali notti sono prenotate e quali libere.'),('Prenotazioni','Chi arriva, quando e da quale portale.'),('Incassi e report','I conti della tua casa, mese per mese.')],
+ mh='Segui tutto anche da lontano',ml='Dal telefono o dal computer vedi quando la tua casa è prenotata, quanto incassa e chi arriva. Senza doverci chiedere nulla.',mi=[('Calendario','Quali notti sono prenotate e quali libere.'),('Prenotazioni','Chi arriva, quando e da quale portale.'),('Incassi e report','I conti della tua casa, mese per mese.')],
  lino=('biancheria d’albergo','biancheria fresca di bucato'),
  csl='Selezioniamo immobili, ciascuno con un carattere preciso, e li seguiamo in ogni dettaglio: dall’accoglienza ai consigli sul territorio, fino alle esperienze.',
  dv='Dove siamo',dl='Tre angoli di Sicilia, tre modi diversi di viverla.',pos=[('Catania','Pantano House','Nel centro barocco, tra stucchi e cementine.'),('Porto Empedocle','Kleos','A 10 minuti dalla Scala dei Turchi.'),('Calascibetta, Enna','Villa Anna','Piscina privata tra gli ulivi.')],
@@ -22,7 +22,7 @@ T={
 'en':dict(
  host='Discover our host service',eb='Your host in Sicily',pl='We look after listings, guests, cleaning and paperwork. You follow bookings and income from your own platform.',cta='Free valuation',area='Owner login',
  mk=('Your platform','Example','Booking confirmed','Cleaning completed','Monthly report ready','MTWTFSS','Occupancy'),
- mh='Follow everything, even from afar',ml='With your private login you see the same things we see.',mi=[('Calendar','Which nights are booked and which are free.'),('Bookings','Who is arriving, when and from which portal.'),('Income and reports','Your home’s accounts, month by month.')],
+ mh='Follow everything, even from afar',ml='From your phone or computer you can see when your home is booked, what it earns and who is arriving. No need to ask us.',mi=[('Calendar','Which nights are booked and which are free.'),('Bookings','Who is arriving, when and from which portal.'),('Income and reports','Your home’s accounts, month by month.')],
  lino=('hotel-grade linen','freshly laundered linen'),
  csl='We select properties, each with a clear character, and look after every detail: from the welcome to local tips and experiences.',
  dv='Where we are',dl='Three corners of Sicily, three different ways to live it.',pos=[('Catania','Pantano House','In the baroque centre, with stuccoes and cement tiles.'),('Porto Empedocle','Kleos','10 minutes from Scala dei Turchi.'),('Calascibetta, Enna','Villa Anna','Private pool among the olive trees.')],
@@ -34,7 +34,7 @@ T={
 'es':dict(
  host='Descubre el servicio de anfitrión',eb='Tu anfitrión en Sicilia',pl='Nos ocupamos de anuncios, huéspedes, limpieza y trámites. Tú controlas reservas e ingresos desde tu plataforma.',cta='Valoración gratuita',area='Acceso propietarios',
  mk=('Tu plataforma','Ejemplo','Reserva confirmada','Limpieza terminada','Informe del mes listo','LMXJVSD','Ocupación'),
- mh='Síguelo todo, también desde lejos',ml='Con el acceso a tu área privada ves lo mismo que vemos nosotros.',mi=[('Calendario','Qué noches están reservadas y cuáles libres.'),('Reservas','Quién llega, cuándo y desde qué portal.'),('Ingresos e informes','Las cuentas de tu casa, mes a mes.')],
+ mh='Síguelo todo, también desde lejos',ml='Desde el móvil o el ordenador ves cuándo está reservada tu casa, cuánto ingresa y quién llega. Sin tener que preguntarnos nada.',mi=[('Calendario','Qué noches están reservadas y cuáles libres.'),('Reservas','Quién llega, cuándo y desde qué portal.'),('Ingresos e informes','Las cuentas de tu casa, mes a mes.')],
  lino=('ropa de cama de hotel','ropa de cama recién lavada'),
  csl='Seleccionamos inmuebles, cada uno con un carácter claro, y cuidamos cada detalle: de la bienvenida a los consejos locales y las experiencias.',
  dv='Dónde estamos',dl='Tres rincones de Sicilia, tres maneras distintas de vivirla.',pos=[('Catania','Pantano House','En el centro barroco, entre estucos y baldosas hidráulicas.'),('Porto Empedocle','Kleos','A 10 minutos de la Scala dei Turchi.'),('Calascibetta, Enna','Villa Anna','Piscina privada entre olivos.')],
@@ -46,7 +46,7 @@ T={
 'fr':dict(
  host='Découvrir notre service d’hôte',eb='Votre hôte en Sicile',pl='Annonces, voyageurs, ménage et démarches : nous nous en occupons. Vous suivez réservations et revenus depuis votre plateforme.',cta='Estimation gratuite',area='Espace propriétaires',
  mk=('Votre plateforme','Exemple','Réservation confirmée','Ménage terminé','Rapport du mois prêt','LMMJVSD','Occupation'),
- mh='Suivez tout, même de loin',ml='Avec l’accès à votre espace privé, vous voyez la même chose que nous.',mi=[('Calendrier','Quelles nuits sont réservées, lesquelles sont libres.'),('Réservations','Qui arrive, quand et depuis quel portail.'),('Revenus et rapports','Les comptes de votre maison, mois par mois.')],
+ mh='Suivez tout, même de loin',ml='Depuis votre téléphone ou votre ordinateur, vous voyez quand votre maison est réservée, ce qu’elle rapporte et qui arrive. Sans avoir à nous le demander.',mi=[('Calendrier','Quelles nuits sont réservées, lesquelles sont libres.'),('Réservations','Qui arrive, quand et depuis quel portail.'),('Revenus et rapports','Les comptes de votre maison, mois par mois.')],
  lino=('linge hôtelier','linge fraîchement lavé'),
  csl='Nous sélectionnons des biens, chacun avec un caractère affirmé, et en soignons chaque détail : de l’accueil aux conseils locaux et aux expériences.',
  dv='Où nous sommes',dl='Trois coins de Sicile, trois façons différentes de la vivre.',pos=[('Catane','Pantano House','Dans le centre baroque, entre stucs et carreaux de ciment.'),('Porto Empedocle','Kleos','À 10 minutes de la Scala dei Turchi.'),('Calascibetta, Enna','Villa Anna','Piscine privée parmi les oliviers.')],
@@ -58,7 +58,7 @@ T={
 'de':dict(
  host='Unseren Gastgeber-Service entdecken',eb='Ihr Gastgeber auf Sizilien',pl='Inserate, Gäste, Reinigung und Formalitäten übernehmen wir. Sie verfolgen Buchungen und Einnahmen über Ihre Plattform.',cta='Kostenlose Bewertung',area='Eigentümer-Login',
  mk=('Ihre Plattform','Beispiel','Buchung bestätigt','Reinigung erledigt','Monatsbericht fertig','MDMDFSS','Auslastung'),
- mh='Alles im Blick, auch aus der Ferne',ml='Mit dem Zugang zu Ihrem privaten Bereich sehen Sie dasselbe wie wir.',mi=[('Kalender','Welche Nächte gebucht und welche frei sind.'),('Buchungen','Wer wann und über welches Portal anreist.'),('Einnahmen und Berichte','Die Abrechnung Ihrer Unterkunft, Monat für Monat.')],
+ mh='Alles im Blick, auch aus der Ferne',ml='Am Handy oder Computer sehen Sie, wann Ihre Unterkunft gebucht ist, was sie einbringt und wer anreist. Ganz ohne Nachfragen.',mi=[('Kalender','Welche Nächte gebucht und welche frei sind.'),('Buchungen','Wer wann und über welches Portal anreist.'),('Einnahmen und Berichte','Die Abrechnung Ihrer Unterkunft, Monat für Monat.')],
  lino=('Hotelwäsche','frisch gewaschene Wäsche'),
  csl='Wir wählen Immobilien mit klarem Charakter aus und kümmern uns um jedes Detail: vom Empfang über lokale Tipps bis zu Erlebnissen.',
  dv='Wo wir sind',dl='Drei Ecken Siziliens, drei Arten, die Insel zu erleben.',pos=[('Catania','Pantano House','Im barocken Zentrum, mit Stuck und Zementfliesen.'),('Porto Empedocle','Kleos','10 Minuten von der Scala dei Turchi.'),('Calascibetta, Enna','Villa Anna','Privater Pool zwischen Olivenbäumen.')],

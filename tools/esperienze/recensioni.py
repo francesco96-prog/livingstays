@@ -70,4 +70,4 @@ VOTI=[('Airbnb','4,93','5',43),('Booking','8,3','10',34),('Google','4,7','5',40)
 RE={'it':'recensioni','en':'reviews','es':'reseñas','fr':'avis','de':'Bewertungen'}
 def voti(l,quali):
     f=lambda x:x.replace(',','.') if l=='en' else x
-    return '<ul class="vt">'+''.join(f'<li class="{p.lower()}"><strong>{f(v)}<small>/{m}</small></strong><span><b>{p}</b>{n} {RE[l]}</span></li>' for p,v,m,n in VOTI if p in quali)+'</ul>'
+    return '<ul class="vt">'+''.join(f'<li class="{p.lower()}"><strong>{f(v)}<small>/{m}</small></strong><span><b>{p}</b>{n} {RE[l]}{'<br>Pantano House' if p in ('Airbnb','Booking') else '<br>Living Experiences'}</span></li>' for p,v,m,n in VOTI if p in quali)+'</ul>'
