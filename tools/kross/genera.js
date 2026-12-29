@@ -85,14 +85,14 @@ function listing(lang, list) {
     html = html.slice(0, phEnd) + '<!--case:lista--><!--/case:lista-->' + html.slice(end);
   }
   html = html.replace(/<div class="cs-ph-m"[\s\S]*?<\/div>/, FOTO_PH);
-  if (!html.includes('class="ph cs-ph"')) {
+  if (!html.includes('class="ph cs-ph')) {
     const ph = html.indexOf('<section class="ph">', main);
     if (ph < 0 || ph > phEnd) throw new Error(`Strutture ${lang}: apertura della pagina non trovata`);
     html = html.slice(0, ph) + '<section class="ph cs-ph">' + FOTO_PH + html.slice(ph + '<section class="ph">'.length);
   }
   const v = R.hash(list);
   const inner =
-    `<section class="cs-list"><div class="w"><div class="grid" data-case-grid data-v="${v}">${R.grid(list, lang)}</div></div></section>`;
+    `<section class="cs-list"><div class="w"><div class="fass" data-case-grid data-lista data-v="${v}">${R.lista(list, lang)}</div></div></section>`;
   html = swapBlock(html, 'lista', inner);
   html = menuCitta(html, list, `Strutture ${lang}`);
   if (!html.includes('/case.js')) html = html.replace('<script src="/site.js" defer></script>', '<script src="/site.js" defer></script><script src="/case.js" defer></script>');

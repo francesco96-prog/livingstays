@@ -137,6 +137,7 @@
   }
   function plur(n, uno, tanti) { return n + ' ' + (n === 1 ? uno : tanti); }
   function nome(c, lang) { return (c.nome && (c.nome[lang] || c.nome.it)) || c.slug; }
+  function nomeH(c, lang) { return esc(nome(c, lang)).replace(/ (·|-) /g, '\u00a0$1 '); } // niente righe che iniziano con il punto
   function descr(c, lang) { return (c.descr && (c.descr[lang] || c.descr.it)) || ''; }
   function url(c, lang) { return BASE[lang] + c.slug + '/'; }
   function breve(testo, max) {
@@ -202,7 +203,7 @@
     return '<a class="card rv' + (anim ? ' in' : '') + '" href="' + url(c, lang) + '">' +
       '<div class="im"><img src="' + esc(c.foto[0]) + '" alt="' + esc(nome(c, lang)) + '" loading="lazy" decoding="async">' +
       '<span class="tag' + (c.richiesta ? ' r' : '') + '">' + (c.richiesta ? L.richiesta : L.diretta) + '</span></div>' +
-      '<div class="bd"><span class="k">' + esc(c.citta) + '</span><h3>' + esc(nome(c, lang)) + '</h3>' +
+      '<div class="bd"><span class="k">' + esc(c.citta) + '</span><h3>' + nomeH(c, lang) + '</h3>' +
       (testo ? '<p>' + esc(testo) + '</p>' : '<p></p>') +
       '<div class="cf"><span>' + esc(sotto) + '</span><b>' + L.scopri + ' →</b></div></div></a>';
   }
@@ -210,6 +211,32 @@
   function grid(list, lang, anim) {
     return list.map(function (c) { return card(c, lang, anim); }).join('');
   }
+
+  // ─── pagina Strutture: una fascia per casa, con testo diverso da quello della home ──
+  var EXTRA = { 'villa-anna': ['/img/p/villa-5.webp', '/img/p/villa-3.webp'], 'kleos-deluxe-suite': ['/img/p/kleos-4.webp', '/img/p/kleos-5.webp'] };
+  function seconda(testo) { // salta la prima frase, già usata in home
+    var s = String(testo || '').replace(/\s+/g, ' '), i = s.search(/[.!?] /);
+    if (i < 0 || i > s.length - 60) return s;
+    s = s.slice(i + 2); var out = '', m, re = /[^.!?]+[.!?]+/g;
+    while ((m = re.exec(s))) { if (out && (out + m[0]).length > 270) break; out += m[0]; }
+    return (out || s).trim();
+  }
+  function fascia(c, lang, anim) {
+    var L = t(lang), nm = esc(nome(c, lang)), u = url(c, lang);
+    var ft = c.foto.slice(0, 3); if (ft.length < 3) ft = ft.concat((EXTRA[c.slug] || []).slice(0, 3 - ft.length));
+    var fx = fatti(c, lang); if (c.mq) fx.push(c.mq + ' m²');
+    var no = (c.servizi || []).map(function (s) { return s.n[lang] || s.n.it; }); // «Piscina» sparisce se c'è già «Piscina privata»
+    var se = no.filter(function (x, i) { return !no.some(function (y, j) { return j !== i && y.length > x.length && y.toLowerCase().indexOf(x.toLowerCase()) >= 0; }) && no.indexOf(x) === i; }).slice(0, 5).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+    return '<article class="fas rv' + (anim ? ' in' : '') + '"><a class="fas-f n' + ft.length + '" href="' + u + '" tabindex="-1" aria-hidden="true">' +
+      ft.map(function (f) { return '<span><img src="' + esc(f) + '" alt="" loading="lazy" decoding="async"></span>'; }).join('') +
+      '<img class="fas-l" src="/img/luogo-' + esc(c.slug) + '.svg" alt="" width="200" height="200" onerror="this.remove()"></a>' +
+      '<div class="fas-t"><span class="k">' + esc(c.citta) + '</span><h2><a href="' + u + '">' + nomeH(c, lang) + '</a></h2>' +
+      '<div class="facts">' + fx.map(function (f) { return '<span>' + esc(f) + '</span>'; }).join('') + '</div>' +
+      '<p>' + esc(seconda(descr(c, lang))) + '</p>' + (se ? '<ul>' + se + '</ul>' : '') +
+      '<div class="row"><a class="btn" href="' + u + '">' + L.scopri + ' <span aria-hidden="true">→</span></a>' +
+      (c.richiesta ? '' : '<a class="btn o" href="' + esc(beUrl(c, lang)) + '">' + L.barra + '</a>') + '</div></div></article>';
+  }
+  function lista(list, lang, anim) { return list.map(function (c) { return fascia(c, lang, anim); }).join(''); }
 
   // ─── pagina della casa ──────────────────────────────────────────────────
   function galleria(c, lang) {
@@ -341,7 +368,7 @@
         menuCitta.forEach(function (s) { aggiornaMenuCitta(s, list); });
         griglie.forEach(function (g) {
           if (g.getAttribute('data-v') === v) return;
-          g.innerHTML = grid(list, lang, true);
+          g.innerHTML = (g.hasAttribute('data-lista') ? lista : grid)(list, lang, true);
           g.setAttribute('data-v', v);
         });
         var slug = casa ? casa.getAttribute('data-casa') : decodeURIComponent((location.pathname.split('/').filter(Boolean).pop() || ''));
@@ -521,7 +548,7 @@
 
   return {
     LANGS: LANGS, BASE: BASE, T: T,
-    grid: grid, card: card, dettaglio: dettaglio, nonTrovata: nonTrovata, meta: meta, schema: schema, hash: hash, beUrl: beUrl, url: url, nome: nome,
+    grid: grid, lista: lista, card: card, dettaglio: dettaglio, nonTrovata: nonTrovata, meta: meta, schema: schema, hash: hash, beUrl: beUrl, url: url, nome: nome,
     citta: citta, opzioniCitta: opzioniCitta,
     avvia: avvia
   };

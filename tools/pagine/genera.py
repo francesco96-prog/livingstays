@@ -10,6 +10,7 @@ import json
 from valutazione import quiz,faq
 from noi import P,C as CHAT,F as FL
 from medaglioni import med
+from disegni import scala,tempio
 from testi import T,U,LS,NOI,VID
 rd=lambda p:open(os.path.join(S,p),encoding='utf-8').read()
 def wr(p,t): open(os.path.join(S,p),'w',encoding='utf-8').write(t)
@@ -37,7 +38,7 @@ def costa():
 PIN=[(15.087,37.502),(13.527,37.29),(14.27,37.59)];CASE=[('pantano-house','pantano-1'),('kleos-deluxe-suite','kleos-1'),('villa-anna','villa-1')]
 def mappa(l):
     e=xy(14.99,37.75);pins=''.join((lambda x,y:f'<g class="pn{" on" if n==0 else ""}" data-n="{n}" transform="translate({x:.0f} {y:.0f})"><circle class="pu" r="8"/><path d="M0 0C-5-12-17-18-17-31a17 17 0 0 1 34 0C17-18 5-12 0 0Z"/><circle cy="-31" r="6.5"/><text {chr(120)+"=\"28\" y=\"-22\" class=\"lx\"" if n==0 else "y=\"-60\" text-anchor=\"middle\""}>{T[l]["pos"][n][0].split(",")[0]}</text></g>')(*xy(*PIN[n])) for n in (2,1,0))
-    return f'<svg class="sic" viewBox="-14 -10 750 500" role="img" aria-label="{T[l]["dv"]}"><path class="mr" d="{costa()}"/><path class="tr" d="{costa()}"/><path class="et" d="M{e[0]-34:.0f} {e[1]+20:.0f}l26-40 6 5 7-6 29 41z"/>{pins}</svg>'
+    return f'<svg class="sic" viewBox="-14 -10 750 500" role="img" aria-label="{T[l]["dv"]}"><path class="mr" d="{costa()}"/><path class="tr" d="{costa()}"/><path class="et" d="M{e[0]-34:.0f} {e[1]+20:.0f}l26-40 6 5 7-6 29 41z"/><path class="ne" d="M{e[0]-8:.0f} {e[1]-20:.0f}l6 5 7-6 9 13-7-1-5 7-5-6-6 6-4-6z"/><g transform="translate(150 322) scale(.86)">{scala()}</g><path class="on3" d="M136 326q14-7 28 0t28 0 28 0 28 0"/><g transform="translate(290 306) scale(.7)">{tempio("#fff6df","#a87b45")}</g>{pins}</svg>'
 DET={'it':'/strutture/','en':'/en/stays/','es':'/es/alojamientos/','fr':'/fr/hebergements/','de':'/de/unterkuenfte/'}
 def mock(l):
     m=T[l]['mk'];pren={(0,1):(3,'a'),(0,5):(2,'b'),(1,0):(2,'b'),(1,3):(4,'c'),(2,1):(5,'a'),(3,0):(3,'c'),(3,4):(3,'b')}
@@ -63,7 +64,7 @@ for l in LS:
     i=s.index('<div class="num rv">');q=s.rindex('<h2 class="st c rv">',0,i);come=s[q:s.index('</section>',i)].rsplit('</div>',1)[0]
     i=s.index('<div class="bgrid');gi=s.rindex('<section class="sec',0,i);guide=s[gi:s.index('</main>')]
     area='https://vr.krossbooking.com/iflivingstays/login?logout=true'
-    m=f'<section class="oh"><div class="w"><div><span class="eb">{t["eb"]}</span><h1>{h1}</h1><p class="lede">{t["pl"]}</p><div class="row"><a class="btn" href="#form">{t["cta"]} {fr}</a><a class="btn l" href="{area}" rel="noopener">{t["area"]}</a></div></div>{mock(l)}</div></section>'
+    m=f'<section class="oh sera"><div class="w"><div><span class="eb">{t["eb"]}</span><h1>{h1}</h1><p class="lede">{t["pl"]}</p><div class="row"><a class="btn" href="#form">{t["cta"]} {fr}</a><a class="btn l" href="{area}" rel="noopener">{t["area"]}</a></div></div>{mock(l)}</div></section>'
     def disegni(b,ks):
         b=re.sub(r'<object class="di".*?</object>','',b,flags=re.S);it=iter(ks)
         return re.sub(r'<div><h3>',lambda _:f'<div><object class="di" type="image/svg+xml" data="/img/blog/{next(it)}.svg" aria-hidden="true" tabindex="-1"></object><h3>',b)
@@ -87,8 +88,11 @@ for l in LS:
     dati=json.dumps({**{k:v for k,v in n.items() if k not in ('lede','dt')},'f':FL,'l':l},ensure_ascii=False).replace('</','<\\/')
     m=f'<section class="cha"><div class="w"><div class="cha-t"><span class="eb">{eb}</span><h1>{h1}</h1><p class="lede">{n["lede"]}</p><ul class="ctl">{li}</ul></div><div class="box"><header><span class="fcz"><img src="/img/ivana.webp" alt="Ivana"><img src="/img/francesco.webp" alt="Francesco"></span><div><b>Ivana &amp; Francesco</b><small>Living Stays</small></div><button type="button" data-re hidden aria-label="{n["re"]}">↺<span> {n["re"]}</span></button></header><div class="pgr" aria-hidden="true"><i></i></div><div class="log" aria-live="polite"><noscript><a class="btn" href="https://wa.me/393928896029">{t["wa"]}</a></noscript></div><div class="ris"></div><button type="button" class="ind" hidden>← {n["back"]}</button><template class="tf"><div class="frb">{med("palazzo")}</div></template><template class="ti">{"".join(med(x) for x in ("palazzo","etna","firma","camion","lingue"))}</template><script type="application/json" data-chat>{dati}</script></div></div></section>'
     wr(p,main(s,m+duo(l)))
-    # ---- Strutture
-    p=f(u['st']);s=senzaduo(rd(p)).replace(*t['lino']);s=re.sub(r'(?<=<div class="cs-ph-m" aria-hidden="true">).*?(?=</div>)|(?<=<div class="cs-ph-m v" aria-hidden="true">).*?(?=</div>)',TRE,s,count=1,flags=re.S);s=s.replace('cs-ph-m" aria','cs-ph-m v" aria') # niente seconda veduta con l'Etna: c'è già in Home
+    # ---- Strutture: titolo, tre archi e ricerca
+    p=f(u['st']);s=senzaduo(rd(p)).replace(*t['lino'])
+    i=s.index('<section class="ph cs-ph');j=s.index('</section>',i)+10;o=s[i:j];g=lambda r:re.search(r,o,re.S)[1]
+    ar=''.join(f'<img class="a{n}" src="{K}{x}.jpg" alt="{a}" decoding="async">' for n,(x,a) in enumerate((('2/17822238331839','Pantano House'),('6/17857654506085','Villa Anna'),('7/17863784081052','Kleos'))))
+    s=s[:i]+f'<section class="ph cs-ph arc3"><div class="w"><div class="arc3-t"><span class="eb">{g(r'<span class="eb">(.*?)</span>')}</span><h1>{g(r"<h1>(.*?)</h1>")}</h1><p class="lede">{g(r'<p class="lede">(.*?)</p>')}</p></div><div class="arc3-i">{ar}</div>{g(r"(<form.*?</form>)")}</div></section>'+s[j:]
     i,j=sez(s,'sec revsec')
     ca=lambda n:R.carta(l,R.CASE[n],'Pantano House')
     rv=f'<section class="sec revsec" id="recensioni"><div class="w"><h2 class="st">{t["rh"]}</h2><p class="lede">{t["rl"]}</p>{R.voti(l,("Airbnb","Booking"))}<div class="grs g3"><div>{ca(0)}{ca(4)}</div><div>{ca(3)}</div><div>{ca(2)}{ca(1)}{""}</div></div></div></section>'

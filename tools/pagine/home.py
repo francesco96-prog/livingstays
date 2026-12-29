@@ -9,7 +9,7 @@ CAT={'it':'/esperienze/catalogo/','en':'/en/experiences/catalogue/','es':'/es/ex
 # foto migliore per ogni tour, nell'ordine in cui scorrono
 FO={'trek':[('summit','t-etna'),('etna-3000','etna-3000-1'),('valle-del-bove','valle-del-bove-5'),('crateri-silvestri','crateri-silvestri-1'),('quad','quad-1'),('monti-sartorius','monti-sartorius-2')],
  'taste':[('vino','vino-3'),('vino','vino-2'),('vino','vino-1'),('vino','vino-7'),('vino','vino-6')],
- 'lux':[('barca-gruppo','barca-gruppo-1'),('barca-privata','barca-privata-1'),('t-siracusa','barca-gruppo-4'),('t-catania','t-catania'),('sub','sub-2')]}
+ 'lux':[('barca-gruppo','barca-gruppo-1'),('barca-privata','barca-privata-1v'),('t-siracusa','barca-gruppo-4'),('t-catania','t-catania'),('sub','sub-2')]}
 W={'it':('Apri il tour','Foto precedente','Foto successiva','Qui ti rispondiamo noi','Siamo arrivati!','Benvenuti, vi aspettiamo!'),'en':('View the tour','Previous photo','Next photo','It’s us who reply','We’ve arrived!','Welcome, we’re waiting for you!'),'es':('Ver el tour','Foto anterior','Foto siguiente','Aquí te respondemos nosotros','¡Hemos llegado!','¡Bienvenidos, os esperamos!'),'fr':('Voir le tour','Photo précédente','Photo suivante','Ici, c’est nous qui répondons','Nous sommes arrivés !','Bienvenue, on vous attend !'),'de':('Zur Tour','Vorheriges Foto','Nächstes Foto','Hier antworten wir selbst','Wir sind da!','Willkommen, wir freuen uns!')}
 rd=lambda p:open(os.path.join(S,p),encoding='utf-8').read()
 def wr(p,t): open(os.path.join(S,p),'w',encoding='utf-8').write(t)
@@ -56,6 +56,8 @@ for l in LS:
     s=s[:i]+new+s[j:]
     # proprietari
     i=s.rindex('<section class="sec',0,s.index('</main>'));o=s[i:s.index('</section>',i)+10];d=o[o.index('<span class="eb">'):o.rindex('</a>')+4]
-    m=t['mk'];new=f'<section class="sec own"><div class="w split"><div class="own-i rv"><img class="g1" src="/img/p/pantano-1.webp" alt="Pantano House, Catania" loading="lazy" decoding="async"><img class="g2" src="/img/p/kleos-1.webp" alt="Kleos, Porto Empedocle" loading="lazy" decoding="async"><span class="nt n1">{m[2]}</span><span class="nt n2">{m[3]}</span></div><div class="rv">{d}</div></div></section>'
+    m=t['mk'];new=f'<section class="sec own"><div class="w split"><div class="own-i rv"><img class="g1" src="https://cdn.krossbooking.com/iflivingstays/images/3/2/17822238331839.jpg" alt="Pantano House, Catania" loading="lazy" decoding="async"><img class="g2" src="https://cdn.krossbooking.com/iflivingstays/images/3/7/17863784081052.jpg" alt="Kleos, Porto Empedocle" loading="lazy" decoding="async"><span class="nt n1">{m[2]}</span><span class="nt n2">{m[3]}</span></div><div class="rv">{d}</div></div></section>'
     s=s[:i]+new+s[i+len(o):];wr(p,s)
+    p={'it':'blog/index.html'}.get(l,f'{l}/blog/index.html');s=rd(p)
+    if 'blogt' not in s: s=s.replace('<section class="ph"><div class="w">','<section class="ph blogt"><img class="sx" src="/img/blog-sx.svg" alt="" width="400" height="358"><img class="dx" src="/img/blog-dx.svg" alt="" width="400" height="358"><div class="w">',1);wr(p,s)
 print('home ok')
