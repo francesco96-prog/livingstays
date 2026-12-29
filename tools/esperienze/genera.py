@@ -49,13 +49,13 @@ U={
  rt='Bewertungen unserer Gäste',rs='von 5',rn='4 Bewertungen auf GetYourGuide, alle mit 5 Sternen',ru='Bewertung auf GetYourGuide abgegeben',vg='GetYourGuide-Reisender',tour='Tour',orig='Original anzeigen',trad='Übersetzung anzeigen',risp='Antwort von Living Experiences',d1='16. Juli 2026',d2='28. Juli 2026',ch='Schweiz',nl='Niederlande',tda={'it':'Aus dem Italienischen übersetzt','nl':'Aus dem Niederländischen übersetzt'}),
 }
 # Esperienze su richiesta: non sono su Catania City Pass, si organizzano via WhatsApp. (foto, titolo, testo)
-RQ={'it':('Su richiesta','Ancora mare',('Tour subacqueo','Alla scoperta dei fondali siciliani.'),('Siracusa in barca','Escursione lungo la costa orientale.'),'Taormina e Siracusa in barca, e tour subacqueo.'),
-'en':('On request','More sea',('Diving tour','Discover the Sicilian seabed.'),('Syracuse by boat','A trip along the east coast.'),'Taormina and Syracuse by boat, plus diving tours.'),
-'es':('A petición','Más mar',('Tour de buceo','Descubre los fondos marinos de Sicilia.'),('Siracusa en barco','Excursión por la costa oriental.'),'Taormina y Siracusa en barco, y tour de buceo.'),
-'fr':('Sur demande','Encore la mer',('Sortie plongée','À la découverte des fonds marins siciliens.'),('Syracuse en bateau','Excursion le long de la côte orientale.'),'Taormine et Syracuse en bateau, et sortie plongée.'),
-'de':('Auf Anfrage','Noch mehr Meer',('Tauchtour','Entdecken Sie die Unterwasserwelt Siziliens.'),('Syrakus mit dem Boot','Ausflug entlang der Ostküste.'),'Taormina und Syrakus mit dem Boot, dazu Tauchtouren.')}
-for _l in LS: U[_l]['k3']=RQ[_l][4]
-RF=('sub-1','barca-gruppo-4')
+RQ={'it':('Su richiesta','Ancora mare',('Tour subacqueo','Alla scoperta dei fondali siciliani.'),('Catania in barca','Escursione lungo la costa di Catania.'),('Siracusa in barca','Escursione lungo la costa orientale.'),'Taormina, Catania e Siracusa in barca, e tour subacqueo.'),
+'en':('On request','More sea',('Diving tour','Discover the Sicilian seabed.'),('Catania by boat','A trip along the Catania coast.'),('Syracuse by boat','A trip along the east coast.'),'Taormina, Catania and Syracuse by boat, plus diving tours.'),
+'es':('A petición','Más mar',('Tour de buceo','Descubre los fondos marinos de Sicilia.'),('Catania en barco','Excursión por la costa de Catania.'),('Siracusa en barco','Excursión por la costa oriental.'),'Taormina, Catania y Siracusa en barco, y tour de buceo.'),
+'fr':('Sur demande','Encore la mer',('Sortie plongée','À la découverte des fonds marins siciliens.'),('Catane en bateau','Excursion le long de la côte de Catane.'),('Syracuse en bateau','Excursion le long de la côte orientale.'),'Taormine, Catane et Syracuse en bateau, et sortie plongée.'),
+'de':('Auf Anfrage','Noch mehr Meer',('Tauchtour','Entdecken Sie die Unterwasserwelt Siziliens.'),('Catania mit dem Boot','Ausflug entlang der Küste von Catania.'),('Syrakus mit dem Boot','Ausflug entlang der Ostküste.'),'Taormina, Catania und Syrakus mit dem Boot, dazu Tauchtouren.')}
+for _l in LS: U[_l]['k3']=RQ[_l][5]
+RF=('sub-1','barca-gruppo-6','barca-gruppo-4')
 # Recensioni reali dal profilo fornitore GetYourGuide, testo completo. Tutte e due per l'opzione «Etna Sud 2900m».
 GT='Mount Etna: Guided Hike with Volcanologist and Jeep Ride · Etna Sud 2900m'
 R1={'it':'Ieri ho vissuto un’esperienza indimenticabile sull’Etna. Un’escursione davvero spettacolare, tra paesaggi mozzafiato, lava, crateri e panorami che lasciano senza parole. L’organizzazione è stata eccellente, tutto ben gestito e in sicurezza. Un ringraziamento speciale alla guida, preparata, appassionata e capace di trasmettere con entusiasmo la storia e la forza di questo vulcano straordinario. Consiglio questa esperienza a chiunque visiti la Sicilia: salire sull’Etna è qualcosa che emoziona e rimane nel cuore. Un’avventura che rifarei senza esitazione',
@@ -135,8 +135,8 @@ def page(l,path,alts,title,desc,img,main,extra=''):
     wr(path.strip('/')+'/index.html',h+'<main>'+main+f)
 def ric(l):
     r=RQ[l]
-    c=''.join(f'<a class="xc" href="{wa(U[l]["ciao"]+n)}" target="_blank" rel="noopener"><img src="/img/esp/{g}.webp" alt="{n}" loading="lazy" decoding="async"><div><h3>{n}</h3><p>{s}</p></div></a>' for g,(n,s) in zip(RF,r[2:4]))
-    return f'<section class="sec alt" id="richiesta"><div class="w"><span class="eb">{r[0]}</span><h2 class="st">{r[1]}</h2><div class="xcat x2">{c}</div><p class="rn">{U[l]["tr"]}</p></div></section>'
+    c=''.join(f'<a class="xc" href="{wa(U[l]["ciao"]+n)}" target="_blank" rel="noopener"><img src="/img/esp/{g}.webp" alt="{n}" loading="lazy" decoding="async"><div><h3>{n}</h3><p>{s}</p></div></a>' for g,(n,s) in zip(RF,r[2:5]))
+    return f'<section class="sec alt" id="richiesta"><div class="w"><span class="eb">{r[0]}</span><h2 class="st">{r[1]}</h2><div class="xcat">{c}</div><p class="rn">{U[l]["tr"]}</p></div></section>'
 hub={l:rd(HUB[l].strip('/')+'/index.html') for l in LS}
 urls=[]
 for l in LS:
@@ -156,7 +156,7 @@ for l in LS:
         page(l,p,{k:url(k,D[k][n]) for k in LS},f'{e["t"]} | Living Experiences',f'{e["sub"]}. {u["dur"]}: {e["dur"]}. {u["dif"]}: {u["liv"][e["liv"]-1].lower()}. {e["luogo"]}.',f'/img/esp/{e["id"]}-1.webp',main,'<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False)+'</script>')
     # pagina Esperienze
     row=lambda e:f'<a class="xi" href="{url(l,e)}"><img src="/img/esp/{e["id"]}-1.webp" alt="" loading="lazy" decoding="async"><span><b>{e["t"]}</b><em>{e["dur"]}</em>{met(l,e["liv"])}</span><i aria-hidden="true">→</i></a>'
-    rr=''.join(f'<a class="xi" href="{wa(u["ciao"]+n)}" target="_blank" rel="noopener"><img src="/img/esp/{g}.webp" alt="" loading="lazy" decoding="async"><span><b>{n}</b><em>{RQ[l][0]}</em></span><i aria-hidden="true">→</i></a>' for g,(n,s) in zip(RF,RQ[l][2:4]))
+    rr=''.join(f'<a class="xi" href="{wa(u["ciao"]+n)}" target="_blank" rel="noopener"><img src="/img/esp/{g}.webp" alt="" loading="lazy" decoding="async"><span><b>{n}</b><em>{RQ[l][0]}</em></span><i aria-hidden="true">→</i></a>' for g,(n,s) in zip(RF,RQ[l][2:5]))
     sez=lambda i,n,s,c,a,coda='':f'<section class="sec{" alt" if a else ""}" id="{i}"><div class="w"><span class="eb">{n}</span><h2 class="st">{s[0]}</h2><p class="lede">{s[1]}</p><div class="xis">{"".join(row(e) for e in E if e["cat"]==c)}{rr if c=="mare" else ""}</div>{coda}</div></section>'
     new='<!--esperienze-->'+sez('trek','01',u['s1'],'etna',1)+sez('taste','02',u['s2'],'vino',0)+sez('lux','03',u['s3'],'mare',1,f'<p class="rn">{u["tr"]}</p>')+rec(l)+'<!--/esperienze-->'
     h=hub[l]
