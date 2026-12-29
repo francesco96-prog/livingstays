@@ -59,3 +59,4 @@ Si generano con `python3 tools/faq/genera.py` (testi nello stesso file); lo scri
 - `tools/pagine/video.py`: video della piattaforma in 5 lingue (dati d'esempio), in `site/video/`.
 - Il logo completo del piè di pagina è `site/img/logo-negativo.webp`.
 - Chi siamo e Contatti: testi in `tools/pagine/noi.py`, medaglioni in `medaglioni.py`, le tre scene animate in `scene.py` (`site/img/scena-*.svg`). In Contatti non c'è più il modulo: la conversazione (`site/site.js`) raccoglie gli stessi dati e prepara il messaggio per WhatsApp o email.
+- Ordine completo: `tools/blog/build_blog_i18n.py site` → `tools/esperienze/genera.py` → `tools/faq/genera.py` → `tools/transfer/genera.py` → `tools/pagine/genera.py` → `tools/blog/arricchisci.py` → `tools/pagine/home.py` (storie delle esperienze, prenotazione diretta, proprietari in Home) → `tools/pagine/piede.py` → `tools/seo/dati.py`.

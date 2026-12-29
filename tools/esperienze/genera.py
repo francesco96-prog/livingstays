@@ -168,6 +168,7 @@ for l in LS:
     if 'esperienze.js' not in h: h=h.replace('</body>','<script src="/esperienze.js" defer></script></body>')
     # le tre schede grandi, qui e in home
     def tre(t):
+        if '<!--storie-->' in t: return t # ora ci sono le storie: tools/pagine/home.py
         i=t.index('<div class="xcat">');j=t.index('<small>03</small>',i);j=t.index('</a>',j)+4;b=t[i:j]
         P=[('t-etna',u['s1'][0],u['k1']),('t-vino',None,u['k2']),('t-mare',None,u['k3'])]
         a=b.split('<a class="xc');assert len(a)==4
