@@ -16,8 +16,8 @@ Lavoro settimanale automatico (sessione programmata). Regole:
 ## Temi da fare (in ordine; si spunta quando la PR è unita)
 
 ### Per i proprietari
-- [ ] Gestione affitti brevi a Catania: come funziona e quanto costa un property manager
-- [ ] Tassa di soggiorno a Catania: come funziona per chi affitta a breve
+- [x] Gestione affitti brevi a Catania: come funziona e quanto costa un property manager
+- [x] Tassa di soggiorno a Catania: come funziona per chi affitta a breve
 - [ ] Alloggiati Web: guida pratica per chi affitta a breve
 - [ ] Come aumentare le prenotazioni di una casa vacanza a Catania
 - [ ] Gestire da soli o affidarsi a un property manager: pro e contro
@@ -34,9 +34,9 @@ Lavoro settimanale automatico (sessione programmata). Regole:
 - [ ] Villa con piscina privata nella Sicilia centrale: vacanza in famiglia o in gruppo
 
 ## Miglioramenti tecnici e di contenuto (uno a settimana, se c'è tempo)
-- [ ] Link interni: dagli articoli alle case e alla pagina Proprietari, e viceversa
+- [x] Link interni: dagli articoli alle case e alla pagina Proprietari, e viceversa
 - [ ] Testi alternativi (alt) delle immagini dove mancano
-- [ ] Breadcrumb e dati strutturati degli articoli (BlogPosting) completi
+- [x] Breadcrumb e dati strutturati degli articoli (BlogPosting) completi
 - [ ] Domande frequenti (FAQ) nella pagina Proprietari, con dati strutturati FAQPage
 - [ ] Pagine Strutture ed Esperienze: un paragrafo di testo in più con le zone (Catania, Agrigento, Enna)
 
@@ -49,3 +49,15 @@ Lavoro settimanale automatico (sessione programmata). Regole:
 - 2026-12-15: titoli e descrizioni Google di 35 pagine in 5 lingue; dati strutturati
   (Organization/WebSite in home, Accommodation nelle case); dominio living-stays.com e
   Search Console con sitemap.
+- 2026-12-21 (pubblicato il 29/12 insieme al lavoro del 28/12): articolo «Gestione affitti brevi a Catania: come
+  funziona e quanto costa» in 5 lingue; link interni tra i 5 articoli già online, le case e la pagina
+  Proprietari (miglioramento «Link interni», da spuntare insieme al tema quando la PR è unita).
+  Script del blog corretto: non cancella più email e WhatsApp dal piè di pagina, tiene i titoli Google
+  degli elenchi e aggiorna da solo le schede degli articoli anche in italiano.
+- 2026-12-28 (pubblicato il 29/12 con l'ok di Francesco, PR #5, contiene anche il lavoro del 21/12): articolo «Tassa di
+  soggiorno a Catania: come funziona per chi affitta a breve» in 5 lingue (regolamento comunale n. 65/2025,
+  3 € a notte per case vacanza dal 1° febbraio 2026, PayTourist, scadenze, sanzioni), con link da e verso gli
+  altri articoli, la pagina Proprietari e Pantano House. Miglioramento «Breadcrumb e dati strutturati degli
+  articoli»: tutti gli articoli in 5 lingue hanno BlogPosting + BreadcrumbList (da spuntare quando la PR è unita).
+  Controllo immagini: le sole immagini con alt vuoto sono decorative (nascoste ai lettori di schermo), va bene così.
+  Ramo del 21/12 riallineato a main (testi «host» e contatti nel piè di pagina).
