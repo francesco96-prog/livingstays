@@ -475,4 +475,4 @@ mark.todo{background:#ffe3e3;color:#8a1c1c;padding:1px 6px;border-radius:4px}
 .qk{position:absolute;right:46px;bottom:26px;background:none;border:0;font:400 16px var(--f);color:var(--deep);cursor:pointer;padding:8px 0}.qd{text-align:center;padding:90px 40px;outline:0}.qd h3{font-size:52px;margin:0 0 10px}.qd p{max-width:30em;margin:0 auto 26px;color:var(--soft)}
 .fqp .faq .ac{background:var(--sand)}
 @media (max-width:820px){.qs{grid-template-columns:1fr}.qz.js .qs{min-height:0}.qi{aspect-ratio:16/8}.qb{padding:28px 22px 74px}.qk{right:22px;bottom:20px}}
-@media (min-width:821px){.qi{display:grid;place-items:center;padding:28px}.qi img{height:auto;aspect-ratio:16/9;border-radius:18px;box-shadow:0 14px 34px rgba(43,31,22,.14)}.qs{grid-template-columns:1.05fr 1fr}}
+@media (min-width:821px){.qi{display:grid;place-items:center;padding:34px 0 34px 34px;background:none;overflow:visible}.qi img{height:auto;aspect-ratio:16/9;border-radius:18px;box-shadow:0 14px 34px rgba(43,31,22,.14)}.qs{grid-template-columns:1.05fr 1fr}}
