@@ -538,3 +538,4 @@ mark.todo{background:#ffe3e3;color:#8a1c1c;padding:1px 6px;border-radius:4px}
 @media (max-width:700px){.ft-m{padding:20px 16px;gap:16px}.ft .ft-i{width:80px}.ft-m.s .ft-i img{width:70px}.ft a.sl{font-size:14.5px;gap:8px}}
 @media (max-width:700px){.ft a.sl{font-size:clamp(12.5px,3.5vw,15px)}.ft-s{background-position:18% 100%}}
 .ctl a:has(.ico){display:inline-flex;align-items:center;gap:10px}.ctl .ico{--m:url(/img/instagram.svg);background:var(--gold);width:19px;height:19px}
+@media (max-width:700px){.ft .ft-i{width:72px}.ft-m.s .ft-i img{width:64px}.ft-m{gap:14px}.ft a.sl{font-size:clamp(11.5px,3.35vw,15px);letter-spacing:-.01em}}
