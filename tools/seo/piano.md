@@ -25,7 +25,7 @@ Lavoro settimanale automatico (sessione programmata). Regole:
 - [ ] Come aumentare le prenotazioni di una casa vacanza a Catania
 - [ ] Gestire da soli o affidarsi a un property manager: pro e contro
 - [ ] Affitti brevi ad Agrigento e alla Scala dei Turchi: cosa sapere
-- [ ] Affitti brevi a Verona e sul Lago di Garda (Veneto)
+- Veneto: tolto dal sito su richiesta di Francesco (29/12/2026). Niente articoli o pagine sul Veneto finché non lo dice lui.
 
 ### Per gli ospiti
 - [ ] Dove dormire a Catania: le zone migliori

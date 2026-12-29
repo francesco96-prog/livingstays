@@ -42,6 +42,8 @@ def mock(l):
     bar=''.join(f'<i style="--h:{h}%;animation-delay:{.6+n*.08:.2f}s"></i>' for n,h in enumerate([34,42,55,68,74,88,100,96,80,62,40,46]))
     nt=''.join(f'<li style="animation-delay:{1+n*.55:.2f}s">{ic(k)}{x}</li>' for n,(k,x) in enumerate([('cal',m[2]),('casa',m[3]),('graf',m[4])]))
     return f'<div class="mk" aria-hidden="true"><div class="mk-w"><header><b>{m[0]}</b><small>{m[1]}</small></header><div class="mk-c">{cel}</div><p>{m[6]}</p><div class="mk-b">{bar}</div></div><ul>{nt}</ul></div>'
+HOME=['home-via','home-porto','home-elefante'] # sinistra, centro, destra
+HX=f'<div class="hx-m n{len(HOME)}" aria-hidden="true">'+''.join(f'<img src="/img/{x}.webp" alt=""{" fetchpriority=high" if n==0 else ""} decoding="async">' for n,x in enumerate(HOME))+'</div>'
 for l in LS:
     t=T[l];u=U[l]
     # ---- Proprietari
@@ -78,6 +80,7 @@ for l in LS:
     p=f(u['ho']);s=senzaduo(rd(p));i,j=sez(s,'sec revsec')
     vt=f'<section class="sec revsec"><div class="w c"><h2 class="st">{t["vh"]}</h2><p class="lede">{t["vl"]}</p>{R.voti(l,("Airbnb","Booking","Google","GetYourGuide"))}<div class="row"><a class="btn o" href="{u["st"]}#recensioni">{t["vb"][0]}</a><a class="btn o" href="{u["xp"]}#recensioni">{t["vb"][1]}</a></div></div></section>'
     s=s[:i]+vt+s[j:]
+    s=re.sub(r'<div class="hx-m[^"]*" aria-hidden="true">.*?</div>',HX,s,count=1,flags=re.S)
     s=re.sub(r'<li>★ [^<]*</li>',f'<li>{t["voto"]}</li>',s)
     s=re.sub(rf'(<a class="btn" href="{u["pr"]}">)[^<]*<',lambda m:f'{m[1]}{t["host"]} <',s)
     i,j=sez(s,'why');wr(p,s[:j]+duo(l)+s[j:])
