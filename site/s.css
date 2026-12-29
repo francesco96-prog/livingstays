@@ -599,3 +599,4 @@ body:has(main>.hx:first-child) .hd,body:has(main>.oh:first-child) .hd,body:has(m
 .blogt>img{width:min(23vw,350px)}.blogt .lede{max-width:600px;margin-left:auto;margin-right:auto}@media (max-width:900px){.blogt>img{width:48%}}
 @media (min-width:1001px){.ft-g .fw{flex-wrap:nowrap;gap:24px}.ft small{font-size:13px;gap:2px 14px;flex-wrap:nowrap;white-space:nowrap}.ft-l{gap:0 15px;flex-wrap:nowrap}.ft .ft-l a[lang]{font-size:13.5px;gap:6px}}@media (min-width:1001px) and (max-width:1180px){.ft-g .fw{flex-wrap:wrap}}
 @media (max-width:960px){.hd .nav .lang summary{display:none!important}}
+.cs-list{overflow-x:clip}@media (max-width:1240px){.fas-l{left:12px}.fas:nth-child(even) .fas-l{right:12px}}

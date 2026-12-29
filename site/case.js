@@ -226,7 +226,7 @@
     var ft = c.foto.slice(0, 3); if (ft.length < 3) ft = ft.concat((EXTRA[c.slug] || []).slice(0, 3 - ft.length));
     var fx = fatti(c, lang); if (c.mq) fx.push(c.mq + ' m²');
     var no = (c.servizi || []).map(function (s) { return s.n[lang] || s.n.it; }); // «Piscina» sparisce se c'è già «Piscina privata»
-    var se = no.filter(function (x, i) { return !no.some(function (y, j) { return j !== i && y.length > x.length && y.toLowerCase().indexOf(x.toLowerCase()) >= 0; }) && no.indexOf(x) === i; }).slice(0, 5).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+    var se = no.filter(function (x, i) { return !no.some(function (y, j) { return j !== i && y.length > x.length && y.toLowerCase().indexOf(x.toLowerCase() + ' ') === 0; }) && no.indexOf(x) === i; }).slice(0, 5).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
     return '<article class="fas rv' + (anim ? ' in' : '') + '"><a class="fas-f n' + ft.length + '" href="' + u + '" tabindex="-1" aria-hidden="true">' +
       ft.map(function (f) { return '<span><img src="' + esc(f) + '" alt="" loading="lazy" decoding="async"></span>'; }).join('') +
       '<img class="fas-l" src="/img/luogo-' + esc(c.slug) + '.svg" alt="" width="200" height="200" onerror="this.remove()"></a>' +
