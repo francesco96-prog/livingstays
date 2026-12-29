@@ -352,3 +352,12 @@ mark.todo{background:#ffe3e3;color:#8a1c1c;padding:1px 6px;border-radius:4px}
 @media (max-width:800px){.grs{grid-template-columns:1fr}.gr{padding:22px 20px}}
 .xp-b .cf{flex-wrap:nowrap;justify-content:space-between}.xp-b .cf>b{margin-left:auto}.xp-b .cf .mt b{color:var(--ink);font-weight:400;font-size:15px}
 .xcat.x2{grid-template-columns:1fr 1fr;margin-top:26px}.xcat.x2 .xc{aspect-ratio:16/10;min-height:0}@media (max-width:640px){.xcat.x2{grid-template-columns:1fr}}
+
+/* domande frequenti */
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:0 60px;align-items:start}.faq .st{margin-bottom:18px}
+.ac{border-top:1px solid var(--line)}.ac:last-of-type{border-bottom:1px solid var(--line)}
+.ac summary{display:flex;justify-content:space-between;gap:20px;padding:18px 0;cursor:pointer;list-style:none;font-weight:500;line-height:1.4}.ac summary::-webkit-details-marker{display:none}
+.ac summary:after{content:"+";color:var(--deep);font-size:22px;line-height:1.1}.ac[open] summary:after{content:"–"}.ac div p{margin:0 0 20px}
+.hcs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:28px}.hc{padding:26px 28px;border-radius:16px;background:var(--paper)}.hc h3{font-family:var(--s);font-size:25px;letter-spacing:0;margin:0 0 12px}
+.hc dl{margin:0}.hc dl div{display:flex;justify-content:space-between;gap:18px;padding:9px 0;border-top:1px solid var(--line);font-size:16px}.hc dt{color:var(--soft)}.hc dd{margin:0;text-align:right}
+@media (max-width:860px){.faq,.hcs{grid-template-columns:1fr}.faq>div+div{margin-top:48px}}

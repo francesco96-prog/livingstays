@@ -42,3 +42,7 @@ letti, orari, animali, CIN. **Per cambiarli si cambiano su Kross, non nel codice
 
 Catalogo (`/esperienze/catalogo/`) e schede si generano da `tools/esperienze/dati.py` (testi da
 Catania City Pass, senza prezzi) e `traduzioni.py` con `python3 tools/esperienze/genera.py`. Foto in `site/img/esp/`. Non modificare le pagine a mano.
+
+## Domande frequenti (5 lingue)
+
+Si generano con `python3 tools/faq/genera.py` (testi nello stesso file); lo script aggiunge anche il link nel piè di pagina.
