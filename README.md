@@ -55,6 +55,6 @@ Si generano con `python3 tools/faq/genera.py` (testi nello stesso file); lo scri
 `python3 tools/transfer/genera.py`, da lanciare dopo `tools/faq/genera.py` (usa la pagina FAQ come base).
 
 ### Restyling: strumenti in più
-- `tools/blog/arricchisci.py`: indice, barra di lettura, autori e filtri del blog (sempre per ultimo).
+- `tools/blog/arricchisci.py`: indice, barra di lettura, condivisione e filtri del blog (sempre per ultimo).
 - `tools/pagine/video.py`: video della piattaforma in 5 lingue (dati d'esempio), in `site/video/`.
 - Il logo completo del piè di pagina è `site/img/logo-negativo.webp`.
