@@ -119,7 +119,7 @@ def rec(l):
         return f'<article class="gr"><header><span class="ga getyourguide" aria-hidden="true">{ini}</span><div><b>{nome}</b><span>{paese}</span></div><time datetime="{iso}">{data}</time></header><p class="gv">{st} <b>5</b></p>{tx}{reply}<footer><span>{u["tour"]}: {GT}</span><span class="gy getyourguide">{recensioni.SU[l]} GetYourGuide</span></footer></article>'
     r=f'<div class="gp"><b>{u["risp"]}</b><p>{A1[l]}</p></div>'
     c=[one("V",u["vg"],u["ch"],u["d1"],"2026-07-16",R1,"it",r),one("E","Erik",u["nl"],u["d2"],"2026-07-28",R2,"nl")]+[recensioni.carta(l,x,'') for x in recensioni.ESPER]
-    return f'<section class="sec revsec" id="recensioni"><div class="w"><h2 class="st">{u["rt"]}</h2>{recensioni.voti(l,("GetYourGuide","Google"))}<div class="grs g2"><div>{c[0]}</div><div>{c[2]}{c[3]}{c[1]}</div></div><p class="c gm"><a class="btn o" href="https://www.google.com/maps/search/?api=1&query=Living+Experiences+Valverde+CT" target="_blank" rel="noopener">{V[l]["gg"]}</a></p></div></section>'
+    return f'<section class="sec revsec" id="recensioni"><div class="w"><h2 class="st">{u["rt"]}</h2>{recensioni.voti(l,("GetYourGuide","Google"))}<div class="grs g2"><div>{c[0]}</div><div>{c[2]}{c[3]}{c[1]}</div></div><p class="c gm"><a class="btn o" href="https://www.google.com/maps?cid=3968985898104391835" target="_blank" rel="noopener">{V[l]["gg"]}</a></p></div></section>'
 def page(l,path,alts,title,desc,img,main,extra=''):
     h=hub[l][:hub[l].index('<main>')];f=hub[l][hub[l].index('</main>'):]
     h=re.sub(r'\s*<link rel="alternate"[^>]*>','',h)

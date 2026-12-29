@@ -88,4 +88,9 @@ fr.querySelector('.p').onclick=function(){va(i-1)};fr.querySelector('.n').onclic
 var x0=null,mv=false;fr.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;mv=false},{passive:true});fr.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40){mv=true;va(i+(dx<0?1:-1));setTimeout(function(){mv=false},400)}});fr.addEventListener('click',function(e){if(mv)e.preventDefault()},true);
 fr.addEventListener('mouseenter',function(){vis=false;av()});fr.addEventListener('mouseleave',function(){vis=true;av()});fr.addEventListener('focusin',function(){vis=false;av()});
 va(0);if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;setTimeout(av,vis?q*900:0)},{threshold:.4}).observe(fr)});
+/* clic su «Living Stays» (computer): si apre la scheda dei due marchi; alla Home porta la casetta */
+var bd=d.querySelector('.hd .brand'),fb=d.querySelector('.ft-b');if(bd&&fb){var pn=d.createElement('div');pn.className='bmn';pn.id='bmn';pn.hidden=true;pn.appendChild(fb.cloneNode(true));bd.parentNode.appendChild(pn);var gr=matchMedia('(min-width:961px)'),ap=function(v){pn.hidden=!v;bd.setAttribute('aria-expanded',v);bd.classList.toggle('ap',v)};
+var st=function(){if(gr.matches){bd.setAttribute('role','button');bd.setAttribute('aria-controls','bmn');bd.setAttribute('aria-expanded',!pn.hidden)}else{ap(false);bd.removeAttribute('role');bd.removeAttribute('aria-controls');bd.removeAttribute('aria-expanded')}};st();gr.addEventListener('change',st);
+bd.addEventListener('click',function(e){if(!gr.matches||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();ap(pn.hidden)});
+d.addEventListener('click',function(e){if(!pn.hidden&&!pn.contains(e.target)&&!bd.contains(e.target))ap(false)});d.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pn.hidden){ap(false);bd.focus()}})}
 })();

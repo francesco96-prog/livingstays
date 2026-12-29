@@ -70,4 +70,5 @@ VOTI=[('Airbnb','4,93','5',43),('Booking','8,3','10',34),('Google','4,7','5',40)
 RE={'it':'recensioni','en':'reviews','es':'reseñas','fr':'avis','de':'Bewertungen'}
 def voti(l,quali):
     f=lambda x:x.replace(',','.') if l=='en' else x
-    return '<ul class="vt">'+''.join(f'<li class="{p.lower()}"><strong>{f(v)}<small>/{m}</small></strong><span><b>{p}</b>{n} {RE[l]}{'<br>Pantano House' if p in ('Airbnb','Booking') else '<br>Living Experiences'}</span></li>' for p,v,m,n in VOTI if p in quali)+'</ul>'
+    ga=lambda p,x:f'<a href="https://www.google.com/maps?cid=3968985898104391835" target="_blank" rel="noopener">{x}</a>' if p=='Google' else x # scheda Google di Living Experiences
+    return '<ul class="vt">'+''.join(f'<li class="{p.lower()}">'+ga(p,f'<strong>{f(v)}<small>/{m}</small></strong><span><b>{p}</b>{n} {RE[l]}{"<br>Pantano House" if p in ("Airbnb","Booking") else "<br>Living Experiences"}</span>')+'</li>' for p,v,m,n in VOTI if p in quali)+'</ul>'

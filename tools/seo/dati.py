@@ -5,6 +5,8 @@ R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..');S=os.path.j
 from valutazione import V
 from testi import U,LS
 B='https://living-stays.com';IG=['https://www.instagram.com/living_stays','https://www.instagram.com/_livingexperiences_/']
+GOOGLE='https://www.google.com/maps?cid=3968985898104391835'
+xp={U[l]['xp'].strip('/') for l in LS}
 pro={U[l]['pr'].strip('/'):l for l in LS};cs={U[l]['cs'].strip('/') for l in LS};n=0
 for f in glob.glob(os.path.join(S,'**/index.html'),recursive=True):
     t=open(f,encoding='utf-8').read();o=t;r=os.path.relpath(f,S)[:-10].strip('/')
@@ -21,6 +23,8 @@ for f in glob.glob(os.path.join(S,'**/index.html'),recursive=True):
         org={'@type':'Organization','@id':B+'/#org','name':'Living Stays','url':B+'/','sameAs':IG}
         G=[{'@type':'AboutPage' if r in cs else 'WebPage','@id':u,'url':u,'name':g('<title>(.*?)</title>'),'description':g('name="description" content="(.*?)"'),'inLanguage':l,'publisher':org},
            {'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Living Stays','item':B+('/' if l=='it' else f'/{l}/')},{'@type':'ListItem','position':2,'name':h,'item':u}]}]
+        if r in xp: # Living Experiences, collegata alla sua scheda Google
+            G+=[{'@type':'TravelAgency','@id':B+'/esperienze/#living-experiences','name':'Living Experiences','url':u,'image':B+'/img/logo-experiences.png','telephone':'+39 392 889 6029','email':'livingexperiences26@gmail.com','hasMap':GOOGLE,'sameAs':[GOOGLE,IG[1]],'areaServed':{'@type':'AdministrativeArea','name':'Sicilia'},'parentOrganization':{'@id':B+'/#org'}}]
         if r in pro:
             G+=[{'@type':'Service','name':g('<title>(.*?)</title>').split(' | ')[0],'description':g('name="description" content="(.*?)"'),'url':u,'provider':{'@id':B+'/#org'},'areaServed':[{'@type':'City','name':'Catania'},{'@type':'AdministrativeArea','name':'Sicilia'}]},
                 {'@type':'FAQPage','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in V[pro[r]]['fa']]}]
