@@ -64,3 +64,9 @@ Lavoro settimanale automatico (sessione programmata). Regole:
   articoli»: tutti gli articoli in 5 lingue hanno BlogPosting + BreadcrumbList (da spuntare quando la PR è unita).
   Controllo immagini: le sole immagini con alt vuoto sono decorative (nascoste ai lettori di schermo), va bene così.
   Ramo del 21/12 riallineato a main (testi «host» e contatti nel piè di pagina).
+
+## Blog: dopo ogni articolo nuovo
+- Lanciare `python3 tools/blog/arricchisci.py` dopo `build_blog_i18n.py` e `tools/pagine/genera.py`: aggiunge indice, barra di lettura, invito a metà, autori e filtri. Si può rilanciare senza doppioni.
+- Il primo paragrafo risponde subito alla domanda del titolo; a fine articolo 3-4 domande frequenti reali; almeno 2 link ad altri articoli.
+- Niente scambi di link e niente articoli pubblicati in automatico senza controllo.
+- Illustrazioni in `tools/blog/illustrazioni.py`; se se ne crea una nuova, aggiungerla anche a `TEMA` in `arricchisci.py`.

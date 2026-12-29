@@ -6,7 +6,7 @@ from urllib.parse import quote
 sys.dont_write_bytecode=True
 Q=os.path.dirname(os.path.abspath(__file__));S=os.path.join(Q,'..','..','site');sys.path+=[os.path.join(Q,'..','esperienze')]
 import recensioni as R
-from testi import T,U,LS
+from testi import T,U,LS,NOI,VID
 rd=lambda p:open(os.path.join(S,p),encoding='utf-8').read()
 def wr(p,t): open(os.path.join(S,p),'w',encoding='utf-8').write(t)
 f=lambda u:(u.strip('/')+'/index.html').strip('/')
@@ -47,10 +47,8 @@ K='https://cdn.krossbooking.com/iflivingstays/images/3/'
 TRE=''.join(f'<img src="{K}{x}.jpg" alt="" decoding="async">' for x in ('2/17822238331839','6/17857654506085','7/17863784081052')) # Pantano, Villa Anna, Kleos
 HOME=['home-via','home-porto','home-elefante'] # sinistra, centro, destra
 HX=f'<div class="hx-m n{len(HOME)}" aria-hidden="true">'+''.join(f'<img src="/img/{x}.webp" alt=""{" fetchpriority=high" if n==0 else ""} decoding="async">' for n,x in enumerate(HOME))+'</div>'
-def telefono(l): # telefono illustrato: nessun importo, solo un esempio
-    m=T[l]['mk'];r=''.join(f'<li style="animation-delay:{.3+n*.5:.1f}s">{ic(k)}<span>{x}<i></i></span></li>' for n,(k,x) in enumerate([('cal',m[2]),('casa',m[3]),('graf',m[4])]))
-    b=''.join(f'<i style="--h:{h}%"></i>' for h in (34,55,74,100,88,62,46));g=''.join(f'<i class="{"k" if n in (3,4,5,9,10,11,12,18,19) else ""}">{n+1}</i>' for n in range(21))
-    return f'<div class="tel rv" aria-hidden="true"><svg viewBox="-14 -10 750 500"><path d="{costa()}"/></svg><div class="tel-f"><header><b>{m[0]}</b><small>{m[1]}</small></header><div class="tel-c">{g}</div><p>{m[6]}</p><div class="mk-b">{b}</div><ul>{r}</ul></div></div>'
+def telefono(l): # video della piattaforma: tools/pagine/video.py
+    pa,av=VID[l][3:];return f'<div class="vid rv"><video src="/video/piattaforma-{l}.mp4" poster="/video/piattaforma-{l}.webp" width="900" height="1000" muted loop playsinline preload="none" data-auto aria-label="{T[l]["mk"][0]}"></video><button type="button" data-p="{pa}" data-a="{av}" aria-label="{av}"></button></div>'
 for l in LS:
     t=T[l];u=U[l]
     # ---- Proprietari
@@ -62,12 +60,18 @@ for l in LS:
     s=s.replace('<section class="sec alt" id="form">','<section class="sec" id="form">');i=s.index('<section class="sec" id="form">');form=s[i:s.index('</section>',i)+10];gi=s.index('</section>',i)+10;guide=s[gi:s.index('</main>')]
     area='https://vr.krossbooking.com/iflivingstays/login?logout=true'
     m=f'<section class="oh"><div class="w"><div><span class="eb">{t["eb"]}</span><h1>{h1}</h1><p class="lede">{t["pl"]}</p><div class="row"><a class="btn" href="#form">{t["cta"]} {fr}</a><a class="btn l" href="{area}" rel="noopener">{t["area"]}</a></div></div>{mock(l)}</div></section>'
+    def disegni(b,ks):
+        b=re.sub(r'<object class="di".*?</object>','',b,flags=re.S);it=iter(ks)
+        return re.sub(r'<div><h3>',lambda _:f'<div><object class="di" type="image/svg+xml" data="/img/blog/{next(it)}.svg" aria-hidden="true" tabindex="-1"></object><h3>',b)
+    servizi=disegni(servizi,('annunci','prezzi','ospiti','pulizie','manutenzione','burocrazia'));come=disegni(come,('passo1','passo2','passo3','passo4'))
     m+=f'<section class="sec"><div class="w">{ti}{servizi}</div></section><section class="sec alt how"><div class="w">{come}</div></section>'
     m+=f'<section class="sec"><div class="w split od">{telefono(l)}<div class="rv"><h2 class="st">{t["mh"]}</h2><p class="lede">{t["ml"]}</p><ul class="fa">'+''.join(f'<li>{ic(a)}<span><b>{b}</b>{c}</span></li>' for a,(b,c) in zip(('cal','msg','graf'),t['mi']))+f'</ul><a class="btn o" href="{area}" rel="noopener">{t["area"]} {fr}</a></div></div></section>'
     wr(p,main(s,m+form.replace('<section class="sec" id="form">','<section class="sec alt" id="form">')+guide.replace('<section class="sec alt">','<section class="sec">')))
     # ---- Chi siamo
     p=f(u['cs']);s=rd(p);h1=re.search(r'<h1>(.*?)</h1>',s)[1];le=re.search(r'<p class="lede">(.*?)</p>',s)[1];eb=re.search(r'<span class="eb">(.*?)</span>',s)[1]
-    m=f'<section class="ah"><div class="w"><div><span class="eb">{eb}</span><h1>{h1}</h1><p class="lede">{le}</p><p>{t["csl"]}</p></div><div class="ah-f"><img src="https://cdn.krossbooking.com/iflivingstays/images/3/2/17822238331839.jpg" alt="Pantano House, Catania" fetchpriority="high"><img src="/img/esp/t-etna.webp" alt="Etna"><img src="/img/p/villa-5.webp" alt="Villa Anna, Calascibetta"></div></div></section>'
+    q=NOI[l];per=lambda n,x:f'<article class="pp rv"><img src="/img/{n.lower()}.webp" alt="{n}, Living Stays" width="725" height="740" decoding="async"><div><h2>{n}</h2><p class="pp-q">{x[0]}</p><p>{x[1]}</p></div></article>'
+    m=f'<section class="ph"><div class="w"><span class="eb">{eb}</span><h1>{h1}</h1><p class="lede">{le}</p></div></section><section class="noi"><div class="w"><div class="noi-g">{per("Ivana",q["i"])}{per("Francesco",q["f"])}</div><p class="noi-u rv">{q["u"]}</p></div></section>'
+    m+=f'<section class="sec alt"><div class="w"><h2 class="st c">{q["o"]}</h2><div class="fai">'+''.join(f'<a class="rv" href="{h}">{ic(k)}<h3>{a}</h3><p>{b}</p></a>' for (a,b),k,h in zip(q['c'],('casa','mont','chi'),(u['st'],u['xp'],u['pr'])))+'</div></div></section>'
     m+=f'<section class="sec mp" data-map><div class="w"><div class="mp-t"><h2 class="st">{t["dv"]}</h2><p class="lede">{t["dl"]}</p><ul>'+''.join(f'<li><a class="{"on" if n==0 else ""}" data-n="{n}" href="{DET[l]}{c[0]}/"><img src="/img/p/{c[1]}.webp" alt="" loading="lazy" decoding="async"><span><small>{a}</small><b>{b}</b>{d}</span></a></li>' for n,((a,b,d),c) in enumerate(zip(t['pos'],CASE)))+f'</ul></div>{mappa(l)}</div></section>'
     m+=f'<section class="sec"><div class="w"><h2 class="st c">{t["du"]}</h2><div class="dv">'+''.join(f'<a href="{h}" class="rv"><img src="{g}" alt="" loading="lazy" decoding="async"><div><h3>{x[0]}</h3><p>{x[1]}</p><b>{x[2]} {fr}</b></div></a>' for h,g,x in [(u['st'],'/img/p/villa-1.webp',t['ds']),(u['xp'],'/img/esp/barca-gruppo-3.webp',t['de'])])+'</div></div></section>'
     m+=f'<section class="sec wa"><div class="w rv"><h2>{t["fh"]}</h2><p class="lede">{t["fl"]}</p><div class="row"><a class="btn" href="{u["ct"]}">{t["fa"]} {fr}</a><a class="btn l" href="{u["pr"]}">{t["fb"]}</a></div></div></section>'
