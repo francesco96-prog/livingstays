@@ -1,6 +1,6 @@
 """Versione C: Home cinematografica. Prende testi e link dalla Home normale (salvata in tools/pagine/c_base) e la ricompone.
 «--prima» rimette la Home normale, cosi' gli altri generatori lavorano come sempre; senza argomenti crea la versione C (per ultima, prima di seo/dati.py)."""
-import re,sys,os,glob
+import re,sys,os,glob,math
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from luci import xy
 P={'it':'site/index.html','en':'site/en/index.html','es':'site/es/index.html','fr':'site/fr/index.html','de':'site/de/index.html'}
@@ -18,8 +18,7 @@ F=lambda n,cl='',lazy=True,s='100vw',alt='':f'<img class="{cl}" src="/img/f/{n}.
 Q=lambda n,i:f'<picture><source media="(orientation:portrait)" srcset="/img/f/{n}-v.webp">{i}</picture>' # telefono: foto verticale originale
 wo=lambda t:' '.join(f'<span class="wo"><i style="--i:{i}">{x}</i></span>' for i,x in enumerate(t.split()))
 LUOGHI={'Catania':(15.0873,37.5027),'Calascibetta':(14.272,37.590),'Porto Empedocle':(13.527,37.290)} # una citta' nuova va aggiunta qui per comparire sulla mappa
-MP={'it':("Da ogni casa, un’isola intera","Le nostre case e le esperienze, accese sulla mappa. Scegli un nome per andarci."),'en':("From every home, a whole island","Our homes and experiences, lit up on the map. Choose a name to go there."),'es':("Desde cada casa, una isla entera","Nuestras casas y experiencias, encendidas en el mapa. Elige un nombre para ir."),'fr':("De chaque maison, une île entière","Nos maisons et nos expériences, allumées sur la carte. Choisissez un nom pour y aller."),'de':("Von jedem Haus aus eine ganze Insel","Unsere Häuser und Erlebnisse, leuchtend auf der Karte. Wählen Sie einen Namen.")}
-FR={'it':('Precedenti','Successive'),'en':('Previous','Next'),'es':('Anteriores','Siguientes'),'fr':('Précédentes','Suivantes'),'de':('Zurück','Weiter')}
+MP={'it':("Da ogni casa, un’isola intera","Le nostre case e le esperienze, accese sulla mappa. Scegli un nome per andarci.",'Da','in linea d’aria'),'en':("From every home, a whole island","Our homes and experiences, lit up on the map. Choose a name to go there.",'From','as the crow flies'),'es':("Desde cada casa, una isla entera","Nuestras casas y experiencias, encendidas en el mapa. Elige un nombre para ir.",'Desde','en línea recta'),'fr':("De chaque maison, une île entière","Nos maisons et nos expériences, allumées sur la carte. Choisissez un nom pour y aller.",'Depuis','à vol d’oiseau'),'de':("Von jedem Haus aus eine ganze Insel","Unsere Häuser und Erlebnisse, leuchtend auf der Karte. Wählen Sie einen Namen.",'Von','Luftlinie')}
 def cita(l): # tre recensioni vere, prese dalle pagine Strutture ed Esperienze nella lingua giusta
     base='site/' if l=='it' else f'site/{l}/';pg=[rd(f) for f in glob.glob(base+'*/index.html') if 'id="recensioni"' in rd(f)];R=[]
     for chi,fr in (('Šárka',2),('Simona D.',0),('Ainė',0)):
@@ -66,12 +65,18 @@ def crea(l,m):
         n0,*bb=re.split(r'\s+[·-]\s+',n.replace('&nbsp;',' '),maxsplit=1)
         cas+=f'<a class="tri-p{" on" if not i else ""}" href="{u}"><img src="{im}" alt="{al}" loading="lazy" decoding="async"><div class="tri-x"><p class="tri-k">{k} · {ff}</p><h3>{n0}</h3><div class="tri-d"><p>{p}</p><span class="lk">{sc.replace(" →","")}<i aria-hidden="true">→</i></span></div></div></a>'
     cas+='</section>'
-    mt,ml=MP[l];pt=[(u,re.split(r'\s+[·-]\s+',n.replace('&nbsp;',' '))[0],LUOGHI[k.strip()],{'Calascibetta':' sx','Catania':' gi','Porto Empedocle':' ce'}.get(k.strip(),'')) for u,im,al,k,n,p,ff,sc in ca if k.strip() in LUOGHI]
-    pt+=[(next(u for u,s,n,k in tour if 't-etna' in s),'Etna',(14.994,37.751),' es')]+[(u,'Taormina',(15.2853,37.8516),' es su') for u,s,n,k in tour if 'barca-gruppo' in s][:1]
-    mpx='<section class="isl" data-isl><div class="isl-x"><h2>'+mt+'</h2><p>'+ml+'</p></div><div class="isl-m"><canvas aria-hidden="true"></canvas>'+''.join('<a class="isl-p%s" href="%s" style="left:%.2f%%;top:%.2f%%"><i></i><span>%s</span></a>'%(c,u,*(z*100 for z in xy(*co)),n) for u,n,co,c in pt)+'</div></section>'
+    mt,ml,da,km=MP[l];foto={'Catania':'pantano-1','Porto Empedocle':'kleos-1','Calascibetta':'villa-1'};lato={'Calascibetta':'sx','Catania':'gi','Porto Empedocle':'sx'}
+    ET=(14.994,37.751);TA=(15.2853,37.8516);dist=lambda a,b:round(6371*2*math.asin(math.sqrt(math.sin(math.radians(b[1]-a[1])/2)**2+math.cos(math.radians(a[1]))*math.cos(math.radians(b[1]))*math.sin(math.radians(b[0]-a[0])/2)**2)))
+    pos=lambda co:'left:%.2f%%;top:%.2f%%'%tuple(z*100 for z in xy(*co));mk=''
+    for u,im,al,k,n,p,ff,sc in ca:
+        k=k.strip()
+        if k not in LUOGHI: continue
+        co=LUOGHI[k];mk+=f'<a class="isl-p {lato[k]}" href="{u}" style="{pos(co)}" data-e="{dist(co,ET)}" data-t="{dist(co,TA)}"><i></i><span><img src="/img/p/{foto[k]}.webp" alt="" loading="lazy" decoding="async"><b>{re.split(r"\s+[·-]\s+",n.replace("&nbsp;"," "))[0]}</b><small>{k}</small></span></a>'
+    mk+=f'<a class="isl-p es sx" data-es="e" href="{next(u for u,s,n,k in tour if "t-etna" in s)}" style="{pos(ET)}"><i></i><span><b>Etna</b></span></a>'+''.join(f'<a class="isl-p es su" data-es="t" href="{u}" style="{pos(TA)}"><i></i><span><b>Taormina</b></span></a>' for u,s,n,k in tour if 'barca-gruppo' in s)
+    mpx=f'<section class="isl" data-isl><div class="isl-x"><h2>{mt}</h2><p>{ml}</p><div class="isl-d" aria-hidden="true"><p>{da} <b data-da></b></p><dl><div><dt>Etna</dt><dd><b data-ke></b> km</dd></div><div><dt>Taormina</dt><dd><b data-kt></b> km</dd></div></dl><small>{km}</small></div></div><div class="isl-m"><canvas aria-hidden="true"></canvas>{mk}</div></section>'
     lav=f'<section class="lvc" data-lvc><div class="lvc-i" data-px>{F("lava")}</div><div class="lvc-x"><img src="/img/logo-experiences-negativo.webp" alt="Living Experiences" width="400" height="316" loading="lazy"><h2>{xh}</h2><p>{xl}</p></div></section>'
-    pv,nx=FR[l]
-    lis=f'<section class="fil" data-fil><div class="fil-h"><p>{tut}</p><div class="fil-b"><button type="button" data-d="-1" aria-label="{pv}">←</button><button type="button" data-d="1" aria-label="{nx}">→</button></div></div><div class="fil-t" tabindex="0" role="region" aria-label="{tut}">'+''.join(f'<a href="{u}" draggable="false"><span class="fil-f"><img src="{s}" alt="" loading="lazy" decoding="async" draggable="false"></span><em>{k}</em><b>{n}</b></a>' for u,s,n,k in tour)+f'</div><a class="lk" href="{hub}">{tut}<i aria-hidden="true">→</i></a></section>'
+    sto=re.sub(r'(<!--.*?-->)','',st).replace('crateri-silvestri-1','crateri-silvestri-2').strip()
+    lis=f'<section class="sto-c">{sto}<a class="btn" href="{hub}">{tut} <span aria-hidden="true">→</span></a></section>'
     # voti in una riga, parole degli ospiti in grande
     ci=''.join(f'<figure><blockquote>{q}</blockquote><figcaption><b>{n}</b>{w}</figcaption></figure>' for q,n,w in cita(l))
     vv=re.findall(r'<li class="(\w+)">(?:<a href="([^"]*)"[^>]*>)?<strong>(.*?)<small>(.*?)</small></strong><span><b>(.*?)</b>(.*?)<br>(.*?)</span>',vt)
