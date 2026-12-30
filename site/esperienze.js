@@ -7,11 +7,18 @@ t.addEventListener('scroll',function(){clearTimeout(t._s);t._s=setTimeout(functi
 all('[data-stp]').forEach(function(c){var t=c.querySelector('.stp-t');
 c.querySelector('.p').onclick=function(){t.scrollBy({left:-t.clientWidth*.7,behavior:'smooth'})};
 c.querySelector('.n').onclick=function(){var e=t.scrollLeft+t.clientWidth>=t.scrollWidth-5;e?t.scrollTo({left:0,behavior:'smooth'}):t.scrollBy({left:t.clientWidth*.7,behavior:'smooth'})}});
+/* catalogo: mappa dal mare alla vetta */
+var mp=d.querySelector('[data-mpa]');
+if(mp){var ps=all('.pin',mp),cs=all('.mpc',mp),qi=0,ma=null,tocco=matchMedia('(hover:none)').matches,fer=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var sel=function(k){ps.forEach(function(x){x.classList.toggle('on',x.dataset.p===k)});cs.forEach(function(x){x.hidden=x.dataset.c!==k})},stop=function(){clearInterval(ma);ma=null};
+sel(ps[0].dataset.p);if(!fer)ma=setInterval(function(){var v=ps.filter(function(x){return !x.classList.contains('no')});if(!v.length||d.hidden)return;qi=(qi+1)%v.length;sel(v[qi].dataset.p)},3800);
+ps.forEach(function(x){var f=function(){stop();sel(x.dataset.p)};x.addEventListener('mouseenter',f);x.addEventListener('focus',f);x.addEventListener('click',function(e){if(tocco&&!x._t){e.preventDefault();f();ps.forEach(function(y){y._t=0});x._t=1}})});
+mp.querySelector('.mpa-c').addEventListener('mouseenter',stop)}
 /* filtri del catalogo */
 var fl=d.querySelector('.flt');
 if(fl){var cat='tutte',bs=all('button',fl),se=fl.querySelector('select'),xs=all('.cat .xp'),n=d.querySelector('.flt-n');
-var ap=function(){var q=0;xs.forEach(function(x){var ok=(cat==='tutte'||x.dataset.cat===cat)&&(!se.value||x.dataset.liv===se.value);x.hidden=!ok;if(ok)q++});
-bs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===cat)});n.textContent=q?q+' '+(q===1?fl.dataset.one:fl.dataset.many):fl.dataset.none};
+var ap=function(){var q=0;xs.forEach(function(x){var ok=(cat==='tutte'||x.dataset.cat===cat)&&(!se.value||x.dataset.liv===se.value);x.hidden=!ok;if(ok)q++});all('.pin').forEach(function(x){x.classList.toggle('no',!((cat==='tutte'||x.dataset.cat===cat)&&(!se.value||x.dataset.liv===se.value)))});
+bs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===cat)});var gx=d.querySelector('.cat .xps');gx.classList.toggle('fil',q<xs.length);n.textContent=q?q+' '+(q===1?fl.dataset.one:fl.dataset.many):fl.dataset.none};
 bs.forEach(function(b){b.onclick=function(){cat=b.dataset.f;ap()}});se.onchange=ap;
 var hs=function(){var k=location.hash.slice(1);if(bs.some(function(b){return b.dataset.f===k})){cat=k;ap();fl.scrollIntoView()}};hs();addEventListener('hashchange',hs)}
 /* richiesta: messaggio WhatsApp */

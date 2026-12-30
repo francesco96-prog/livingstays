@@ -62,6 +62,15 @@ V={'it':dict(h='Il percorso',ca='Da Catania',au='in auto',ri='Rivedi il percorso
 'es':dict(h='El recorrido',ca='Desde Catania',au='en coche',ri='Ver de nuevo el recorrido',ta='Etapa',tt='Te llevamos nosotros',tx='Traslado de ida y vuelta desde casa, aeropuerto o estación, a cualquier hora. Es un servicio extra: te decimos antes cuánto cuesta.',tb='Pide el traslado',tu='/es/traslados/',gg='Leer todas las reseñas en Google',ci='unos'),
 'fr':dict(h='Le parcours',ca='Depuis Catane',au='en voiture',ri='Revoir le parcours',ta='Étape',tt='Nous vous emmenons',tx='Transfert aller-retour depuis votre logement, l’aéroport ou la gare, à toute heure. C’est un service en supplément : nous vous donnons le prix à l’avance.',tb='Demander le transfert',tu='/fr/transfert/',gg='Lire tous les avis sur Google',ci='environ'),
 'de':dict(h='Die Strecke',ca='Ab Catania',au='mit dem Auto',ri='Strecke noch einmal ansehen',ta='Station',tt='Wir bringen Sie hin',tx='Hin- und Rücktransfer ab Unterkunft, Flughafen oder Bahnhof, rund um die Uhr. Es ist ein Extra: Den Preis nennen wir Ihnen vorab.',tb='Transfer anfragen',tu='/de/transfer/',gg='Alle Bewertungen auf Google lesen',ci='ca.')}
+CAE={'it':('Esperienze','Dal mare alla vetta: tocca un punto della mappa','Vedi l’esperienza'),'en':('Experiences','From the sea to the summit: tap a point on the map','See the experience'),'es':('Experiencias','Del mar a la cima: toca un punto del mapa','Ver la experiencia'),'fr':('Expériences','De la mer au sommet : touchez un point de la carte','Voir l’expérience'),'de':('Erlebnisse','Vom Meer bis zum Gipfel: Tippen Sie auf einen Punkt der Karte','Zum Erlebnis')}
+# punti sulla mappa del catalogo (site/img/spaccato.svg, 2400x1200); terzo e quarto valore: altezza dell'asta e spostamento sul telefono
+PIN={'summit':(1262,262,64),'etna-3000':(1395,345,96),'valle-del-bove':(1590,545,84),'crateri-silvestri':(962,556,80),'quad':(1200,592,60),'monti-sartorius':(1790,700,74),'barca-gruppo':(2050,1010,96),'barca-privata':(2215,1062,96),'vino':(600,905,64)}
+def mappa(l,E):
+    u=U[l];pi='';ca=''
+    for e in E:
+        x,y,h=PIN[e['id']];pi+=f'<a class="pin" href="{url(l,e)}" data-cat="{e["cat"]}" data-liv="{e["liv"]}" data-p="{e["id"]}" style="--x:{x/24:.2f}%;--y:{y/12:.2f}%;--h:{h/12:.2f}" aria-label="{escape(e["t"])}"><i></i><img src="/img/esp/{e["id"]}-1.webp" alt="" decoding="async" width="60" height="60"></a>'
+        ca+=f'<a class="mpc" href="{url(l,e)}" data-c="{e["id"]}" hidden><img src="/img/esp/{e["id"]}-1.webp" alt="" loading="lazy" decoding="async"><span><b>{e["t"]}</b><em>{e["dur"]}</em>{met(l,e["liv"])}<u>{CAE[l][2]} →</u></span></a>'
+    return f'<section class="mpa" data-mpa><div class="mpa-s"><img class="mpa-i" src="/img/spaccato.svg" width="2400" height="1200" alt="">{pi}</div><div class="w mpa-t"><a class="mpa-b" href="{HUB[l]}">← {CAE[l][0]}</a><h1>{u["h1"]}</h1><p class="lede">{u["lede"]}</p><p class="mpa-h">{CAE[l][1]}</p></div><div class="mpa-c" aria-live="polite">{ca}</div></section>'
 CTB={'it':'Torna alle cartoline','en':'Back to the postcards','es':'Volver a las postales','fr':'Retour aux cartes','de':'Zurück zu den Postkarten'} # se si arriva da Esperienze
 VAN='<svg viewBox="0 0 220 110" aria-hidden="true"><path class="tb-r" d="M0 96H220"/><g class="tb-v"><path fill="#fff" d="M34 30Q36 22 46 22H142Q152 22 158 30L176 54Q190 57 192 66V84H28V44Z"/><path fill="#b8892b" d="M28 66H192V74H28Z"/><path fill="#31475c" d="M44 32H74V52H42ZM82 32H112V52H82ZM120 32H142L158 52H120Z"/><circle cx="62" cy="86" r="13" fill="#1c140e"/><circle cx="62" cy="86" r="5" fill="#e2c98f"/><circle cx="160" cy="86" r="13" fill="#1c140e"/><circle cx="160" cy="86" r="5" fill="#e2c98f"/></g></svg>'
 def tband(l):
@@ -105,7 +114,7 @@ def im(l,e,i,first=False):
 def bot(l): return f'<button type="button" class="car-b p" aria-label="{U[l]["prev"]}">‹</button><button type="button" class="car-b n" aria-label="{U[l]["next"]}">›</button>'
 def card(l,e,k=4):
     u=U[l]
-    return f'<article class="xp" data-cat="{e["cat"]}" data-liv="{e["liv"]}"><div class="car" data-car><div class="car-t">{"".join(f"<figure><a href=\"{url(l,e)}\" tabindex=\"-1\">"+im(l,e,i,i==1)+"</a></figure>" for i in range(1,k+1))}</div>{bot(l)}<span class="car-c">1 / {k}</span></div><a class="xp-b" href="{url(l,e)}"><span class="k">{u["cat"][e["cat"]]} · {e["dur"]}</span><h3>{e["t"]}</h3><p>{e["sub"]}</p><span class="cf">{met(l,e["liv"])}<b>{u["scopri"]} →</b></span></a></article>'
+    return f'<article class="xp x-{e["id"]}" data-cat="{e["cat"]}" data-liv="{e["liv"]}"><div class="car" data-car><div class="car-t">{"".join(f"<figure><a href=\"{url(l,e)}\" tabindex=\"-1\">"+im(l,e,i,i==1)+"</a></figure>" for i in range(1,k+1))}</div>{bot(l)}<span class="car-c">1 / {k}</span></div><a class="xp-b" href="{url(l,e)}"><span class="k">{u["cat"][e["cat"]]} · {e["dur"]}</span><h3>{e["t"]}</h3><p>{e["sub"]}</p><span class="cf">{met(l,e["liv"])}<b>{u["scopri"]} →</b></span></a></article>'
 def monte(l,e):
     v=V[l];u=U[l];q,(km,ora)=percorso.P[e['id']][3:]
     if l=='de': ora=ora.replace(' h',' Std.')
@@ -146,11 +155,14 @@ for l in LS:
     u=U[l];E=D[l]
     chips=''.join(f'<button type="button" data-f="{k}" aria-pressed="{"true" if k=="tutte" else "false"}">{n}</button>' for k,n in u['cat'].items())
     opt=''.join(f'<option value="{i}">{v}</option>' for i,v in enumerate(u['liv'],1))
-    main=f'''<section class="ph dk" style="background-image:url(/img/x/x-etna-notte.webp)"><div class="w"><span class="eb">Living Experiences</span><h1>{u['h1']}</h1><p class="lede">{u['lede']}</p></div></section><section class="sec cat"><div class="w"><div class="flt" role="group" data-one="{u['one']}" data-many="{u['many']}" data-none="{u['none']}">{chips}<label>{u['dif']}<select><option value="">{u['any']}</option>{opt}</select></label></div><p class="flt-n" aria-live="polite">{len(E)} {u['many']}</p><div class="xps">{''.join(card(l,e) for e in E)}</div></div></section>{ric(l)}{rec(l)}'''
+    main=f'''{mappa(l,E)}<section class="sec cat"><div class="w"><div class="flt" role="group" data-one="{u['one']}" data-many="{u['many']}" data-none="{u['none']}">{chips}<label>{u['dif']}<select><option value="">{u['any']}</option>{opt}</select></label></div><p class="flt-n" aria-live="polite">{len(E)} {u['many']}</p><div class="xps">{''.join(card(l,e) for e in E)}</div></div></section>{ric(l)}{rec(l)}'''
     page(l,curl(l),{k:curl(k) for k in LS},u['ct'],u['cd'],'/img/esp/summit-1.webp',main);urls.append(curl(l))
     for n,e in enumerate(E):
         p=url(l,e);urls.append(p);li=lambda x:''.join(f'<li>{i}</li>' for i in x)
-        alt=sorted([x for x in E if x is not e],key=lambda x:x['cat']!=e['cat'])[:3]
+        if n==0: vis={x['id']:0 for x in E} # suggerimenti: sempre diversi, ogni tour compare tante volte quanto gli altri
+        g=lambda f:min((x for x in E if x is not e and x not in alt and f(x)),key=lambda x:(vis[x['id']],(E.index(x)-n)%len(E)),default=None);alt=[]
+        for f in (lambda x:x['cat']==e['cat'],lambda x:x['cat']!=e['cat'],lambda x:True):
+            x=g(f) or g(lambda x:True);alt.append(x);vis[x['id']]+=1
         fx=[(u['dur'],e['dur']),(u['ore'],ore(l,e)),(u['eta'],e['eta']),(u['rit'],e['luogo'])]+([(u['per'],u['sempre'])] if e.get('sempre') else [])
         lab,mx,st={'persona':(u['pers'],10,2),'barca':(u['max6'],6,2),'quad':(u['quad'],6,1)}[e['unita']]
         box=f'''<aside class="xbox" data-c="{escape(u['ciao']+e['t'])}" data-l="{escape('|'.join([u['data'],u['ora'],u['quad'] if e['unita']=='quad' else u['pers'],u['def_']]))}"><h2>{u['box']}</h2><label>{u['data']}<input type="date" name="data"></label><label>{u['ora']}<select name="ora">{''.join(f'<option>{o}</option>' for o in ore(l,e).split(' · '))}</select></label><label>{lab}<input type="number" name="n" min="1" max="{mx}" value="{st}"></label><a class="btn" href="{wa(u['ciao']+e['t'])}" target="_blank" rel="noopener">{u['btn']}</a><p class="fnote">{u['note']}</p></aside>'''

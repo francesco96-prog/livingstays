@@ -163,4 +163,34 @@ def ricordi():
     b+=f'<g transform="translate(548 390)"><path fill="{K}" d="M-44 0q-6-26 22-28q16-2 34 4q4-18 20-18l6-9 5 9q14 4 12 18q-2 14-16 14v10z"/><path class="cu" fill="none" stroke="{K}" stroke-width="8" stroke-linecap="round" d="M-40-4q-24-6-20-28"/></g>'
     b+=f'<g transform="translate(770 462)"><path fill="none" stroke="{K}" stroke-width="7" d="M-22-122v-24h44v24"/><rect x="-54" y="-122" width="108" height="116" rx="12" fill="{TC}"/><path fill="#8f4029" d="M-35-122h11V-6h-11zM24-122h11V-6H24z"/><circle cy="-66" r="15" fill="{L}"/><path fill="{K}" d="M-44-6h15V2h-15zM29-6h15V2H29z"/></g>'
     svg('brand-ricordi.svg',900,520,st,b)
-esperienze();golfo();transfer();domande();borgo();marchio();ricordi();print('scene larghe ok')
+# --- 7. Catalogo: spaccato dal mare alla vetta (mare a y=980, 1.000 m = 212)
+def spaccato():
+    st='''.ga{animation:gg 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes gg{50%{transform:scaleY(.35)}}.lv{animation:lv 4s ease-in-out infinite}@keyframes lv{50%{opacity:.55}}.jp{animation:jp 26s ease-in-out infinite}@keyframes jp{0%,8%{transform:translate(0,0)}46%,54%{transform:translate(-190px,-172px)}92%,100%{transform:translate(0,0)}}.ve{animation:ve 40s ease-in-out infinite alternate}@keyframes ve{to{transform:translateX(90px)}}.fv{animation:fv 60s linear infinite}@keyframes fv{0%{transform:translate(-300px,40px)}100%{transform:translate(2800px,-60px)}}'''
+    r=random.Random(12);b=f'<circle cx="1960" cy="420" r="210" fill="#fff" opacity=".28"/><circle cx="1960" cy="420" r="130" fill="#fff1c9"/>'+nuv(160,160,1.7,'',.85)+nuv(820,110,1.2,'nu2',.8)+nuv(1640,150,1.5,'',.8)+nuv(2090,300,1.3,'nu2',.8)+gabb(2080,640,1,.2)+gabb(2160,600,.7,.9)
+    b+=f'<path fill="#b9cdbf" d="{cr(41,[(0,800),(300,760),(700,840),(1400,870),(2000,900),(2400,880)],16,1200)}"/>'
+    b+=fumo(1235,232,1.35,'#fff',.95)
+    # monte
+    P=[(-60,985),(200,930),(420,868),(640,770),(820,665),(960,556),(1080,420),(1170,318),(1215,270),(1240,282),(1262,262),(1290,280),(1310,268),(1360,322),(1430,392),(1530,492),(1620,565),(1740,660),(1860,790),(1940,900),(1985,985)]
+    b+=f'<clipPath id="mo"><path d="{cr(7,P,7,1200,3)}"/></clipPath><g clip-path="url(#mo)"><path fill="#4e3a33" d="M0 0h2400v1200H0z"/><path fill="#2d201b" opacity=".4" d="M1262 200Q1400 520 1330 760T1500 1200H2400V200z"/>'
+    b+=f'<path fill="#6b4f42" d="{cr(9,[(0,640),(700,640),(900,610),(1150,640),(1400,600),(1700,630),(2400,620)],26,1200)}"/><path fill="#56683f" d="{cr(13,[(0,760),(600,742),(900,716),(1200,742),(1500,706),(1800,730),(2400,740)],24,1200)}"/><path fill="#7f9558" d="{cr(15,[(0,880),(500,862),(900,876),(1300,860),(1700,880),(2400,870)],14,1200)}"/><path fill="#c9ab6f" d="{cr(16,[(0,955),(600,945),(1200,962),(1800,950),(2400,960)],8,1200)}"/>'
+    b+=f'<path fill="#fff" d="M1100 180H1430V372L1396 350L1376 404L1340 356L1312 432L1280 362L1244 416L1212 352L1176 392L1150 340L1110 384z"/>'
+    b+='<g class="lv" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="#c8442c" stroke-width="17" d="M1262 262q-14 50 10 96t-26 92q-26 40 4 82"/><path stroke="#ffb14a" stroke-width="7" d="M1262 262q-14 50 10 96t-26 92q-26 40 4 82"/></g></g>'
+    # pini, betulle, ulivi
+    pino=lambda x,y,s:f'<g transform="translate({x:.0f} {y:.0f}) scale({s:.2f})"><path fill="#3a2a1e" d="M-3-12h6V2h-6z"/><path fill="#38593b" d="M0-74L16-46H9L23-24H13L28-6H-28L-13-24H-23L-9-46H-16z"/></g>'
+    b+=''.join(pino(x,y,s) for x,y,s in sorted([(r.uniform(700,1760),r.uniform(752,846),r.uniform(.55,.95)) for _ in range(44)],key=lambda z:z[1]))
+    # vigneto a terrazze e cantina
+    b+='<g fill="none" stroke="#5f7a3c" stroke-width="12" stroke-linecap="round">'+''.join(f'<path d="M{250+i*46+j*14} {906+j*22-i*3}q20-15 36-2"/>' for j in range(4) for i in range(8))+f'</g><g transform="translate(330 900)"><path fill="#f3dcb6" d="M-60 0V-54H60V0z"/><path fill="{TC}" d="M-72-52L0-88L72-52z"/><path fill="{K}" d="M-15 0v-26a15 15 0 0 1 30 0V0z"/><path fill="{TE}" d="M-48-38h16v18h-16zM32-38h16v18H32z"/></g>'
+    b+=''.join(ulivo(x,y,s) for x,y,s in [(120,950,1),(690,908,.85),(900,930,.9),(1200,920,1),(1500,930,.85),(1690,922,.95)])
+    # paese sulla costa
+    b+=''.join(casetta(r,x,950,w,h,MUR[r.randrange(7)]).replace(f'V{950+400}',f'V955') if 0 else f'<g transform="translate({x} 958)"><path fill="{MUR[n%7]}" d="M0 0V-{h}h{w}V0z"/><path fill="#b5583a" d="M-4-{h}l{w/2+4:.0f}-13 {w/2+4:.0f} 13z"/><path fill="#4a3428" d="M8-{h-10}h9v13H8zM{w-17}-{h-10}h9v13h-9z"/></g>' for n,(x,w,h) in enumerate([(1000,44,46),(1040,40,62),(1078,48,40),(1330,46,54),(1372,42,38)]))
+    # jeep che sale
+    b+=f'<g transform="translate(1390 746)"><g class="jp"><path fill="{A}" d="M-26-26h40l12 14h12V2h-66V-12z"/><path fill="#31475c" d="M-20-22h15v9h-15zM-1-22h12l8 9H-1z"/><circle cx="-14" cy="3" r="7" fill="{K}"/><circle cx="24" cy="3" r="7" fill="{K}"/></g></g>'
+    # mare e Isola Bella
+    b+=onda(984,'#7fb0ad','on2',1,7)[:-2].replace('M-260','M-260')+'/>' if 0 else f'<clipPath id="ma"><path d="M1930 940H2400V1200H1700Q1880 1100 1950 960z"/></clipPath><g clip-path="url(#ma)">'+onda(978,'#7fb0ad','on2',1,7)+onda(1022,'#4f9195','on1',1,8)+onda(1078,TE,'on2',1,9)+'</g>'
+    b+=f'<g transform="translate(2330 985)"><path fill="#6f8150" d="M-60 0q-2-50 34-58q30-34 62-4q40 12 44 62z"/><path fill="#a9793f" d="M-66 0q30-18 76-10t78 10z"/></g>'
+    b+=f'<g class="ve">{barca(2050,1068,.9,TC,G)}</g><g class="ve">{barca(2215,1124,1.1,"#31475c",L,2)}</g>'
+    # quote
+    b+=''.join(f'<path stroke="{K}" stroke-width="2" stroke-dasharray="3 12" stroke-linecap="round" opacity=".28" d="M{x} {980-m*212}H2400"/><text x="2384" y="{980-m*212-10}" text-anchor="end" font-family="Georgia,serif" font-size="25" fill="{K}" opacity=".6">{q}</text>' for m,q,x in ((1,'1.000 m',1850),(2,'2.000 m',1640),(3,'3.000 m',1400)))
+    b+=f'<path fill="#fbf8f2" d="M0 1166q420-24 900-8t800-4t700 4V1200H0z"/>'
+    svg('spaccato.svg',2400,1200,st,b)
+esperienze();golfo();transfer();domande();borgo();marchio();ricordi();spaccato();print('scene larghe ok')

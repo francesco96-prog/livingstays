@@ -98,4 +98,6 @@ d.querySelectorAll('[data-cart]').forEach(function(c){var a=c.querySelector('.pc
 ap.onclick=function(){g(true,true)};ch.onclick=function(){g(false,true)};c.addEventListener('keydown',function(e){if(e.key==='Escape')g(false,true)})});
 /* tour aperto da una cartolina: il tasto in alto riporta alle cartoline, non al catalogo */
 var cb=d.querySelector('.cs-back[data-h]');if(cb&&d.referrer){var rf=new URL(d.referrer);if(rf.origin===location.origin&&rf.pathname===cb.dataset.h){var tu=cb.cloneNode(true);tu.className='cs-back cs-all';tu.textContent=cb.textContent.replace('←','').trim()+' →';tu.removeAttribute('data-h');cb.after(tu);cb.href=cb.dataset.h+'#cartoline';cb.textContent=cb.dataset.t;cb.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();history.back()})}}
+/* cartoline che fanno capolino: si muovono finche' non si scorre */
+var pk=d.querySelector('.nott .pcs');if(pk){var fk=function(){if(scrollY>40){pk.classList.remove('pk');removeEventListener('scroll',fk)}};if(scrollY<40)setTimeout(function(){if(scrollY<40)pk.classList.add('pk')},1900);addEventListener('scroll',fk,{passive:true})}
 })();
