@@ -676,3 +676,4 @@ body:has(main>.hx:first-child) .hd,body:has(main>.oh:first-child) .hd,body:has(m
 .tph.fo{position:relative;background:#1a1416;color:#fff;min-height:min(72vh,620px);display:flex;align-items:center;overflow:hidden}.tph.fo .tsc-f{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%}.tph.fo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,10,14,.62),rgba(16,10,14,.5))}.tph.fo .w{position:relative;z-index:1;width:100%}
 .tb>img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;object-position:50% 40%}
 .svc>div:has(.lic)>svg:not(.lic),.num>div:has(.lic)>svg:not(.lic){display:none}.pan-s.fo .pan:after{background:linear-gradient(180deg,rgba(20,12,8,.62),rgba(20,12,8,.42) 48%,rgba(20,12,8,.1) 66%,#f3ece0 100%)}
+.svc:has(.lic)>div:before{display:none!important}
