@@ -45,7 +45,7 @@ def cartoline(l,h,testi): # Esperienze: tre cartoline che si girano, con dietro 
             u,nome=R[x];u=CAT[l]+'#richiesta' if u.startswith('https://wa.me') else u;li+=f'<li><a href="{u}">{nome} <span aria-hidden="true">→</span></a></li>'
         bo=f'<svg class="pc-s" viewBox="-6 -6 72 84" aria-hidden="true"><path fill="#fff" stroke="#fff" stroke-width="9" stroke-dasharray="0 9" stroke-linecap="round" d="M0 0h60v72H0z"/>{BO[n]}</svg><svg class="pc-t" viewBox="0 0 150 70" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="35" cy="35" r="31"/><circle cx="35" cy="35" r="21"/><path d="M70 20q10-8 20 0t20 0 20 0 18 0M72 32q10-8 20 0t20 0 20 0 16 0M72 44q10-8 20 0t20 0 20 0 16 0"/></g><text x="35" y="39" text-anchor="middle" font-size="11" font-family="Georgia,serif" fill="currentColor">SICILIA</text></svg>'
         o+=f'<div class="pc rv" data-cart><div class="pc-in"><div class="pc-a"><img src="/img/esp/{("summit-1","vino-5","t-mare")[n]}.webp" alt="{ti}" loading="lazy" decoding="async"><b aria-hidden="true">{ti}</b><button type="button" class="pc-b" aria-label="{CT[l][0]}: {ti}"><span>{CT[l][0]} ↻</span></button></div><div class="pc-r">{bo}<div class="pc-x"><h3>{ti}</h3><p>{su}</p></div><ul>{li}</ul>{PF if len(tt)<3 else ''}<button type="button" class="pc-c">↻ {CT[l][1]}</button></div></div></div>'
-    return f'<!--storie--><div class="pcs">{o}</div><!--/storie-->'
+    return f'<!--storie--><div class="pcs" id="cartoline">{o}</div><!--/storie-->'
 def metti(t,l,h,storie=None):
     storie=storie or globals()['storie']
     if '<!--storie-->' in t:
