@@ -83,7 +83,7 @@ def crea(l,m):
     for u,im,al,k,n,p,ff,sc in ca:
         k=k.strip()
         if k not in LUOGHI: continue
-        co=LUOGHI[k];mk+=f'<a class="isl-p {lato[k]}" href="{u}" style="{pos(co)}" data-e="{dist(co,ET)}" data-t="{dist(co,TA)}"><i></i><span><img src="/img/p/{foto[k]}.webp" alt="" loading="lazy" decoding="async"><b>{re.split(r"\s+[·-]\s+",n.replace("&nbsp;"," "))[0]}</b><small>{k}</small></span></a>'
+        co=LUOGHI[k];mk+=f'<a class="isl-p {lato[k]}" href="{u}" style="{pos(co)}" data-e="{dist(co,ET)}" data-t="{dist(co,TA)}"><i></i><span><img src="/img/p/{foto[k]}.webp" alt="" loading="lazy" decoding="async"><b>{"Kleos" if "kleos" in u else re.split(r"\s+[·-]\s+",n.replace("&nbsp;"," "))[0]}</b><small>{k}</small></span></a>'
     mk+=f'<a class="isl-p es sx" data-es="e" href="{next(u for u,s,n,k in tour if "t-etna" in s)}" style="{pos(ET)}"><i></i><span><b>Etna</b></span></a>'+''.join(f'<a class="isl-p es su" data-es="t" href="{u}" style="{pos(TA)}"><i></i><span><b>Taormina</b></span></a>' for u,s,n,k in tour if 'barca-gruppo' in s)
     mpx=f'<section class="isl" data-isl><div class="isl-x"><h2>{mt}</h2><p>{ml}</p><div class="isl-d" aria-hidden="true"><p>{da} <b data-da></b></p><dl><div><dt>Etna</dt><dd><b data-ke></b> km</dd></div><div><dt>Taormina</dt><dd><b data-kt></b> km</dd></div></dl><small>{km}</small></div></div><div class="isl-m"><canvas aria-hidden="true"></canvas>{mk}</div></section>'
     lav=f'<section class="lvc" data-lvc><div class="lvc-i"><video data-film muted loop playsinline preload="none" poster="/video/sicilia.webp" aria-hidden="true"></video></div><button type="button" class="lvc-p" data-pausa aria-label="{VI[l][0]}" data-alt="{VI[l][1]}"><i></i></button><div class="lvc-x"><img src="/img/logo-experiences-negativo.webp" alt="Living Experiences" width="400" height="316" loading="lazy"><h2>{xh}</h2><p>{xl}</p></div></section>'
@@ -106,8 +106,9 @@ for l,p in P.items():
 for f in glob.glob('site/**/*.html',recursive=True): # stile e movimento della versione C su tutto il sito
     t=rd(f)
     if 's.css' not in t: continue
-    t=re.sub(r'<img ([^>]*)/img/f/ingresso\.webp" srcset="[^"]*"',lambda m:f'<img {m[1]}/img/f/elefante.webp" srcset="/img/f/elefante-m.webp 1100w,/img/f/elefante.webp 2000w"',t)
+    t=re.sub(r'<img ([^>]*)/img/f/ingresso\.webp" srcset="[^"]*"',lambda m:f'<img {m[1]}/img/f/mercato.webp" srcset="/img/f/mercato-m.webp 1100w,/img/f/mercato.webp 2000w"',t)
     t=re.sub(r'<img ([^>]*)/img/f/villa\.webp" srcset="[^"]*"',lambda m:f'<img {m[1]}/img/f/vigneto.webp" srcset="/img/f/vigneto-m.webp 1100w,/img/f/vigneto.webp 2000w"',t)
+    t=t.replace('src="/img/spaccato.svg" width="2400" height="1200"','src="/img/etna.webp" srcset="/img/etna-m.webp 1280w,/img/etna.webp 2400w" sizes="(max-width:760px) 640px,100vw" width="2400" height="1200"')
     if '/c.css' in t: wr(f,t);continue
     t=t.replace('<link rel="stylesheet" href="/s.css">','<link rel="stylesheet" href="/s.css"><link rel="stylesheet" href="/c.css">',1).replace('<script src="/site.js" defer></script>','<script src="/site.js" defer></script><script src="/c.js" defer></script>',1);wr(f,t)
 for l,p in P.items(): # il compositore di viaggio serve solo in Home
