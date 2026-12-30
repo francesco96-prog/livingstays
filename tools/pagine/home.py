@@ -20,6 +20,11 @@ def tours(h):
         k=re.search(r'src="/img/esp/([^"]+)\.webp"',a)[1];k=k if k.startswith('t-') else re.sub(r'-\d+$','',k)
         r[k]=(re.search(r'href="([^"]*)"',a)[1],re.search(r'<b>(.*?)</b>',a)[1])
     return r
+def panorama(t): # testata delle esperienze: il logo dentro al panorama animato
+    if 'class="pan"' in t: return t
+    r=r'<section class="sec alt"><div class="w"><div class="c rv"><img class="logo2"[^>]*><h2 class="st">(.*?)</h2><p class="lede"[^>]*>(.*?)</p></div><!--storie-->'
+    t,n=re.subn(r,r'<section class="sec alt pan-s"><div class="pan"><img src="/img/panorama-esperienze.svg" width="2400" height="1300" alt="" loading="lazy" decoding="async"><div class="w"><img class="plg" src="/img/logo-experiences.png" alt="Living Experiences" loading="lazy"><h2>\1</h2><p class="lede">\2</p></div></div><div class="w"><!--storie-->',t)
+    assert n==1;return t
 def storie(l,h,testi):
     R=tours(h);w=W[l];o=''
     for n,((k,fo),(ti,su)) in enumerate(zip(FO.items(),testi)):
@@ -48,7 +53,7 @@ def scena(l):
 AVV=lambda l:'<span class="fcz"><img src="/img/ivana.webp" alt="Ivana" loading="lazy"><img src="/img/francesco.webp" alt="Francesco" loading="lazy"></span>'
 for l in LS:
     u=U[l];t=T[l];w=W[l];hub=rd(f(u['xp']));wr(f(u['xp']),metti(hub,l,hub))
-    p=f(u['ho']);s=metti(rd(p),l,hub);wr(f'img/arrivo-{l}.svg',scena(l))
+    p=f(u['ho']);s=panorama(metti(rd(p),l,hub));wr(f'img/arrivo-{l}.svg',scena(l))
     # prenota direttamente
     i=s.index('<section class="why');j=s.index('</section>',i)+10;o=s[i:j]
     h=re.search(r'<h2[^>]*>(.*?)</h2>',o)[1];pa=re.search(r'</h2><p[^>]*>(.*?)</p>',o)[1];li=re.findall(r'<li>(.*?)</li>',o);li=[re.sub('<[^>]+>','',x) for x in li];b=re.search(r'<a class="btn"[^>]*>.*?</a>',o)[0]
