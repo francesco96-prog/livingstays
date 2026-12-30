@@ -136,3 +136,4 @@ main:has(.fph){display:flex;flex-direction:column}main:has(.fph)>.fcs{order:2}ma
 @media (max-width:960px){.fph{grid-template-columns:1fr;margin-top:-66px!important}.fq-f{order:-1;min-height:46svh}.fq-f img{object-position:50% 30%}.fph>.w{padding:34px 22px 50px}.fq-c{padding:0 20px}.fq-c input{padding:16px 0}.fq-k{grid-template-columns:1fr;gap:10px}.fq-k>div{display:grid;grid-template-columns:110px 1fr;align-items:center}.fq-k img{height:100%;aspect-ratio:auto;min-height:74px}}
 /* montagna sul telefono: tutti i punti dentro lo schermo */
 @media (max-width:760px){.mpa-s{margin-left:calc(50vw - 372px)!important}.pin[data-p=vino]{left:42%!important}}
+@media (min-width:961px) and (max-width:1250px){.mpa-t>*{max-width:26vw!important}.mpa h1{font-size:44px!important}}
