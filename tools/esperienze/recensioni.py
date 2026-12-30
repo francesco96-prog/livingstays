@@ -56,6 +56,12 @@ ESPER=[
  es='¡Fue increíble! Lo pasamos genial en este tour. ¡Mi hermana y yo lo recomendamos mucho! El guía era divertidísimo: ¡nos encantó!',
  fr='C’était incroyable ! Nous avons passé un super moment pendant cette excursion. Ma sœur et moi la recommandons vivement ! Le guide était hilarant : nous avons adoré !',
  de='Es war großartig! Wir hatten auf dieser Tour so viel Spaß. Meine Schwester und ich können sie sehr empfehlen! Der Guide war unglaublich witzig – wir fanden es toll!')),
+('Google','Serena A.',None,'aut26','it',5,dict(
+ it='Tour in quad sull’Etna e visita alla cantina Sava... impeccabile esperienza!!! Ringrazio Ivana che mi ha consigliato ed organizzato passo dopo passo l’esperienza lì a Catania e poi Fabio, il titolare della cantina, che ci ha accolto nella sua terra come fosse casa 🥰 Siete stati così attenti ai dettagli, piacevolmente sorpresa da questo splendido viaggio 🥰 A presto, Serena',
+ en='Quad tour on Etna and a visit to the Sava winery... a flawless experience!!! Thank you to Ivana, who advised me and organised the experience in Catania step by step, and to Fabio, the owner of the winery, who welcomed us to his land as if it were home 🥰 You were so attentive to detail, I was pleasantly surprised by this wonderful trip 🥰 See you soon, Serena',
+ es='Tour en quad por el Etna y visita a la bodega Sava... ¡¡¡una experiencia impecable!!! Gracias a Ivana, que me aconsejó y organizó paso a paso la experiencia en Catania, y a Fabio, el dueño de la bodega, que nos recibió en su tierra como si fuera nuestra casa 🥰 Habéis cuidado tanto los detalles, gratamente sorprendida por este espléndido viaje 🥰 Hasta pronto, Serena',
+ fr='Tour en quad sur l’Etna et visite de la cave Sava... une expérience impeccable !!! Merci à Ivana, qui m’a conseillée et a organisé pas à pas l’expérience à Catane, et à Fabio, le propriétaire de la cave, qui nous a accueillis sur ses terres comme à la maison 🥰 Vous avez été si attentifs aux détails, agréablement surprise par ce splendide voyage 🥰 À bientôt, Serena',
+ de='Quad-Tour am Ätna und Besuch des Weinguts Sava... ein tadelloses Erlebnis!!! Danke an Ivana, die mich beraten und das Erlebnis in Catania Schritt für Schritt organisiert hat, und an Fabio, den Inhaber des Weinguts, der uns auf seinem Land wie zu Hause empfangen hat 🥰 Ihr wart so aufmerksam bis ins Detail, ich war von dieser wunderbaren Reise angenehm überrascht 🥰 Bis bald, Serena')),
 ]
 LS=['it','en','es','fr','de']
 STELLE='<span class="gs" role="img" aria-label="5/5">★★★★★</span>'
