@@ -1,40 +1,77 @@
 {
-  "outputDirectory": "site",
-  "cleanUrls": true,
-  "trailingSlash": true,
-  "rewrites": [
+ "outputDirectory": "site",
+ "cleanUrls": true,
+ "trailingSlash": true,
+ "rewrites": [
+  {
+   "source": "/",
+   "has": [
     {
-      "source": "/strutture/:casa/",
-      "destination": "/strutture/casa/"
-    },
-    {
-      "source": "/en/stays/:casa/",
-      "destination": "/en/stays/casa/"
-    },
-    {
-      "source": "/es/alojamientos/:casa/",
-      "destination": "/es/alojamientos/casa/"
-    },
-    {
-      "source": "/fr/hebergements/:casa/",
-      "destination": "/fr/hebergements/casa/"
-    },
-    {
-      "source": "/de/unterkuenfte/:casa/",
-      "destination": "/de/unterkuenfte/casa/"
+     "type": "cookie",
+     "key": "ver",
+     "value": "a"
     }
-  ],
-  "redirects": [
+   ],
+   "destination": "/ver-a/"
+  },
+  {
+   "source": "/((?!api/|scegli|ver-|_vercel).*)",
+   "has": [
     {
-      "source": "/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "livingstays.vercel.app"
-        }
-      ],
-      "destination": "https://living-stays.com/:path*",
-      "permanent": true
+     "type": "cookie",
+     "key": "ver",
+     "value": "a"
     }
-  ]
+   ],
+   "destination": "/ver-a/$1"
+  },
+  {
+   "source": "/",
+   "has": [
+    {
+     "type": "cookie",
+     "key": "ver",
+     "value": "b"
+    }
+   ],
+   "destination": "/ver-b/"
+  },
+  {
+   "source": "/((?!api/|scegli|ver-|_vercel).*)",
+   "has": [
+    {
+     "type": "cookie",
+     "key": "ver",
+     "value": "b"
+    }
+   ],
+   "destination": "/ver-b/$1"
+  },
+  {
+   "source": "/",
+   "has": [
+    {
+     "type": "cookie",
+     "key": "ver",
+     "value": "c"
+    }
+   ],
+   "destination": "/ver-c/"
+  },
+  {
+   "source": "/((?!api/|scegli|ver-|_vercel).*)",
+   "has": [
+    {
+     "type": "cookie",
+     "key": "ver",
+     "value": "c"
+    }
+   ],
+   "destination": "/ver-c/$1"
+  },
+  {
+   "source": "/",
+   "destination": "/scegli/"
+  }
+ ]
 }
