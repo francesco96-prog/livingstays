@@ -90,4 +90,77 @@ def domande():
     b+=f'<g transform="translate(130 378)"><path fill="{TC}" d="M-24-44h48l-7 44h-34z"/><g fill="#7f9a68"><path d="M0-40q-44-22-46-66q38 10 46 66z"/><path d="M0-40q44-22 46-66q-38 10-46 66z"/><path d="M0-40q-20-46 0-92q20 46 0 92z"/></g></g>'
     b+='<g transform="translate(505 296)">'+''.join(fum(i*3,x) for i,x in enumerate(ico))+'</g>'
     svg('riquadro-domande.svg',900,520,st,b)
-esperienze();golfo();transfer();domande();print('scene larghe ok')
+# --- 5. Strutture: il borgo sul mare
+MUR=['#e9b98a','#f3dcb6','#d98e6a','#f0c9a0','#e6a57e','#f7e8cb','#cfa277']
+def casetta(r,x,y,w,h,m,lu=False):
+    b=f'<path fill="{m}" d="M{x} {y+400}V{y-h}h{w}V{y+400}z"/><path fill="#000" opacity=".07" d="M{x+w*.72:.0f} {y+400}V{y-h}h{w*.28:.0f}V{y+400}z"/>'
+    k=r.choice('tcpt')
+    if k=='t': b+=f'<path fill="#b5583a" d="M{x-9} {y-h}l{w/2+9:.0f}-{w*.24:.0f} {w/2+9:.0f} {w*.24:.0f}z"/>'
+    elif k=='c': b+=f'<path fill="#a34e34" d="M{x-7} {y-h-11}h{w+14}v13h-{w+14}z"/>'
+    else: b+=f'<path fill="{A}" d="M{x-4} {y-h-22}h{w+8}v24h-{w+8}z"/>'+(f'<g transform="translate({x+w/2:.0f} {y-h-22})"><path fill="#b5583a" d="M-13-18h26l-4 18h-18z"/><circle cy="-30" r="17" fill="{V}"/></g>')
+    n=max(1,int((w-16)//46));s=w/n
+    for q in range(int((h-30)//74)+3):
+        for i in range(n):
+            fx=x+s*(i+.5);fy=y-h+26+q*74;c=r.choice([TE,'#5d7347','#31475c'])
+            b+=f'<path fill="#4a3428" d="M{fx-11:.0f} {fy+38}V{fy+9}a11 11 0 0 1 22 0V{fy+38}z"/>'+(f'<path fill="{c}" d="M{fx-21:.0f} {fy+4}h9v34h-9zM{fx+12:.0f} {fy+4}h9v34h-9z"/>' if r.random()>.4 else f'<path fill="none" stroke="{K}" stroke-width="2.500" d="M{fx-18:.0f} {fy+38}v-13h36v13M{fx-9:.0f} {fy+25}v13M{fx:.0f} {fy+25}v13M{fx+9:.0f} {fy+25}v13"/><path fill="{V}" d="M{fx-17:.0f} {fy+27}q5-9 10 0q6-9 11 0q5-8 11 0z"/>')
+    return b
+def borgo():
+    st='''.pn{animation:pn 3.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0}@keyframes pn{0%,100%{transform:skewX(-5deg)}50%{transform:skewX(7deg)}}.ga{animation:gg 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes gg{50%{transform:scaleY(.35)}}.rr{animation:rr 7s ease-in-out infinite;transform-origin:0 0}@keyframes rr{50%{transform:rotate(2.600deg)}}.vl{animation:vl 90s ease-in-out infinite alternate}@keyframes vl{to{transform:translateX(420px)}}'''
+    r=random.Random(21);b=f'<circle cx="1320" cy="330" r="190" fill="#fff" opacity=".3"/><circle cx="1320" cy="330" r="118" fill="#fff0c4"/>'+nuv(230,190,1.6,'',.85)+nuv(960,120,1.3,'nu2',.8)+nuv(1900,200,1.8,'',.75)
+    b+=gabb(620,168,.9,.3)+gabb(700,140,.65,1)
+    b+=fumo(1770,488,1,'#fff',.85)+etna(1780,500,.8,'#8f9fa0','#74878a','#fff')
+    b+=f'<path fill="#a8b79a" d="{cr(31,[(0,760),(400,700),(800,760),(1200,790),(1700,770),(2400,690)],16,1200)}"/>'+onda(812,'#6fb0b0','on2',1,6)+onda(842,'#4f9195','on1',1,8)+f'<g class="vl">{barca(960,868,.8,TC,G)}</g><g class="vl">{barca(1330,850,.5,"#31475c",L,2)}</g>'
+    # case in salita ai due lati, piu' fitte e grandi davanti
+    for lato in (0,1):
+        for fila,(yb,sc,dim) in enumerate([(850,.0,1),(960,.0,1.15),(1080,.0,1.3)]):
+            x=-30
+            lim=[640,760,1120][fila]
+            while x<lim:
+                w=int(r.choice([92,110,128,146])*dim);a=1-x/lim;h=int((70+[95,130,120][fila]*a)*(.85+r.random()*.3))
+                X=x if lato==0 else 2400-x-w
+                b+=casetta(r,X,yb,w,h,MUR[r.randrange(7)]);x+=w+r.choice([0,0,10])
+            if fila==0: # duomo barocco dietro la seconda fila
+                X=430 if lato==0 else 1890
+                b+=f'<g transform="translate({X} 850) scale(.95)"><path fill="#f3dcb6" d="M-60 200V-60h120V200zM-34-60h68v-40h-68z"/><path fill="{TE}" d="M-40-100a40 46 0 0 1 80 0z"/><path fill="#d2ac6a" d="M-5-164h10v22H-5zM-66-66H66v10H-66z"/><path fill="#4a3428" d="M-9-70v-18a9 9 0 0 1 18 0v18zM-14 40V4a14 14 0 0 1 28 0v36z"/></g>'
+    # panni stesi
+    for x0,x1,y in [(330,600,900),(1810,2080,905)]:
+        b+=f'<path fill="none" stroke="{K}" stroke-width="3" d="M{x0} {y}Q{(x0+x1)/2} {y+34} {x1} {y}"/>'
+        for i,c in enumerate(['#fff',TE,'#f3dcb6',TC,'#fff']):
+            u=(i+.7)/5.4;xx=x0+(x1-x0)*u;yy=y+2*u*(1-u)*34;b+=f'<g transform="translate({xx:.0f} {yy:.0f})"><path class="pn" style="animation-delay:-{i*.6}s" fill="{c}" d="M-21 0h42v{54 if i%2 else 40}h-42z"/></g>'
+    b+=f'<path fill="#fbf8f2" d="M0 1150q340-24 760-6t840-4t800 6V1200H0z"/>'
+    # limoni
+    lim=lambda x,y,s:f'<g transform="translate({x} {y}) scale({s})"><path fill="#f2c230" d="M0-26q22 2 22 26t-22 30q-22-6-22-30t22-26z"/><path fill="#fff" opacity=".35" d="M-10-12q-6 10-2 22q-8-10 2-22z"/></g>'
+    fog=lambda x,y,a:f'<path transform="translate({x} {y}) rotate({a})" fill="{V}" d="M0 0q34-30 78 0q-44 30-78 0z"/>'
+    svg('borgo.svg',2400,1200,st,b)
+# --- 6. Chi siamo: tre case, ognuna col suo carattere
+def marchio():
+    st='''.pi{animation:pi 6s infinite}@keyframes pi{0%,60%,100%{transform:none}8%{transform:translateY(-26px)}16%{transform:none}20%{transform:translateY(-9px)}24%{transform:none}}.fi{animation:fi 9s infinite}@keyframes fi{0%,55%{opacity:0}60%,95%{opacity:1}}.st{animation:sc 5s ease-in-out infinite}@keyframes sc{50%{opacity:.2}}'''
+    r=random.Random(3);pin=lambda x,y,d:f'<g transform="translate({x} {y})"><g class="pi" style="animation-delay:{d}s"><path fill="{G}" d="M0 0Q-34-38-34-62a34 34 0 0 1 68 0Q34-38 0 0z"/><circle cy="-62" r="22" fill="{A}"/><path fill="none" stroke="{TC}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M-10-62l7 8 14-15"/></g></g>'
+    fi=lambda x,y,d,w=22,h=34:f'<path fill="#2b1f16" d="M{x} {y+h}V{y+w/2}a{w/2} {w/2} 0 0 1 {w} 0V{y+h}z"/><path class="fi" style="animation-delay:-{d}s" fill="#ffd98a" d="M{x} {y+h}V{y+w/2}a{w/2} {w/2} 0 0 1 {w} 0V{y+h}z"/>'
+    b='<defs><linearGradient id="c" x2="0" y2="1"><stop stop-color="#17343b"/><stop offset=".62" stop-color="#2f6168"/><stop offset="1" stop-color="#d79a66"/></linearGradient></defs><path fill="url(#c)" d="M0 0h900v520H0z"/>'+''.join(f'<circle class="st" style="animation-delay:-{r.uniform(0,5):.1f}s" cx="{r.randint(0,900)}" cy="{r.randint(8,200)}" r="{r.choice([1.3,1.8,2.3])}" fill="#fff"/>' for _ in range(40))
+    b+=fumo(455,190,.7,'#f0c9a0',.7)+etna(455,200,.62,'#24454c','#1b363c','#e8dcc6')
+    # palazzo di citta'
+    b+=f'<g transform="translate(90 0)"><path fill="#e3b27c" d="M0 440V176h190v264z"/><path fill="#a34e34" d="M-9 162h208v16H-9z"/><path fill="#cf955b" d="M0 262h190v6H0zM0 350h190v6H0z"/>'+''.join(fi(24+i*60,y,(i*3+y/40)%9) for y in (206,292) for i in range(3))+''.join(f'<path stroke="{K}" stroke-width="3" fill="none" d="M{14+i*60} {y}h42M{16+i*60} {y}v-13h38v13M{25+i*60} {y-13}v13M{35+i*60} {y-13}v13M{45+i*60} {y-13}v13"/>' for y in (242,328) for i in range(3))+f'<path fill="{TE}" d="M72 440v-46a23 23 0 0 1 46 0v46z"/><path fill="{TC}" d="M10 372h48l6 18H4zM132 372h48l6 18h-60z"/></g>'
+    # villa tra gli ulivi
+    b+=f'<g transform="translate(350 0)"><path fill="#f3dcb6" d="M20 440V300h180v140z"/><path fill="{TC}" d="M4 302l106-62 106 62z"/>'+fi(46,326,2,26,38)+fi(150,326,6,26,38)+f'<path fill="{K}" d="M92 440v-62a19 19 0 0 1 38 0v62z"/><path fill="#e3b27c" d="M150 262v-34h24v48z"/></g>'+ulivo(338,442,1.15,'#6d8a5a')+ulivo(588,442,1.3,'#6d8a5a')
+    # casa bianca sul mare
+    b+=f'<path fill="#4f9195" d="M640 414h260v30H640z"/><path fill="#fff" opacity=".5" d="M836 424h50v3h-50z"/><g transform="translate(652 0)"><path fill="{A}" d="M0 440V290h104v-60h92v210z"/><path fill="{TE}" d="M112 230a38 38 0 0 1 76 0z"/><path fill="#e9dcc4" d="M0 290h104v8H0zM104 230h92v8h-92z"/>'+fi(20,322,4,24,38)+fi(136,262,7,28,42)+f'<path fill="{TE}" d="M62 440v-58a17 17 0 0 1 34 0v58z"/><path fill="none" stroke="{V}" stroke-width="9" stroke-linecap="round" d="M196 440q-14-60 2-104"/><g fill="#c8487a"><circle cx="192" cy="338" r="10"/><circle cx="204" cy="352" r="9"/><circle cx="188" cy="362" r="9"/><circle cx="200" cy="380" r="8"/></g></g>'
+    b+=pin(185,148,0)+pin(460,226,1)+pin(752,184,2)
+    b+=f'<path fill="#17343b" d="M0 438q220-14 450-4t450-2V520H0z"/>'
+    svg('brand-case.svg',900,520,st,b)
+def ricordi():
+    st='''.fo{animation:fo 5s ease-in-out infinite;transform-origin:0 0}@keyframes fo{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}.so{animation:so 7s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes so{50%{transform:scale(1.08)}}.cu{animation:cu 4.5s ease-in-out infinite;transform-box:fill-box;transform-origin:0 100%}@keyframes cu{50%{transform:rotate(16deg)}}.te{animation:te 6s ease-in-out infinite;transform-origin:0 0}@keyframes te{50%{transform:skewX(5deg)}}'''
+    foto=lambda x,y,d,i:f'<g transform="translate({x} {y})"><g class="fo" style="animation-delay:-{d}s"><path fill="#fff" d="M-48 6h96v112h-96z"/>{i}<path fill="{G}" d="M-5-6H5v20H-5z"/></g></g>'
+    F=[f'<path fill="#f0b985" d="M-40 14h80v74h-80z"/><path fill="#4e3a33" d="M-40 88L-6 38h14l32 50z"/><path fill="#fff" d="M-6 38h14l9 14-9-3-6 9-8-8-7 4z"/>',f'<path fill="#cfe3e0" d="M-40 14h80v74h-80z"/><path fill="{TE}" d="M-40 62h80v26h-80z"/><path fill="{A}" d="M2 26l20 32H2zM-3 34v24h-15z"/><path fill="{TC}" d="M-24 60h48l-8 13h-32z"/>',f'<path fill="#a9b994" d="M-40 14h80v74h-80z"/><path fill="{A}" d="M-14 26h28q2 26-11 30v18h10v5h-26v-5h10V56q-13-4-11-30z"/><path fill="#8c2f39" d="M-13 38h26q-2 14-13 15t-13-15z"/>']
+    b=f'<path fill="#eebf8b" d="M0 0h900v520H0z"/><path fill="#e6b07a" d="M0 380h900v60H0z"/>'
+    # portafinestra aperta sul mare
+    b+=f'<path fill="{A}" d="M74 440V196a126 126 0 0 1 252 0v244z"/><clipPath id="v"><path d="M94 440V198a106 106 0 0 1 212 0v242z"/></clipPath><g clip-path="url(#v)"><path fill="#cfe3e0" d="M80 60h240v380H80z"/><path fill="#f9dfb4" d="M80 210h240v120H80z"/><circle class="so" cx="222" cy="236" r="40" fill="#ffd27a"/>'+etna(150,214,.2,'#c08a68','#a87556','#fff')+f'<path fill="#4f9195" d="M80 300h240v140H80z"/><path fill="#fff" opacity=".6" d="M190 314h64v4h-64zM204 328h38v4h-38z"/>{barca(136,352,.42,TC,G)}<path fill="#f3dcb6" d="M80 408h240v40H80z"/></g><path fill="{TE}" d="M94 440V198l-46 26v216zM306 440V198l46 26v216z"/><path fill="none" stroke="#245a5e" stroke-width="4" d="M84 220v200M72 226v194M60 232v188M316 220v200M328 226v194M340 232v188"/>'
+    # filo di foto
+    b+=f'<path fill="none" stroke="{K}" stroke-width="3" d="M392 96Q640 176 900 84"/>'+foto(478,120,0,F[0])+foto(630,134,1.6,F[1])+foto(782,117,3.1,F[2])
+    # poltrona, gatto, valigia, tappeto
+    b+=f'<path fill="#c98d5b" d="M0 436h900v84H0z"/><ellipse cx="620" cy="470" rx="230" ry="20" fill="#f6e2c0"/><ellipse cx="620" cy="470" rx="196" ry="14" fill="none" stroke="{TC}" stroke-width="4"/>'
+    b+=f'<g transform="translate(560 456)"><path fill="{TE}" d="M-84-60v-66q0-34 34-34h100q34 0 34 34v66z"/><path fill="#3b7f83" d="M-104-90q0-20 20-20t20 20v26H64v-26q0-20 20-20t20 20v78H-104z"/><path fill="{K}" d="M-90-12h12V4h-12zM78-12h12V4H78z"/><path fill="{L}" d="M-20-104l44-10 10 42-44 10z"/></g>'
+    b+=f'<g transform="translate(548 390)"><path fill="{K}" d="M-44 0q-6-26 22-28q16-2 34 4q4-18 20-18l6-9 5 9q14 4 12 18q-2 14-16 14v10z"/><path class="cu" fill="none" stroke="{K}" stroke-width="8" stroke-linecap="round" d="M-40-4q-24-6-20-28"/></g>'
+    b+=f'<g transform="translate(770 462)"><path fill="none" stroke="{K}" stroke-width="7" d="M-22-122v-24h44v24"/><rect x="-54" y="-122" width="108" height="116" rx="12" fill="{TC}"/><path fill="#8f4029" d="M-35-122h11V-6h-11zM24-122h11V-6H24z"/><circle cy="-66" r="15" fill="{L}"/><path fill="{K}" d="M-44-6h15V2h-15zM29-6h15V2H29z"/></g>'
+    svg('brand-ricordi.svg',900,520,st,b)
+esperienze();golfo();transfer();domande();borgo();marchio();ricordi();print('scene larghe ok')

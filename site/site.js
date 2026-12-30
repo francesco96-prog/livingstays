@@ -93,4 +93,7 @@ var bd=d.querySelector('.hd .brand'),fb=d.querySelector('.ft-b');if(bd&&fb){var 
 var st=function(){if(gr.matches){bd.setAttribute('role','button');bd.setAttribute('aria-controls','bmn');bd.setAttribute('aria-expanded',!pn.hidden)}else{ap(false);bd.removeAttribute('role');bd.removeAttribute('aria-controls');bd.removeAttribute('aria-expanded')}};st();gr.addEventListener('change',st);
 bd.addEventListener('click',function(e){if(!gr.matches||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();ap(pn.hidden)});
 d.addEventListener('click',function(e){if(!pn.hidden&&!pn.contains(e.target)&&!bd.contains(e.target))ap(false)});d.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pn.hidden){ap(false);bd.focus()}})}
+/* cartoline di Esperienze: si girano al clic */
+d.querySelectorAll('[data-cart]').forEach(function(c){var a=c.querySelector('.pc-a'),r=c.querySelector('.pc-r'),ap=c.querySelector('.pc-b'),ch=c.querySelector('.pc-c'),g=function(v,f){c.classList.toggle('gir',v);a.inert=v;r.inert=!v;if(f)(v?ch:ap).focus({preventScroll:true})};g(false);
+ap.onclick=function(){g(true,true)};ch.onclick=function(){g(false,true)};c.addEventListener('keydown',function(e){if(e.key==='Escape')g(false,true)})});
 })();

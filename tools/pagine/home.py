@@ -34,7 +34,20 @@ def storie(l,h,testi):
             sl+=f'<a href="{u}"{"" if i==0 else " tabindex=-1 aria-hidden=true"} class="{"on" if i==0 else ""}"><img src="/img/esp/{g}.webp" alt="{nome}" loading="lazy" decoding="async"><span><b>{nome}</b><em>{w[0]} <i aria-hidden="true">→</i></em></span></a>'
         o+=f'<div class="sto3 rv" data-storie style="--n:{n}"><div class="sto3-f"><div class="sto3-b" aria-hidden="true">{"<i></i>"*len(fo)}</div>{sl}<button type="button" class="p" aria-label="{w[1]}">‹</button><button type="button" class="n" aria-label="{w[2]}">›</button></div><h3>{ti}</h3><p>{su}</p></div>'
     return f'<!--storie--><div class="stos">{o}</div><!--/storie-->'
-def metti(t,l,h):
+CT={'it':('Gira la cartolina','Torna alla foto'),'en':('Flip the postcard','Back to the photo'),'es':('Gira la postal','Volver a la foto'),'fr':('Retourner la carte','Revoir la photo'),'de':('Postkarte umdrehen','Zurück zum Foto')}
+BO=['<path fill="#f0b985" d="M0 0h60v72H0z"/><circle cx="46" cy="16" r="7" fill="#ffe7b0"/><path fill="#4e3a33" d="M0 72V60l24-32h10l26 34v10z"/><path fill="#fff" d="M24 28h10l7 9-7-2-4 7-6-6-6 3z"/>','<path fill="#a9b994" d="M0 0h60v72H0z"/><path fill="#fbf8f2" d="M18 12h24q2 24-10 27v17h9v5H19v-5h9V39q-12-3-10-27z"/><path fill="#8c2f39" d="M19 23h22q-1 13-11 14-10-1-11-14z"/>','<path fill="#cfe3e0" d="M0 0h60v72H0z"/><path fill="#2f6f73" d="M0 48h60v24H0z"/><path fill="#fbf8f2" d="M32 12l17 30H32zM28 20v22H15z"/><path fill="#b5583a" d="M10 45h40l-7 12H17z"/>']
+PF='<img class="pc-p" src="/img/esp/vino-4.webp" alt="" loading="lazy" decoding="async">'
+def cartoline(l,h,testi): # Esperienze: tre cartoline che si girano, con dietro i tour (in Home ci sono le storie)
+    R=tours(h);o=''
+    for n,((k,fo),(ti,su)) in enumerate(zip(FO.items(),testi)):
+        tt=dict.fromkeys(x for x,_ in fo);li=''
+        for x in tt:
+            u,nome=R[x];u=CAT[l]+'#richiesta' if u.startswith('https://wa.me') else u;li+=f'<li><a href="{u}">{nome} <span aria-hidden="true">→</span></a></li>'
+        bo=f'<svg class="pc-s" viewBox="-6 -6 72 84" aria-hidden="true"><path fill="#fff" stroke="#fff" stroke-width="9" stroke-dasharray="0 9" stroke-linecap="round" d="M0 0h60v72H0z"/>{BO[n]}</svg><svg class="pc-t" viewBox="0 0 150 70" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="35" cy="35" r="31"/><circle cx="35" cy="35" r="21"/><path d="M70 20q10-8 20 0t20 0 20 0 18 0M72 32q10-8 20 0t20 0 20 0 16 0M72 44q10-8 20 0t20 0 20 0 16 0"/></g><text x="35" y="39" text-anchor="middle" font-size="11" font-family="Georgia,serif" fill="currentColor">SICILIA</text></svg>'
+        o+=f'<div class="pc rv" data-cart><div class="pc-in"><div class="pc-a"><img src="/img/esp/{("summit-1","vino-5","t-mare")[n]}.webp" alt="{ti}" loading="lazy" decoding="async"><b aria-hidden="true">{ti}</b><button type="button" class="pc-b" aria-label="{CT[l][0]}: {ti}"><span>{CT[l][0]} ↻</span></button></div><div class="pc-r">{bo}<div class="pc-x"><h3>{ti}</h3><p>{su}</p></div><ul>{li}</ul>{PF if len(tt)<3 else ''}<button type="button" class="pc-c">↻ {CT[l][1]}</button></div></div></div>'
+    return f'<!--storie--><div class="pcs">{o}</div><!--/storie-->'
+def metti(t,l,h,storie=None):
+    storie=storie or globals()['storie']
     if '<!--storie-->' in t:
         te=re.findall(r'<h3>(.*?)</h3><p>(.*?)</p></div>',t[t.index('<!--storie-->'):t.index('<!--/storie-->')])
         return re.sub(r'<!--storie-->.*?<!--/storie-->',lambda m:storie(l,h,te),t,flags=re.S)
@@ -52,7 +65,7 @@ def scena(l):
 {b(400,316,w[4],'#fff',K,'','a')}{b(300,152,w[5],G,'#fff','','b')}</svg>'''
 AVV=lambda l:'<span class="fcz"><img src="/img/ivana.webp" alt="Ivana" loading="lazy"><img src="/img/francesco.webp" alt="Francesco" loading="lazy"></span>'
 for l in LS:
-    u=U[l];t=T[l];w=W[l];hub=rd(f(u['xp']));wr(f(u['xp']),metti(hub,l,hub))
+    u=U[l];t=T[l];w=W[l];hub=rd(f(u['xp']));wr(f(u['xp']),metti(hub,l,hub,cartoline))
     p=f(u['ho']);s=panorama(metti(rd(p),l,hub));wr(f'img/arrivo-{l}.svg',scena(l))
     # prenota direttamente
     i=s.index('<section class="why');j=s.index('</section>',i)+10;o=s[i:j]
