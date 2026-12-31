@@ -1,6 +1,7 @@
 """Versione C: le scene 3D (site/img/3d) al posto di foto e disegni in Proprietari, Chi siamo, Contatti, Guide, Transfer e Domande; intestazione «Le nostre case» in Home.
 Si lancia dopo home_c.py e prima di seo/dati.py. Le scene si rifanno con tools/scene3d (Blender)."""
-import re,glob,json,os,sys
+import re,glob,json,os,sys;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from fascia import JS as FASCIA
 rd=lambda p:open(p,encoding='utf-8').read()
 def wr(p,t): open(p,'w',encoding='utf-8').write(t)
 I3=lambda n,s='100vw',lz=True,cl='',alt='':f'<img{f" class={cl}" if cl else ""} src="/img/3d/{n}.webp" srcset="/img/3d/{n}-m.webp 1100w,/img/3d/{n}.webp 2400w" sizes="{s}" alt="{alt}" decoding="async"{" loading=lazy" if lz else " fetchpriority=high"}>'
@@ -22,7 +23,8 @@ CASE={'it':('Scegli la tua Sicilia','Un balcone sul barocco di Catania, una vill
 'de':('Wählen Sie Ihr Sizilien','Ein Balkon über dem barocken Catania, eine Villa mit Pool zwischen Olivenbäumen, eine Suite zehn Minuten von der Scala dei Turchi. Verschiedene Häuser, dieselbe Sorgfalt.',('Barock','Olivenhaine','Das Meer'))}
 CITTA=('Catania','Calascibetta','Porto Empedocle')
 UI={'it':('Tocca una stanza','Prima','Con noi','Trascina per confrontare','Tutta la casa'),'en':('Tap a room','Before','With us','Drag to compare','The whole house'),'es':('Toca una habitación','Antes','Con nosotros','Arrastra para comparar','Toda la casa'),'fr':('Touchez une pièce','Avant','Avec nous','Glissez pour comparer','Toute la maison'),'de':('Tippen Sie auf ein Zimmer','Vorher','Mit uns','Ziehen zum Vergleichen','Das ganze Haus')}
-BZ=os.environ.get('BOZZE','1')=='1' # le bozze da confrontare; a scelta fatta si tiene solo la prima della lista SCELTE
+U2={'it':('Giorno','Sera','Stanza precedente','Stanza successiva'),'en':('Day','Evening','Previous room','Next room'),'es':('Día','Noche','Habitación anterior','Habitación siguiente'),'fr':('Jour','Soir','Pièce précédente','Pièce suivante'),'de':('Tag','Abend','Vorheriges Zimmer','Nächstes Zimmer')}
+BZ=os.environ.get('BOZZE','0')=='1' # le bozze da confrontare; a scelta fatta si tiene solo la prima della lista SCELTE
 SCELTE=dict(facciamo=1,funziona=1)
 ST=json.load(open('tools/pagine/dati/stanze.json')) if os.path.exists('tools/pagine/dati/stanze.json') else [[20+30*(i%3),30+35*(i//3),24,24] for i in range(6)]
 SV=('annunci','prezzi','ospiti','pulizie','manutenzione','burocrazia')
@@ -33,7 +35,8 @@ def bozze(nome,tit,B,alt=''):
     return f'<section class="bzs {alt}" data-bozze><h2>{tit}</h2><div class="bz-t">{t}</div>'+''.join(f'<div class="bz{"" if i else " on"}">{b}</div>' for i,b in enumerate(B))+'</section>'
 def servizi(l,V):
     u=UI[l]
-    b1=f'<div class="spc3" data-spc><div class="spc-s"><div class="spc-z">{I3("spac","(max-width:960px) 170vw,100vw")}<i class="spc-o"></i>'+''.join(f'<button type="button" style="left:{x}%;top:{y}%;width:{w}%;height:{h}%" aria-label="{a}"><span><i></i>{a}</span></button>' for (x,y,w,h),(a,_) in zip(ST,V))+f'</div></div><div class="spc-t"><p class="spc-h">{u[0]}</p>'+''.join(f'<article><h3>{a}</h3><p>{b}</p></article>' for a,b in V)+f'<button type="button" class="spc-x">{u[4]}</button></div></div>'
+    g=U2[l]
+    b1=f'{FASCIA}<div class="spc3" data-spc><div class="spc-s"><div class="spc-z">{I3("spac","(max-width:960px) 170vw,100vw")}<i class="spc-o"></i>'+''.join(f'<button type="button" style="left:{x}%;top:{y}%;width:{w}%;height:{h}%" aria-label="{a}"><span><i></i>{a}</span></button>' for (x,y,w,h),(a,_) in zip(ST,V))+f'</div></div><button type="button" class="spc-g" aria-pressed="false" data-a="{g[1]}" data-b="{g[0]}"><i></i><span>{g[1]}</span></button><div class="spc-t"><p class="spc-h">{u[0]}</p>'+''.join(f'<article><h3>{a}</h3><p>{b}</p></article>' for a,b in V)+f'<div class="spc-c"><button type="button" data-v="-1" aria-label="{g[2]}">←</button><div role="group"><button type="button" data-pd="0" aria-pressed="true">{u[1]}</button><button type="button" data-pd="1" aria-pressed="false">{u[2]}</button></div><button type="button" data-v="1" aria-label="{g[3]}">→</button></div><button type="button" class="spc-x">{u[4]}</button></div></div>'
     b2='<div class="ele" data-ele><ul>'+''.join(f'<li{" class=on" if not i else ""}><button type="button"><b>{a}</b></button><p>{b}</p></li>' for i,(a,b) in enumerate(V))+'</ul><div class="ele-i">'+''.join(f'<div{" class=on" if not i else ""}><img src="/img/3d/st{i+1}.webp" alt="" loading="lazy" decoding="async"></div>' for i in range(6))+'</div></div>'
     b3='<div class="w svc sva">'+''.join(f'<div><object class="di" type="image/svg+xml" data="/img/blog/{k}.svg" aria-hidden="true" tabindex="-1"></object><h3>{a}</h3><p>{b}</p></div>' for k,(a,b) in zip(SV,V))+'</div>'
     return [b1,b2,b3]
@@ -69,7 +72,7 @@ for l,(b,pr,cs,co,bl) in IND.items():
     p=f'site/{b}{cs}/index.html';t=rd(p)
     if 'class="bro"' not in t:
         V=re.findall(r'<article tabindex="0"><img src="([^"]*)" alt="([^"]*)"[^>]*><div><h2>(.*?)</h2><p class="q">(.*?)</p>',t);h1=re.search(r'<h1>(.*?)</h1>',t)[1]
-        t=re.sub(r'<section class="spl spc">.*?</section>',lambda m:f'<section class="due"><h1>{h1}</h1><div>'+''.join(f'<figure><img src="{a}" alt="{x}" decoding="async"><figcaption><b>{n}</b>{q}</figcaption></figure>' for a,x,n,q in V)+'</div></section>',t,flags=re.S)
+        t=re.sub(r'<section class="spl spc">.*?</section>',lambda m:f'<section class="due"><h1>{h1}</h1><div>'+''.join(f'<figure><img src="{a}" alt="{x}" decoding="async"><figcaption><b>{n}</b></figcaption></figure>' for a,x,n,q in V)+'</div></section>',t,flags=re.S)
         t=t.replace(f'<div class="w"><h1>{h1}</h1><div class="inc-g">','<div class="w"><div class="inc-g">')
         t=re.sub(r'<div class="sto">.*?</details></div>','',t,flags=re.S)
         B=re.findall(r'<article class="bb\d rv">.*?<h2>(.*?)</h2><p>(.*?)</p></div></article>',t,re.S)

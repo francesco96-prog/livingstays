@@ -35,10 +35,13 @@ if nome.startswith('fase'):
         for i in range(5): box((.47,-2.55,.5+i*.055),(.42,.32,.05),mat('tela%d'%(i%2),('#f5efe3','#2f6360')[i%2],.95,.3,50,.05),.022)
         mondo(34,-42,.28,sole=4.2)
     if n==4:
-        casa(luce=5);base();giardino();lucine((-1.9,-1.4,2.3),(3.8,-3.4,2.7),16,.4,60);lucine((3.8,-3.4,2.7),(9.8,-2.4,2.3),16,.4,60);tubo([(3.8,-3.4,0),(3.8,-3.4,2.7)],.025,m['ferro']);tavolo((6.2,-2.2,.05),.55,sedie=4,tov=m['stoffa']);bottiglia((6.1,-2.1,.84));[calici((6.2+math.cos(a)*.3,-2.2+math.sin(a)*.3,.83)) for a in(0,1.6,3.1,4.7)];punto((6.2,-2.2,2.1),45);punto((2.4,-.9,2.3),60);punto((3.1,-.7,5.0),40);auto((-1.4,-3.2,.0),.35);valigia((1.9,-1.2,.05),'#b8512f',1,.3);valigia((2.35,-1.5,.05),'#2f6360',.85,-.2)
+        SP=nome.endswith('spenta');_p=punto;punto=(lambda *a,**k:None) if SP else _p
+        casa(luce=0 if SP else 5);base();giardino();lucine((-1.9,-1.4,2.3),(3.8,-3.4,2.7),16,.4,0 if SP else 60);lucine((3.8,-3.4,2.7),(9.8,-2.4,2.3),16,.4,0 if SP else 60);tubo([(3.8,-3.4,0),(3.8,-3.4,2.7)],.025,m['ferro']);tavolo((6.2,-2.2,.05),.55,sedie=4,tov=m['stoffa']);bottiglia((6.1,-2.1,.84));[calici((6.2+math.cos(a)*.3,-2.2+math.sin(a)*.3,.83)) for a in(0,1.6,3.1,4.7)];punto((6.2,-2.2,2.1),45);punto((2.4,-.9,2.3),60);punto((3.1,-.7,5.0),40);auto((-1.4,-3.2,.0),.35);valigia((1.9,-1.2,.05),'#b8512f',1,.3);valigia((2.35,-1.5,.05),'#2f6360',.85,-.2)
         mondo(6,-50,.55,sole=.8,colsole='#ff9f62',amb='#7f9cc4')
     cam_fasi();rendi(F,1800,1320,sp,trasp=True,q=q,esp=(.1,-.1,.0,.25)[n-1])
-if nome=='spac':
+VAR=nome.split('_')[1] if '_' in nome else ''   # spac_prima (stanze prima di noi), spac_sera (luci accese), spac_spenta (sera, luci spente), fase4_spenta
+if nome.startswith('spac'):
+    PR=VAR=='prima';OFF=VAR in('spenta','prima');SE=VAR in('sera','spenta');_la=lampada;lampada=lambda c,h=1.55,e=8,**k:_la(c,h,0 if OFF else e*(1.5 if SE else 1),**k);RP=random.Random(8)
     I=mat('intonaco#ecd2a4','#ecd2a4',.92,.6,7,.13);P=mat('pietra','#d9c6a1',.9,.8,9,.18);t=.22;L=11.4;dp=3.7;h=2.9
     cols=['#efe2c8','#d3ded6','#e9c9ab','#dfe3e6','#efdcb0','#cfdcd6'];X=[0,3.8,7.6,11.4]
     for r in(0,1):
@@ -60,38 +63,52 @@ if nome=='spac':
     pt=mat('petrolio','#2c6067',.8,.3,40,.07);sn=mat('senape','#cf9a34',.85,.3,40,.07);tc=mat('terrac','#b8593a',.85,.3,40,.08);bn=m['bianco'];lg=m['legno'];f=m['ferro']
     def quadro(x,z,w,hh,col,y=dp-.13): box((x,y,z),(w,.035,hh),lg,.005);box((x,y-.022,z+.04),(w-.08,.01,hh-.08),mat('q'+col,col,.8,.2,5,.25),0)
     def tappeto(x,y,z,w,d,col): box((x,y,z+.012),(w,d,.02),mat('tap'+col,col,1,.6,60,.12),.008);box((x,y,z+.014),(w-.25,d-.25,.021),mat('tap2'+col,'#f0e4cb',1,.6,60,.08),.008)
-    def divano(x,y,z,w,mt):
+    def cassa(c,s,rz=0): box(c,(s,s*.85,s*.85),mat('cassa','#c9a067',.7,.4,14,.2),.02,rot=(0,0,rz))
+    def divano(x,y,z,w,mt,cus=True):
         box((x,y,z+.12),(w,.85,.3),mt,.06);box((x,y+.36,z+.3),(w,.2,.55),mt,.08)
         for s in(-1,1): box((x+s*(w/2-.09),y,z+.12),(.18,.86,.52),mt,.07)
         for s in(-1,1): box((x+s*(w-.36)/4,y-.04,z+.40),((w-.4)/2,.66,.15),mt,.06)
-        box((x-w*.28,y+.18,z+.55),(.42,.15,.4),bn,.06,rot=(-.25,.05,.1));box((x+w*.27,y+.18,z+.55),(.42,.15,.4),sn,.06,rot=(-.25,-.05,-.1))
+        if cus: box((x-w*.28,y+.18,z+.55),(.42,.15,.4),bn,.06,rot=(-.25,.05,.1));box((x+w*.27,y+.18,z+.55),(.42,.15,.4),sn,.06,rot=(-.25,-.05,-.1))
+        else: box((x-w*.62,y-1.5,z+.0),(.42,.40,.15),bn,.06,rot=(.0,.12,.6));box((x+w*.1,y+.05,z+.56),(.42,.15,.4),sn,.06,rot=(-1.2,.3,.7));cassa((x+w*.62,y-1.75,z),.55,.2);cassa((x+w*.60,y-1.72,z+.47),.4,-.25)
     # 1 annunci e foto: salotto con set fotografico (piano alto, sinistra)
-    z=h+.2;tappeto(1.9,1.6,z,2.4,1.7,'#2c6067');divano(1.75,2.75,z,2.0,pt);tavolo((1.9,1.55,z),.38,.4);vaso((1.9,1.55,z+.43),.42,'limo',.3);treppiede((3.05,.62,z),2.55+math.pi,1.0);softbox((.62,.75,z),.75,5,.95);lampada((3.35,2.9,z),1.6,5)
+    z=h+.2;tappeto(1.9,1.6,z,2.4,1.7,'#2c6067');divano(1.75,2.75,z,2.0,pt,not PR);tavolo((1.9,1.55,z),.38,.4);vaso((1.9,1.55,z+.43),.42,'limo',.3);(None if PR else (treppiede((3.05,.62,z),2.55+math.pi,1.0),softbox((.62,.75,z),.75,0 if OFF else 5,.95)));lampada((3.35,2.9,z),1.6,5)
     # 2 prezzi: studio col grafico
     box((5.7,3.0,z),(2.0,.05,.0001),lg,0);box((5.7,2.45,z+.72),(2.0,.8,.05),lg,.012);[box((5.7+s*.9,2.45+u*.32,z),(.06,.06,.72),lg,.008) for s in(-1,1) for u in(-1,1)]
     box((5.55,2.35,z+.77),(.56,.38,.02),mat('allum','#c9ccce',.3,met=.8,var=0),.008);box((5.55,2.56,z+.78),(.56,.02,.37),mat('allum','#c9ccce',.3,met=.8,var=0),.008,rot=(-.22,0,0));box((5.55,2.545,z+.80),(.51,.006,.32),mat('scherm','#fff3d6',.4,var=0,em=1.3),0,rot=(-.22,0,0))
     box((5.7,dp-.15,z+1.38),(2.35,.05,1.12),bn,.01)
-    for i,v in enumerate((.18,.24,.33,.46,.62,.80,.86,.70,.50,.34,.22,.28)): box((4.72+i*.178,dp-.20,z+1.45),(.115,.05,v),tc if 4<=i<=7 else (sn if 3<=i<=8 else pt),.008)
+    for i,v in enumerate((.18,.24,.33,.46,.62,.80,.86,.70,.50,.34,.22,.28)): box((4.72+i*.178,dp-.20,z+1.45),(.115,.05,.27 if PR else v),mat('grigio','#aaa69c',.9,.2,20,.05) if PR else tc if 4<=i<=7 else (sn if 3<=i<=8 else pt),.008)
     sedia((5.6,1.65,z),0,'#cf9a34');lampada((7.05,2.85,z),1.5,4);calici((6.25,2.35,z+.77));tappeto(5.7,1.55,z,1.9,1.3,'#cf9a34')
     # 3 ospiti: ingresso con porta, chiave, valigie
     leg=mat('porta','#2f5d57',.5,.3,12,.15);box((9.5,dp-.12,z),(1.25,.10,2.3),lg,.01);box((9.5,dp-.18,z+.02),(1.08,.07,2.2),leg,.01);[box((9.5+a*.25,dp-.225,z+b),(.36,.03,g),leg,.015) for a in(-1,1) for b,g in((.2,.75),(1.1,.95))];sfera((9.92,dp-.27,z+1.05),.04,mat('ottone','#c79a3f',.25,met=1,var=0))
-    tappeto(9.5,2.35,z,1.5,.9,'#b8593a');valigia((10.35,2.2,z),'#b8593a',1.05,.25);valigia((10.75,1.75,z),'#cf9a34',.8,-.2);box((8.3,3.2,z+.78),(.9,.38,.05),lg,.01);[box((8.3+s*.38,3.2,z),(.05,.05,.78),lg,.006) for s in(-1,1)];vaso((8.12,3.2,z+.83),.5,'boug',.35);box((8.52,3.15,z+.83),(.12,.02,.24),mat('fot','#1c1b1a',.4,var=0),.01,rot=(-.2,0,.2));box((8.52,3.136,z+.835),(.105,.004,.22),mat('scherm','#fff3d6',.4,var=0,em=1.3),0,rot=(-.2,0,.2));quadro(8.3,z+1.5,.62,.8,'#c98a5a');lampada((10.95,3.05,z),1.6,5)
+    tappeto(9.5,2.35,z,1.5,.9,'#b8593a');(None if PR else (valigia((10.35,2.2,z),'#b8593a',1.05,.25),valigia((10.75,1.75,z),'#cf9a34',.8,-.2)));box((8.3,3.2,z+.78),(.9,.38,.05),lg,.01);[box((8.3+s*.38,3.2,z),(.05,.05,.78),lg,.006) for s in(-1,1)];vaso((8.12,3.2,z+.83),.5,'boug',.35);box((8.52,3.15,z+.83),(.12,.02,.24),mat('fot','#1c1b1a',.4,var=0),.01,rot=(-.2,0,.2));box((8.52,3.136,z+.835),(.105,.004,.22),mat('scherm','#fff3d6',.4,var=0,em=1.3),0,rot=(-.2,0,.2));quadro(8.3,z+1.5,.62,.8,'#c98a5a');lampada((10.95,3.05,z),1.6,5)
     ot=mat('ottone','#c79a3f',.25,met=1,var=0);box((10.62,dp-.14,z+1.42),(.62,.04,.09),lg,.01)
-    for i in range(3): tubo([(10.42+i*.2,dp-.19,z+1.40),(10.42+i*.2,dp-.19,z+1.18)],.012,ot);tubo([(10.42+i*.2+.045*math.cos(a),dp-.19,z+1.42+.045*math.sin(a)) for a in np.linspace(0,6.28,14)],.009,ot)
+    for i in range(0 if PR else 3): tubo([(10.42+i*.2,dp-.19,z+1.40),(10.42+i*.2,dp-.19,z+1.18)],.012,ot);tubo([(10.42+i*.2+.045*math.cos(a),dp-.19,z+1.42+.045*math.sin(a)) for a in np.linspace(0,6.28,14)],.009,ot)
     # 4 pulizie e biancheria: camera
-    z=0;box((1.75,2.2,z+.14),(1.75,2.2,.2),lg,.02);box((1.75,2.15,z+.32),(1.66,2.1,.26),bn,.08);box((1.75,1.75,z+.42),(1.78,1.5,.20),mat('coperta','#f1e6d0',.95,.7,30,.07),.08);box((1.75,1.3,z+.46),(1.82,.62,.19),pt,.07);box((1.75,3.35,z+.1),(1.9,.12,1.2),pt,.05);[box((1.75+s*.42,2.95,z+.60),(.62,.38,.18),bn,.08,rot=(.35,0,0)) for s in(-1,1)]
-    for i in range(3): box((1.35+0,1.25,z+.65+i*.07),(.46,.34,.065),(bn,mat('salv','#e3c9a6',.95,.7,60,.06),bn)[i],.03)
+    z=0;box((1.75,2.2,z+.14),(1.75,2.2,.2),lg,.02);box((1.75,2.15,z+.32),(1.66,2.1,.26),bn,.08);
+    if PR:
+        g=60;U,Vv=np.meshgrid(np.linspace(0,1,g),np.linspace(0,1,g));on=np.sin(U*9+Vv*7)*.05+np.sin(U*17-Vv*13+1)*.035+np.sin(U*5+Vv*21+2)*.03
+        def telo(x0,y0,w,d,zz,m,gi,cad=.0):
+            Z=zz+on*1.3+.06;X_=x0+U*w;Y_=y0+Vv*d;a=math.cos(gi);b=math.sin(gi);cx,cy=x0+w/2,y0+d/2;X2=cx+(X_-cx)*a-(Y_-cy)*b;Y2=cy+(X_-cx)*b+(Y_-cy)*a;fu=np.maximum(np.maximum(.86-X2,X2-2.64),np.maximum(1.08-Y2,0));Z=np.where(fu>0,np.maximum(Z-fu*2.4,.05+on*.5+.03),Z);i=np.arange(g*g).reshape(g,g);F_=np.stack([i[:-1,:-1],i[:-1,1:],i[1:,1:],i[1:,:-1]],-1).reshape(-1,4);o=mesh('telo',np.stack([X2.ravel(),Y2.ravel(),Z.ravel()],1),F_,m,sm=True);s_=o.modifiers.new('s','SOLIDIFY');s_.thickness=.03
+        telo(1.15,.85,1.75,1.5,z+.60,mat('coperta','#f1e6d0',.95,.7,30,.07),.35);telo(.75,.75,1.1,.8,z+.66,pt,-.5)
+    else: box((1.75,1.75,z+.42),(1.78,1.5,.20),mat('coperta','#f1e6d0',.95,.7,30,.07),.08);box((1.75,1.3,z+.46),(1.82,.62,.19),pt,.07)
+    box((1.75,3.35,z+.1),(1.9,.12,1.2),pt,.05);[box((1.75+s*.42,2.95-(PR and s>0)*.5,z+.60),(.62,.38,.18),bn,.08,rot=(.35,0,.0 if not PR else (.5 if s<0 else -.9))) for s in(-1,1)]
+    for i in range(0 if PR else 3): box((1.35+0,1.25,z+.65+i*.07),(.46,.34,.065),(bn,mat('salv','#e3c9a6',.95,.7,60,.06),bn)[i],.03)
     lathe((3.15,1.0,z),[(0,.02),(.2,.02),(.27,.42),(.25,.42),(.19,.05)],mat('vimini','#c39a5e',.9,1.6,40,.3));[sfera((3.15+a,1.0+b,z+.42),.15,bn,(1,1,.6),2) for a,b in((-.06,0),(.07,.05),(0,-.08))]
     box((.48,3.2,z),(.42,.4,.5),lg,.015);lampada((.48,3.2,z+.5),.42,5);box((3.05,3.2,z),(.42,.4,.5),lg,.015);vaso((3.05,3.2,z+.5),.5,'oliv',.4)
     # 5 manutenzione: cucina con cassetta e scala
     mob=mat('mobile','#3b6d66',.55,.15,20,.07);box((5.7,3.2,z),(3.2,.62,.88),mob,.01);box((5.7,3.18,z+.88),(3.26,.68,.05),mat('top','#efe6d6',.3,.1,6,.08),.01)
-    for i in range(5): box((4.42+i*.64,2.88,z+.08),(.58,.02,.74),mob,.008);sfera((4.42+i*.64,2.855,z+.72),.018,ot,sub=2)
+    for i in range(5): box((4.42+i*.64,2.88-(PR and i==2)*.05,z+.08),(.58,.02,.74),mob,.008,rot=(0,.13 if PR and i==2 else 0,0));sfera((4.42+i*.64,2.855,z+.72),.018,ot,sub=2)
     pi=mat('maiol','#ffffff',.2,var=.02,vc=True,sc=3)
     for i in range(15):
         for j in range(4):
+            if PR and (i,j) in((5,2),(6,2),(6,1),(9,0),(9,1),(1,1),(12,2)): continue
             o=box((4.24+i*.21,dp-.125,z+.95+j*.21),(.2,.02,.2),pi,.004);cc=[(.93,.89,.80),(.16,.38,.42),(.93,.89,.80),(.76,.36,.18)][(i+2*j)%4];a=o.data.color_attributes.new('c','FLOAT_COLOR','POINT');a.data.foreach_set('color',[*cc,1]*8)
-    box((5.9,3.15,z+.925),(.55,.42,.02),mat('allum','#c9ccce',.3,met=.8,var=0),.01);tubo([(5.9,3.4,z+.93),(5.9,3.4,z+1.22),(5.9,3.28,z+1.28),(5.9,3.18,z+1.2)],.014,mat('allum','#c9ccce',.3,met=.8,var=0));vaso((4.6,3.2,z+.93),.45,'limo',.3);[sfera((6.6+a,3.15+b,z+.99),.05,m['lim'],(1.2,1,1),2) for a,b in((0,0),(.1,.03),(.04,-.09),(.05,.02))];scala((6.75,1.65,z),1.1,1.75)
-    ro=mat('cassett','#b83a24',.4,.1,20,.06);box((4.9,1.5,z),(.62,.3,.26),ro,.02);box((4.9,1.5,z+.26),(.64,.32,.05),ro,.02);tubo([(4.72,1.5,z+.3),(4.72,1.5,z+.42),(5.08,1.5,z+.42),(5.08,1.5,z+.3)],.018,f);tubo([(5.4,1.15,z+.03),(5.75,1.3,z+.03)],.02,mat('allum','#c9ccce',.3,met=.8,var=0));tubo([(5.55,1.0,z+.03),(5.85,1.05,z+.03)],.026,sn);tubo([(5.70,1.5,2.88),(5.70,1.5,2.15)],.008,f);lathe((5.70,1.5,1.98),[(.24,0),(.05,.18),(.03,.2)],sn);sfera((5.70,1.5,2.0),.06,mat('bulb','#ffe2a8',.5,var=0,em=30),sub=2)
+    box((5.9,3.15,z+.925),(.55,.42,.02),mat('allum','#c9ccce',.3,met=.8,var=0),.01);tubo([(5.9,3.4,z+.93),(5.9,3.4,z+1.22),(5.9,3.28,z+1.28),(5.9,3.18,z+1.2)],.014,mat('allum','#c9ccce',.3,met=.8,var=0));vaso((4.6,3.2,z+.93),.45,'limo',.3);[sfera((6.6+a,3.15+b,z+.99),.05,m['lim'],(1.2,1,1),2) for a,b in((0,0),(.1,.03),(.04,-.09),(.05,.02))];
+    if not PR: scala((6.75,1.65,z),1.1,1.75)
+    else: cil((5.72,1.55,z-.004),.5,.012,mat('acqua','#9fc3c8',.03,var=0),40);cil((6.05,1.85,z-.004),.28,.012,mat('acqua','#9fc3c8',.03,var=0),32)
+    ro=mat('cassett','#b83a24',.4,.1,20,.06);
+    if not PR: box((4.9,1.5,z),(.62,.3,.26),ro,.02);box((4.9,1.5,z+.26),(.64,.32,.05),ro,.02);tubo([(4.72,1.5,z+.3),(4.72,1.5,z+.42),(5.08,1.5,z+.42),(5.08,1.5,z+.3)],.018,f);tubo([(5.4,1.15,z+.03),(5.75,1.3,z+.03)],.02,mat('allum','#c9ccce',.3,met=.8,var=0));tubo([(5.55,1.0,z+.03),(5.85,1.05,z+.03)],.026,sn)
+    tubo([(5.70,1.5,2.88),(5.70,1.5,2.15)],.008,f);lathe((5.70,1.5,1.98),[(.24,0),(.05,.18),(.03,.2)],sn);sfera((5.70,1.5,2.0),.06,mat('bulb','#ffe2a8',.5,var=0,em=0 if OFF else 30),sub=2)
     # 6 burocrazia: archivio
     box((9.5,dp-.32,z),(3.0,.36,2.35),lg,.01)
     for r in range(4):
@@ -102,12 +119,20 @@ if nome=='spac':
             x+=w
     box((9.5,1.75,z+.72),(1.9,.85,.05),lg,.012);[box((9.5+s*.85,1.75+u*.34,z),(.06,.06,.72),lg,.008) for s in(-1,1) for u in(-1,1)]
     for i,(a,b,rr) in enumerate(((-.45,.0,.1),(-.40,.05,-.08),(.25,-.05,.03),(.62,.1,-.2))): box((9.5+a,1.75+b,z+.77+i*.004),(.24,.33,.004),bn,0,rot=(0,0,rr));[box((9.5+a,1.75+b+.1-k*.045,z+.776+i*.004),(.16,.008,.002),f,0,rot=(0,0,rr)) for k in range(4)]
+    if PR:
+        for i in range(95):
+            su=i<60;a,b=(RP.uniform(-.85,.8),RP.uniform(-.36,.36)) if su else (RP.uniform(-1.5,1.5),RP.uniform(-1.55,-.35));zz=(z+.785+i*.0045) if su else z+.03+(i-60)*.002;box((9.5+a,1.75+b,zz),(.24,.33,.005),(bn,bn,mat('giallino','#efdfae',.9,var=0))[i%3],0,rot=(RP.uniform(-.07,.07),RP.uniform(-.07,.07),RP.uniform(-1.5,1.5)))
+        for x_,n_ in((8.85,34),(10.05,48)):
+            for i in range(n_): box((x_+RP.uniform(-.02,.02),1.75+RP.uniform(-.02,.02),z+.80+i*.0085),(.25,.34,.008),(bn,tc,sn,bn)[i%4],0,rot=(0,0,RP.uniform(-.14,.14)))
     cil((9.95,1.95,z+.77),.05,.03,tc);cil((9.95,1.95,z+.80),.02,.08,lg);sfera((9.95,1.95,z+.9),.032,lg,sub=2);lampada((10.25,2.0,z+.77),.42,5);sedia((9.4,.95,z),math.pi+.2,'#2f6360');tappeto(9.5,1.5,z,2.5,1.7,'#b8593a')
     # fuori
     base_='#b7a26c';box((L/2,1.0,-.65),(L+4.4,7.6,.45),mat('suolo'+base_,base_,1,1.2,4,.25),.12);lastre(-.6,-2.6,L+.6,-.3,-.2,LA(),.7);limone((-1.3,-1.3,-.2),2,.72);limone((L+1.4,-1.0,-.2),1.9,.7);cipresso((L+1.3,3.2,-.2),5);cipresso((-1.5,3.4,-.2),4.4);buganvillea([(L+.32,.3,-.2),(L+.35,.35,1.5),(L+.36,.5,2.8),(L+.36,1.4,3.6)],3000,.26);vaso((.0,-.75,-.2),1.3,'limo',.42);vaso((L,-.75,-.2),1.3,'boug',.42)
     for r in(0,1):
-        for i in range(3): punto((X[i]+1.9,1.2,r*(h+.2)+2.5),38,'#ffd6a0',.25)
-    mondo(38,-24,.34,sole=2.8,colsole='#ffe7c6');camera((L/2,-19,5.2),(L/2,1,3.2),39);rendi(F,2600,1700,sp,trasp=True,q=q,esp=.15)
+        for i in range(3):
+            if not (OFF and SE): punto((X[i]+1.9,1.2,r*(h+.2)+2.5),14 if PR else 62 if SE else 38,'#e9e4da' if PR else '#ffc57e' if SE else '#ffd6a0',.25)
+    if SE: mondo(24,-24,.62,sole=.75,colsole='#8fb0e6',amb='#4a6596')
+    else: mondo(38,-24,.34,sole=2.8,colsole='#ffe7c6')
+    camera((L/2,-19,5.2),(L/2,1,3.2),39);rendi(F,2600,1700,sp,trasp=True,q=q,esp=.15 if not SE else .35)
 
 def portale(ap=0,luce=0,pav=True):
     """facciata ravvicinata con portale"""
