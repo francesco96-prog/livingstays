@@ -4,3 +4,5 @@ Uso: `python sc.py <scena> <scala> <campioni>`, per esempio `python sc.py faq 1 
 Varianti della casa aperta: spac_giorno, spac_sera, spac_spenta; spac_anim1..6 fa i fotogrammi della stanza che cambia (python sc.py spac_anim4 .7 10 22), poi uniti in site/video/stN.mp4 (andata) e stN-i.mp4 (ritorno).
 logo = il marchio in rilievo di Chi siamo (contorni in logo.json); scala = Scala dei Turchi per la partenza da Kleos.
 conf.py = modelli del configuratore 3D (site/img/c3d, compressi con gltfpack -cc -kn -km -vp 14 -vn 8 -vc 8); il motore e' in tools/conf3d/src.js.
+
+Foto Scala dei Turchi (site/img/f/scala-m.webp): Nicholas Ceglia, licenza Unsplash, https://unsplash.com/photos/8Oue4SytFo0

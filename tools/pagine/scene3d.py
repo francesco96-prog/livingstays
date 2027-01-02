@@ -27,7 +27,7 @@ UI={'it':('Tocca una stanza','Prima','Con noi','Trascina per confrontare','Tutta
 U2={'it':('Giorno','Sera','Stanza precedente','Stanza successiva'),'en':('Day','Evening','Previous room','Next room'),'es':('Día','Noche','Habitación anterior','Habitación siguiente'),'fr':('Jour','Soir','Pièce précédente','Pièce suivante'),'de':('Tag','Abend','Vorheriges Zimmer','Nächstes Zimmer')}
 BZ=os.environ.get('BOZZE','0')=='1' # le bozze da confrontare; a scelta fatta si tiene solo la prima della lista SCELTE
 SCELTE=dict(facciamo=1,funziona=1)
-FOTO=0 # Chi siamo: 0 mostra le tre versioni delle foto da scegliere, 1-2-3 tiene solo quella scelta
+FOTO=1 # Chi siamo: 0 mostra le tre versioni delle foto da scegliere, 1-2-3 tiene solo quella scelta
 ST=json.load(open('tools/pagine/dati/stanze.json')) if os.path.exists('tools/pagine/dati/stanze.json') else [[20+30*(i%3),30+35*(i//3),24,24] for i in range(6)]
 SV=('annunci','prezzi','ospiti','pulizie','manutenzione','burocrazia')
 def bozze(nome,tit,B,alt=''):

@@ -29,7 +29,7 @@ def durate(l): # indirizzo della pagina -> durata ed eta'
     return {e['slug']:(e['dur'],e['eta']) for e in ESP} if l=='it' else {v[0]:(v[3],v[4]) for v in TR[l].values()}
 def viaggio(l,ca,tour):
     pos={'Catania':'pantano-1','Porto Empedocle':'kleos-1','Calascibetta':'villa-1'};du=durate(l)
-    cs=[dict(s=u.rstrip('/').split('/')[-1],u=u,n=re.split(r'\s+[·-]\s+',n.replace('&nbsp;',' '))[0],c=k.strip(),o=int(re.search(r'\d+',ff)[0]),i='/img/p/'+pos[k.strip()]+'.webp',p={'Catania':'/img/f/tramonto-m.webp','Calascibetta':'/img/p/villa-5.webp','Porto Empedocle':'/img/3d/scala-m.webp'}[k.strip()]) for u,im,al,k,n,p,ff,sc in ca if k.strip() in pos]
+    cs=[dict(s=u.rstrip('/').split('/')[-1],u=u,n=re.split(r'\s+[·-]\s+',n.replace('&nbsp;',' '))[0],c=k.strip(),o=int(re.search(r'\d+',ff)[0]),i='/img/p/'+pos[k.strip()]+'.webp',p={'Catania':'/img/f/tramonto-m.webp','Calascibetta':'/img/p/villa-5.webp','Porto Empedocle':'/img/f/scala-m.webp'}[k.strip()]) for u,im,al,k,n,p,ff,sc in ca if k.strip() in pos]
     es=[dict(u=u,n=n,k=k,i=s,d=du[u.rstrip('/').split('/')[-1]][0],e=du[u.rstrip('/').split('/')[-1]][1]) for u,s,n,k in tour]
     return f'<section class="via" id="viaggio" data-viaggio><script type="application/json">{json.dumps(dict(case=cs,esp=es),ensure_ascii=False)}</script></section>'
 LUOGHI={'Catania':(15.0873,37.5027),'Calascibetta':(14.272,37.590),'Porto Empedocle':(13.527,37.290)} # una citta' nuova va aggiunta qui per comparire sulla mappa
