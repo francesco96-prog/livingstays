@@ -47,9 +47,10 @@ def mock(l):
     bar=''.join(f'<i style="--h:{h}%;animation-delay:{.6+n*.08:.2f}s"></i>' for n,h in enumerate([34,42,55,68,74,88,100,96,80,62,40,46]))
     nt=''.join(f'<li style="animation-delay:{1+n*.55:.2f}s">{ic(k)}{x}</li>' for n,(k,x) in enumerate([('cal',m[2]),('casa',m[3]),('graf',m[4])]))
     return f'<div class="mk" aria-hidden="true"><div class="mk-w"><header><b>{m[0]}</b><small>{m[1]}</small></header><div class="mk-c">{cel}</div><p>{m[6]}</p><div class="mk-b">{bar}</div></div><ul>{nt}</ul></div>'
-VILLA='https://cdn.krossbooking.com/iflivingstays/images/3/6/17857654506085.jpg'
+VILLA='/img/r/villa-8.webp'
 K='https://cdn.krossbooking.com/iflivingstays/images/3/'
-TRE=''.join(f'<img src="{K}{x}.jpg" alt="" decoding="async">' for x in ('2/17822238331839','6/17857654506085','7/17863784081052')) # Pantano, Villa Anna, Kleos
+FK=lambda x:'/img/r/villa-8.webp' if x=='villa' else K+x+'.jpg' # la foto serale di Villa Anna non si usa
+TRE=''.join(f'<img src="{FK(x)}" alt="" decoding="async">' for x in ('2/17822238331839','villa','7/17863784081052')) # Pantano, Villa Anna, Kleos
 HOME=['home-via','home-porto','home-elefante'] # sinistra, centro, destra
 HX=f'<div class="hx-m n{len(HOME)}" aria-hidden="true">'+''.join(f'<img src="/img/{x}.webp" alt=""{" fetchpriority=high" if n==0 else ""} decoding="async">' for n,x in enumerate(HOME))+'</div>'
 def telefono(l): # video della piattaforma: tools/pagine/video.py
@@ -91,7 +92,7 @@ for l in LS:
     # ---- Strutture: titolo, tre archi e ricerca
     p=f(u['st']);s=senzaduo(rd(p)).replace(*t['lino'])
     i=s.index('<section class="ph cs-ph');j=s.index('</section>',i)+10;o=s[i:j];g=lambda r:re.search(r,o,re.S)[1]
-    ar=''.join(f'<img class="a{n}" src="{K}{x}.jpg" alt="{a}" decoding="async">' for n,(x,a) in enumerate((('2/17822238331839','Pantano House'),('6/17857654506085','Villa Anna'),('7/17863784081052','Kleos'))))
+    ar=''.join(f'<img class="a{n}" src="{FK(x)}" alt="{a}" decoding="async">' for n,(x,a) in enumerate((('2/17822238331839','Pantano House'),('villa','Villa Anna'),('7/17863784081052','Kleos'))))
     s=s[:i]+f'<section class="ph cs-ph arc3"><img class="arc3-g" src="/img/borgo.svg" width="2400" height="1200" alt=""><div class="w"><div class="arc3-t"><span class="eb">{g(r'<span class="eb">(.*?)</span>')}</span><h1>{g(r"<h1>(.*?)</h1>")}</h1><p class="lede">{g(r'<p class="lede">(.*?)</p>')}</p></div><div class="arc3-i">{ar}</div>{g(r"(<form.*?</form>)")}</div></section>'+s[j:]
     i,j=sez(s,'sec revsec')
     ca=lambda n:R.carta(l,R.CASE[n],'Pantano House')

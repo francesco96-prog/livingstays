@@ -143,6 +143,15 @@ function letti(details) {
   return Object.entries(tot).map(([tipo, n]) => ({ tipo, n }));
 }
 
+/*
+ * Correzioni decise da Francesco, che vincono sui dati di Kross.
+ * villa-anna: 6 ospiti finché la casa non è registrata per 8 (poi basta togliere «ospiti»);
+ * la foto serale della facciata non va mostrata, al suo posto la piscina di giorno.
+ */
+const CORREZIONI = {
+  'villa-anna': { ospiti: 6, foto: ['/img/r/villa-8.webp'] },
+};
+
 /**
  * Le case da mostrare: quelle pubblicate sul Booking Engine (non nascoste) e con
  * almeno una foto su Kross. Una casa senza foto resta fuori finché non la si carica.
@@ -161,13 +170,14 @@ function normalizza(raw) {
       .filter((u) => typeof u === 'string' && /^https:\/\//.test(u));
     if (foto.length === 0) continue;
     const nomeInterno = cleanText(p.name_room_type);
+    const slug = slugify(nomeInterno), fisso = CORREZIONI[slug] || {};
     out.push({
       id: int(p.id_room_type),
-      slug: slugify(nomeInterno),
+      slug,
       nome: perLang(p.be_name, nomeInterno),
       citta: cleanText(p.city),
       cin: cleanText(p.cin) || null,
-      ospiti: int(p.max_occupancy) || int(p.qt_guests),
+      ospiti: fisso.ospiti || int(p.max_occupancy) || int(p.qt_guests),
       camere: int(p.number_of_bedrooms) || int(p.n_bedrooms),
       bagni: int(p.number_of_bathrooms),
       mq: int(p.size_sqm),
@@ -176,7 +186,7 @@ function normalizza(raw) {
       checkout: hhmm(p.check_out_to),
       animali: p.pets_allowed === true,
       richiesta: p.be_only_request === true,
-      foto,
+      foto: fisso.foto || foto,
       descr: perLang(p.be_description, p.descr_room_type),
       servizi: servizi(p.amenities),
     });

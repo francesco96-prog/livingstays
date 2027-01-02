@@ -486,7 +486,7 @@
    },
    "citta": "Calascibetta",
    "cin": "IT086005B4IM3UTVW4",
-   "ospiti": 8,
+   "ospiti": 6,
    "camere": 4,
    "bagni": 5,
    "mq": 190,
@@ -496,7 +496,7 @@
    "animali": true,
    "richiesta": false,
    "foto": [
-    "https://cdn.krossbooking.com/iflivingstays/images/3/6/17857654506085.jpg"
+    "/img/r/villa-8.webp"
    ],
    "descr": {
     "it": "Nel cuore della Sicilia, tra le colline di Enna, Villa Anna vi accoglie con piscina privata tra ulivi secolari e il silenzio della campagna. Dependance indipendente in pietra, camere ampie, camini e cucine attrezzate: ideale per famiglie e gruppi numerosi. Tuffi in piscina, aperitivi al tramonto e passeggiate a Calascibetta, borgo normanno di fronte a Enna. A un'ora da Catania, base perfetta per la Sicilia centrale.",

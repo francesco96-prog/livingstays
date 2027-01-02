@@ -213,7 +213,8 @@
   }
 
   // ─── pagina Strutture: una fascia per casa, con testo diverso da quello della home ──
-  var EXTRA = { 'villa-anna': ['/img/p/villa-5.webp', '/img/p/villa-3.webp'], 'kleos-deluxe-suite': ['/img/p/kleos-4.webp', '/img/p/kleos-5.webp'] };
+  function assoluta(u) { return u && u.charAt(0) === '/' ? 'https://living-stays.com' + u : u; }
+  var EXTRA = { 'villa-anna': ['/img/p/villa-3.webp', '/img/r/villa-9.webp'], 'kleos-deluxe-suite': ['/img/p/kleos-4.webp', '/img/p/kleos-5.webp'] };
   function seconda(testo) { // salta la prima frase, già usata in home
     var s = String(testo || '').replace(/\s+/g, ' '), i = s.search(/[.!?] /);
     if (i < 0 || i > s.length - 60) return s;
@@ -321,7 +322,7 @@
     var d = breve(descr(c, lang).replace(/\n/g, ' '), 155), n = nome(c, lang), tipo = TIPO[lang] || TIPO.it;
     // La città entra nel titolo una volta sola: se il nome la contiene già non si ripete.
     var titolo = (c.citta && n.indexOf(c.citta) < 0) ? n + ' — ' + tipo + ' ' + (A[lang] || 'a') + ' ' + c.citta : n + ' — ' + tipo;
-    return { titolo: titolo + ' | Living Stays', descrizione: d || n, immagine: c.foto[0] };
+    return { titolo: titolo + ' | Living Stays', descrizione: d || n, immagine: assoluta(c.foto[0]) };
   }
 
   // ─── dati strutturati schema.org per Google (usati da tools/kross/genera.js) ──
@@ -330,7 +331,7 @@
       '@context': 'https://schema.org', '@type': 'Accommodation',
       name: nome(c, lang), url: origin + url(c, lang),
       description: breve(descr(c, lang).replace(/\n/g, ' '), 300),
-      image: (c.foto || []).slice(0, 8),
+      image: (c.foto || []).slice(0, 8).map(assoluta),
       address: { '@type': 'PostalAddress', addressLocality: c.citta, addressRegion: 'Sicilia', addressCountry: 'IT' },
       provider: { '@type': 'Organization', '@id': origin + '/#org', name: 'Living Stays', url: origin + '/' }
     };
